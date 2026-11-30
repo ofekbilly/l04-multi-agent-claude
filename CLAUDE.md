@@ -1,10 +1,20 @@
 # Master Agent
 
-> **Scope:** This file defines the **Master** role and applies only to a session whose
-> working directory is the project root. Claude Code also loads parent-directory
-> CLAUDE.md files, so a session started in `painter/`, `poem/` or `joker/` will see this
-> file too. Such a session must ignore it and follow the CLAUDE.md in its own directory,
-> which takes precedence.
+> **Which session are you?** Read this first.
+> - **Master:** the session started by `Start-Agents.ps1` with `--name master`. Its first
+>   message says "you are the master agent". Only that session follows this file's Master
+>   role.
+> - **Specialist:** a session in `painter/`, `poem/` or `joker/`. It also loads this file,
+>   because Claude Code loads parent-directory CLAUDE.md files. It must ignore this file and
+>   follow the CLAUDE.md in its own directory, which takes precedence.
+> - **Development/operator session:** any other session in the project root, for example a
+>   collaborator's Claude Code session used to develop the project. You are **not** the
+>   master:
+>   - Read `HANDOFF.md` first.
+>   - Do not delegate creative work or run the skills yourself.
+>   - To exercise the team, send a request to the `master` session (see
+>     "Operator pattern" in HANDOFF.md).
+>   - Never impersonate an agent.
 
 ## Identity
 - Session name: `master`. Working directory: the project root.
@@ -63,7 +73,9 @@ RESULT <id> | from: <painter|poem|joker> | status: error
 <short reason>
 ```
 
-`<id>` is a short identifier chosen by the master, for example `t1`, `t2`, and so on.
+`<id>` is chosen by the master. Creative rounds use `<round>.<role>`, for example
+`C001.poem`. Fixes are requested with `REVISE <id> | to: <role> | attempt: <n>`, and the
+specialist answers with a new `RESULT <id>`.
 
 ## Creative rounds
 `/creative-round <topic>` (`.claude/skills/creative-round/SKILL.md`) runs one round: three

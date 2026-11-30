@@ -44,7 +44,12 @@ Source: <https://code.claude.com/docs/en/cross-session-messaging>
 - A session is addressed by its **name**. Start it with `claude -n <name>` (or
   `--name`), or set the name later with `/rename <name>`.
 - `ListAgents` shows the live sessions on the same machine. `SendMessage` delivers plain
-  text, which the receiver handles at its next tool round.
+  text. An **idle** receiver starts a new turn on its own, and a busy one reads the message
+  between tool calls. Neither tool asks for permission. Replies go to the message's `from`
+  attribute.
+- `SendMessage` with `notify_when_idle: true` asks for one notice when the receiver next
+  goes idle. If the asker is idle, the notice starts a new turn there. Notices are not
+  guaranteed; see Known issues in HANDOFF.md.
 - **Permission-mode caveat:** a message sent to a session that bypasses permission prompts
   is held for approval, unless the sender is in that mode too. All four sessions should
   therefore run in the **same** permission mode (the default, prompting mode is the plan).
@@ -161,6 +166,27 @@ In `manual` mode the master asks you to approve its writes to `rounds/`.
 
 Results so far: [`docs/creative-rounds-report.md`](docs/creative-rounds-report.md).
 
+## Permissions (what needs a human)
+| When | What to do |
+|---|---|
+| First launch on a machine | Each tab may ask whether you trust the folder. Confirm once per folder |
+| Master writes `rounds/*.json` | Approve the write in the master tab ("allow for this session" is fine) |
+| Messaging, `ListAgents`, reading skills | Nothing; no prompt |
+
+All agents run in `--permission-mode manual`. Bypass modes are deliberately not supported:
+they would put incoming messages on hold, and they remove the safety prompts.
+
+## Troubleshooting and recovery
+| Symptom | Fix |
+|---|---|
+| Preflight: "running inside a Claude Code session" | Run the launcher from a normal terminal. Sessions launched from inside Claude become child sessions that are **not reachable** for messaging |
+| Preflight: "Sessions already running with these names" | `/exit` the old agent tabs, or close any other session named master/painter/poem/joker |
+| A tab shows the startup text but no `ready` line | It is waiting for the folder-trust prompt. Confirm it |
+| `/mesh-check` or a round stalls | In the master tab, `/creative-round status`, then `resend <role>` or `close`. Check that the specialist's tab is still alive |
+| `SendMessage` says `Not delivered: this session keeps answering other sessions` | Type any prompt in that session to resume sending (the docs' loop throttle) |
+| You edited a `CLAUDE.md` | Relaunch the agents. Running sessions do not reload CLAUDE.md, although skills are reloaded live |
+| The script is blocked by execution policy | `Unblock-File .\Start-Agents.ps1`, or run it from `pwsh`, which allows local scripts by default |
+
 ## Milestones
 
 | # | Milestone | Status |
@@ -169,9 +195,11 @@ Results so far: [`docs/creative-rounds-report.md`](docs/creative-rounds-report.m
 | 2 | Terminal launcher `Start-Agents.ps1`: four named, interactive sessions in their own directories, all in the same permission mode, with preflight checks | ✅ Done |
 | 3 | Full-mesh PING/PONG with native `ListAgents`/`SendMessage`, the `/mesh-check` skill, and a verified report (12/12) | ✅ Done |
 | 4 | `/creative-round`: parallel delegation, validation, round state in `rounds/<id>.json` | ✅ Done |
-| 5 | HTML output: master combines the results into an HTML page | ⏳ |
-| 6 | Shared task board for task status | ⏳ |
-| 7 | Final review, documentation and submission | ⏳ |
+| 5 | HTML presentation generated from `rounds/*.json` | ⏳ Next |
+| 6 | Shared task board showing task status across agents | ⏳ |
+| 7 | Final review, demo run, documentation and submission | ⏳ |
+
+Details and recommendations for milestones 5–7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
 
 ## Portability rules
 - No absolute paths, usernames, credentials or machine-specific settings in tracked files.
