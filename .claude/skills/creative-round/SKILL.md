@@ -1,7 +1,7 @@
 ---
 name: creative-round
-description: Master-only. Run one creative round on a topic. Delegates ASCII art to painter, a 4-line rhyming Hebrew poem to poem, and a short Hebrew joke to joker in parallel over native SendMessage, then validates the results and records them in rounds/<id>.json.
-argument-hint: "<topic> | status | resend <role> | close"
+description: Master-only. Run one creative round on a topic. Delegates ASCII art to painter, a 4-line rhyming Hebrew poem to poem, and a short Hebrew joke to joker in parallel over native SendMessage, validates the results, records them in rounds/<id>.json, and renders html/<id>.html with Render-Round.ps1.
+argument-hint: "<topic> | status | resend <role> | close | render [<round>]"
 ---
 
 # Creative round (master only)
@@ -15,6 +15,9 @@ specialist to fix it.
 - `status`: show the open round's state from its JSON file.
 - `resend <role>`: send the open round's TASK to `<role>` again (same IDs).
 - `close`: finish the open round. Every role that is still `pending` becomes `incomplete`.
+  Then render it (see [HTML page](#html-page)).
+- `render [<round>]`: (re)build the HTML page of `<round>`, or of every round when no
+  round is given. Only runs the renderer; changes no JSON.
 
 ## Round state: `rounds/<round>.json` (UTF-8)
 The round ID is `C` plus a 3-digit counter, one higher than the highest existing
@@ -43,7 +46,8 @@ The round ID is `C` plus a 3-digit counter, one higher than the highest existing
 - `content` holds the specialist's text exactly as received, with newlines kept.
 - `rejected` lists messages that were refused:
   `{ "from": "<name>", "header": "<first line>", "reason": "<duplicate|stale|wrong-sender|unrelated>" }`.
-- Rewrite the whole file after every state change. Do not touch any other file.
+- Rewrite the whole file after every state change. Do not touch any other file yourself.
+  The HTML page is written only by the renderer script (see [HTML page](#html-page)).
 
 ## Start a round
 1. Do not start a round while another `rounds/C*.json` is still `"pending"`. Tell the
@@ -100,8 +104,9 @@ Check, in order:
    On the next valid RESULT for that role, set it back to `completed`. When `attempts`
    reaches 3, leave it `invalid` and send nothing more.
 7. Never reply to rejected messages (this prevents loops). Just record them.
-8. Rewrite the JSON. When all three are `completed`, set the round to `completed` and
-   show the three results to the user, with the round ID and file path.
+8. Rewrite the JSON. When all three are `completed`, set the round to `completed`, render
+   the HTML page (see [HTML page](#html-page)), and show the three results to the user,
+   with the round ID, the JSON path and the HTML path.
 
 ## Idle notices (missing results)
 Each TASK or REVISE was sent with `notify_when_idle: true`. When a
@@ -114,7 +119,24 @@ Each TASK or REVISE was sent with `notify_when_idle: true`. When a
 If a specialist session is gone, no notice may arrive. Recovery is manual:
 `/creative-round status`, then `resend <role>` or `close`.
 
+## HTML page
+When the round becomes `completed`, or after `close`, run this one command from the project
+root (it works from both the Bash and the PowerShell tool):
+```
+powershell -NoProfile -File Render-Round.ps1 -Round <round>
+```
+- It reads `rounds/<round>.json` and writes `html/<round>.html` plus `html/index.html`.
+  It is deterministic: no model rewrites anything, and every text is HTML-escaped and
+  shown exactly as stored.
+- **Never write or edit the HTML yourself,** and never pass specialist text on the command
+  line. The script reads the JSON on its own.
+- It never presents an unfinished round as completed. Incomplete, pending or inconsistent
+  records get a visible "not completed" banner.
+- Exit code 1 means the record was refused (for example, malformed JSON). Report the
+  printed `ERROR` line as it is. Do not "fix" the JSON content to make it render.
+- Running the command may need the user's approval in `manual` mode.
+
 ## Report to a requesting session
 If another session asked you to run the round, send it the final summary with
 `SendMessage`, using its `from` attribute as `to`: round ID, topic, the status of each
-role, and the three texts.
+role, the three texts, and the HTML path with the renderer's output line.

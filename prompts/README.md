@@ -5,17 +5,21 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **16 user inputs:** 10 typed or pasted prompts and 6 answers to Claude's clarification
-  dialogs, in [chronological order](#chronological-index).
-- **80 inter-agent messages and 4 agent startup prompts,** in
+- **23 user inputs:** 12 typed or pasted prompts (one of them typed mid-turn) and 11 answers
+  to Claude's clarification dialogs, in [chronological order](#chronological-index).
+  01–16 come from the first computer (milestones 1–4), 17–23 from the second computer
+  (milestone 5).
+- **120 inter-agent messages and 4 agent startup prompts,** in
   [`agent-communication/`](agent-communication/).
 
 All times are UTC on 2026-11-30.
 
 ## How the prompts were recovered
 - **Source:** the development session's transcript, the only development session for this
-  project on this machine (milestones 1–4, handoff, and this request). The four agent
-  sessions' transcripts were used for agent communication.
+  project on the first computer (milestones 1–4, handoff, and prompt 16). Prompts 17–23 come
+  from the single development session on the second computer (milestone 5), exported the same
+  way by a script. The four agent sessions' transcripts on each computer were used for agent
+  communication.
 - **User prompts:** the transcript's user records whose content is a plain string. The CLI
   wraps pasted text in invisible `<pasted_content id="…">` tags. Those tags were removed,
   and the text between them is kept byte for byte. A check after export compared every
@@ -49,7 +53,14 @@ All times are UTC on 2026-11-30.
 | 13 | [13-milestone4-creative-rounds.md](13-milestone4-creative-rounds.md) | 12:14:26 | 4 | Prompt | Milestone 4 specification: creative delegation and result collection |
 | 14 | [14-answer-approve-master-writes.md](14-answer-approve-master-writes.md) | 12:17:12 | 4 | Answer | Permission decision: proceed; the user approves the master's file writes |
 | 15 | [15-handoff-preparation.md](15-handoff-preparation.md) | 12:24:08 | Handoff | Prompt | Prepare the complete handoff after milestone 4 |
-| 16 | [16-prompt-documentation.md](16-prompt-documentation.md) | 12:29:55 | Docs | Prompt | This request: document all original prompts |
+| 16 | [16-prompt-documentation.md](16-prompt-documentation.md) | 12:29:55 | Docs | Prompt | Document all original prompts |
+| 17 | [17-milestone5-html-presentation.md](17-milestone5-html-presentation.md) | 12:36:50 | 5 | Prompt | Milestone 5 specification: take over on a new computer, verify the mesh, HTML presentation, prompt documentation, commit and push |
+| 18 | [18-answer-agents-launched.md](18-answer-agents-launched.md) | 12:47:35 | 5 | Answer | Launcher step: the user ran `Start-Agents.ps1` in a normal terminal |
+| 19 | [19-midturn-reopen-painter.md](19-midturn-reopen-painter.md) | 12:48:08 | 5 | Prompt (mid-turn) | Troubleshooting: the painter session had exited and had to be opened again |
+| 20 | [20-answer-painter-relaunched.md](20-answer-painter-relaunched.md) | 12:51:28 | 5 | Answer | Launcher step: painter restarted in its tab with `-Role painter` |
+| 21 | [21-answer-approve-joker-read.md](21-answer-approve-joker-read.md) | 12:55:37 | 5 | Answer | Permission decision: joker may read the mesh-check skill file (outside `joker/`) |
+| 22 | [22-answer-approve-round-c003.md](22-answer-approve-round-c003.md) | 12:56:16 | 5 | Answer | Permission decision: approve the master's `rounds/` writes and renderer command for C003 |
+| 23 | [23-answer-noreply-commit-email.md](23-answer-noreply-commit-email.md) | 13:05:07 | 5 | Answer | Push decision: GitHub refused the push (email privacy), so commits use the account's no-reply address (repo-local config) |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -62,15 +73,21 @@ Each file lists the messages in send order.
 | [03-mesh-check-R1409.md](agent-communication/03-mesh-check-R1409.md) | 3 | Full-mesh check R1409, after the reporting rule was fixed | 32 |
 | [04-creative-round-C001.md](agent-communication/04-creative-round-C001.md) | 4 | Creative round C001 "חורף ישראלי": operator request, 3 TASK, 3 RESULT, summary | 8 |
 | [05-creative-round-C002.md](agent-communication/05-creative-round-C002.md) | 4 | Creative round C002 "קפה של בוקר" | 8 |
+| [06-mesh-check-R1452.md](agent-communication/06-mesh-check-R1452.md) | 5 | Full-mesh check R1452 on the second computer: operator request, MESH-START, 12 PING, 12 PONG, reports, result | 32 |
+| [07-creative-round-C003.md](agent-communication/07-creative-round-C003.md) | 5 | Creative round C003 "גשם ראשון": operator request, 3 TASK, 3 RESULT, summary with the renderer output | 8 |
 
 ## Skills (the prompts that agents execute)
 Both skills are tracked by Git. They are the reusable instructions the `master` session
 follows.
 
-| Skill | Location | Created by prompt | Used in |
+| Skill | Location | Created / changed by prompt | Used in |
 |---|---|---|---|
-| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3) | `agent-communication/02`, `03` |
-| `/creative-round <topic> \| status \| resend <role> \| close` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4) | `agent-communication/04`, `05` |
+| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06` |
+| `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07` |
+
+The skill calls a deterministic script rather than a prompt:
+[`Render-Round.ps1`](../Render-Round.ps1) (created by prompt 17) turns `rounds/<id>.json` into
+`html/<id>.html`. No model writes the HTML.
 
 Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
 [`painter/CLAUDE.md`](../painter/CLAUDE.md), [`poem/CLAUDE.md`](../poem/CLAUDE.md) and
@@ -92,8 +109,14 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
   documentation-lookup helper (questions about the official Claude Code docs). They were
   not user prompts and not part of the four-agent system. Harness-generated notices
   ("Tool loaded.", system reminders) were also left out.
-- **Other machines:** sessions the collaborator runs on another computer are not in this
-  machine's history. Add them as described below.
+- **Second computer (milestone 5):**
+  - The first painter session there exited before it registered and saved **no transcript**,
+    so its startup exchange cannot be recovered (prompt 19). Its replacement got the same
+    launcher startup prompt as in `agent-communication/01`, and so did the other three agents.
+  - Records the CLI writes when Claude views a screenshot (`[Image: original …]`) are
+    harness output, not user text, and were left out.
+  - Non-text actions are documented only through answers 18, 20, 21 and 22: folder-trust
+    confirmations, running the launcher, and approving prompts in the agent tabs.
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:

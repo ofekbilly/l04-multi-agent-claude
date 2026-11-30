@@ -166,11 +166,81 @@ In `manual` mode the master asks you to approve its writes to `rounds/`.
 
 Results so far: [`docs/creative-rounds-report.md`](docs/creative-rounds-report.md).
 
+## HTML presentation
+Each finished round becomes a self-contained HTML page, `html/<round>.html`, plus an index,
+`html/index.html`. Pages are built by [`Render-Round.ps1`](Render-Round.ps1), a small
+deterministic PowerShell script. No model rewrites the HTML, so specialist texts appear
+exactly as they were sent.
+
+**Automatic.** When a round completes, or after `/creative-round close`, the master runs the
+renderer as the last step of the skill (approve the command in its tab). To re-render from
+the master tab: `/creative-round render C003`, or `/creative-round render` for all rounds.
+
+**By hand** (any terminal, project root):
+```powershell
+.\Render-Round.ps1               # every rounds/C###.json, plus html/index.html
+.\Render-Round.ps1 -Round C003   # one round, plus the index
+start html\index.html            # open in the default browser
+```
+
+What the page shows:
+- The round ID and topic.
+- The round status, and how many of the three results were accepted.
+- Each work with its author (`painter`, `poem`, `joker`), its status and its attempt number.
+- The source file and its SHA-256.
+
+Rendering rules:
+- **Honest status.** A round is shown as completed only if the record says `completed`
+  **and** all three roles are completed with content. Pending, incomplete or inconsistent
+  rounds get a red "not completed" banner and placeholders for missing results.
+- **Bad records are refused.** Malformed JSON, invalid UTF-8 or wrong field types get no
+  page, and the script exits with code 1.
+- **Hebrew and RTL.** The page is `lang="he" dir="rtl"` and the poem and joke are RTL blocks.
+  Each line takes its direction from its own text (`unicode-bidi: plaintext`), so mixed
+  Hebrew/English lines keep their logical order.
+- **ASCII art.** It sits in an LTR `<pre>` with a monospace font. Ligatures and kerning are
+  off, so `==` and `--` are not merged, and the art scales down to fit a phone screen.
+- **Safe.** Every text is HTML-escaped (`& < > " '`). Nothing in the page is executable: no
+  scripts, no external fonts, no CDNs, no network requests.
+- **Design.** Israeli winter: blue-grey "rain" paper, a slate window for the art, and
+  clementine and anemone (כלנית) accents. The page works in light and dark mode and has a
+  print stylesheet (black on white, cards never split).
+- **Accessible.** Semantic headings, a skip link, visible focus, and an `aria-label` on the
+  art.
+
+Tests (no dependencies, PowerShell 5.1 or 7):
+```powershell
+powershell -NoProfile -File tests\Test-RenderRound.ps1    # 91 passed, 0 failed
+```
+
+The screenshots below are real headless-Edge captures of the committed pages:
+
+| C003 "גשם ראשון" (made on the second computer) | Phone width (390 px) |
+|---|---|
+| ![C003](docs/screenshots/C003-desktop.png) | ![C001 mobile](docs/screenshots/C001-mobile.png) |
+
+| Index | Incomplete round (synthetic **test fixture**, not a real round) |
+|---|---|
+| ![Index](docs/screenshots/index-desktop.png) | ![Fixture](docs/screenshots/fixture-incomplete.png) |
+
+More: [C001](docs/screenshots/C001-desktop.png), [C002](docs/screenshots/C002-desktop.png),
+and the full report in [`docs/html-presentation-report.md`](docs/html-presentation-report.md).
+
+## Complete workflow
+1. In a normal terminal, run `.\Start-Agents.ps1`. Confirm folder trust in each tab and wait
+   for four `ready` lines.
+2. In the master tab, run `/mesh-check`. Expect 12/12.
+3. In the master tab, run `/creative-round <topic>`. Approve the `rounds/` write and the
+   renderer command.
+4. Open `html\<round>.html` or `html\index.html`.
+
 ## Permissions (what needs a human)
 | When | What to do |
 |---|---|
 | First launch on a machine | Each tab may ask whether you trust the folder. Confirm once per folder |
 | Master writes `rounds/*.json` | Approve the write in the master tab ("allow for this session" is fine) |
+| Master runs `Render-Round.ps1` | Approve the command in the master tab |
+| A specialist asks to read a file outside its folder (seen once: joker reading the mesh-check skill) | Harmless; approve or deny. Don't leave it pending, or that agent stalls |
 | Messaging, `ListAgents`, reading skills | Nothing; no prompt |
 
 All agents run in `--permission-mode manual`. Bypass modes are deliberately not supported:
@@ -184,6 +254,8 @@ they would put incoming messages on hold, and they remove the safety prompts.
 | A tab shows the startup text but no `ready` line | It is waiting for the folder-trust prompt. Confirm it |
 | `/mesh-check` or a round stalls | In the master tab, `/creative-round status`, then `resend <role>` or `close`. Check that the specialist's tab is still alive |
 | `SendMessage` says `Not delivered: this session keeps answering other sessions` | Type any prompt in that session to resume sending (the docs' loop throttle) |
+| One agent's tab says `Claude session '<role>' ended` (or never got a `ready` line) | In that tab, run `..\Start-Agents.ps1 -Role <role>` (`.\Start-Agents.ps1 -Role master` for the master). That restarts just that agent with the same name and mode. Check `ListAgents` shows the name once |
+| `Render-Round.ps1` prints `ERROR … No page written` | The record is malformed or its ID doesn't match the file name. Fix the round state through the skill (`status`, `close`), never by editing the creative text |
 | You edited a `CLAUDE.md` | Relaunch the agents. Running sessions do not reload CLAUDE.md, although skills are reloaded live |
 | The script is blocked by execution policy | `Unblock-File .\Start-Agents.ps1`, or run it from `pwsh`, which allows local scripts by default |
 
@@ -195,15 +267,16 @@ they would put incoming messages on hold, and they remove the safety prompts.
 | 2 | Terminal launcher `Start-Agents.ps1`: four named, interactive sessions in their own directories, all in the same permission mode, with preflight checks | ✅ Done |
 | 3 | Full-mesh PING/PONG with native `ListAgents`/`SendMessage`, the `/mesh-check` skill, and a verified report (12/12) | ✅ Done |
 | 4 | `/creative-round`: parallel delegation, validation, round state in `rounds/<id>.json` | ✅ Done |
-| 5 | HTML presentation generated from `rounds/*.json` | ⏳ Next |
-| 6 | Shared task board showing task status across agents | ⏳ |
+| 5 | HTML presentation: deterministic renderer, `/creative-round` integration, tests, and a cross-machine run (mesh 12/12, round C003) | ✅ Done |
+| 6 | Shared task board showing task status across agents | ⏳ Next |
 | 7 | Final review, demo run, documentation and submission | ⏳ |
 
-Details and recommendations for milestones 5–7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
+Details and recommendations for milestones 6–7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
 
 ## Prompt documentation
 The course requires the original prompts. All of them are recorded verbatim in
-[`prompts/`](prompts/README.md): 16 user prompts and answers in chronological order, plus
+[`prompts/`](prompts/README.md): 23 user prompts and answers in chronological order (01–16 from
+the first computer, 17–23 from the second), plus
 the exact task messages exchanged between the agents (`prompts/agent-communication/`).
 **Every new development session must add its user prompts there.** See the rules at the
 end of `prompts/README.md`.

@@ -85,6 +85,8 @@ parallel `TASK`s, validation of each `RESULT`, `REVISE` requests where needed, a
 state saved in `rounds/<round>.json`. Task IDs have the form `<round>.<role>`, for example
 `C001.poem`. The user may start a round, or another local session may request one in a
 message. Write only inside `rounds/`. The session may ask the user to approve those writes.
+When a round ends, render its page with `powershell -NoProfile -File Render-Round.ps1 -Round
+<round>`. That script alone writes `html/`. Never write or edit HTML yourself.
 
 ## Connectivity check
 `/mesh-check [run-id]` (`.claude/skills/mesh-check/SKILL.md`) runs the full-mesh PING/PONG

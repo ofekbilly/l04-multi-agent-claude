@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Render-Round.ps1 (L04 milestone 5)">
+<meta name="description" content="Creative round C001 (completed): ASCII art by painter, a Hebrew poem by poem, a Hebrew joke by joker.">
+<title>C001 · חורף ישראלי · סבב יצירה L04</title>
+<style>
+:root{
+  --paper:#e8ecee;--sheet:#f8f9f9;--ink:#1c2630;--ink-2:#4a5964;--rule:#c9d2d8;
+  --rain:#8a9daa;--slate:#33485b;--citrus:#d97f26;--citrus-ink:#99500f;
+  --anemone:#b12f39;--olive:#3c6a4c;--art-bg:#26333e;--art-ink:#e7ecef;
+  --serif:"Frank Ruehl CLM","FrankRuehl","David CLM","David","Times New Roman",serif;
+  --sans:"Segoe UI","Rubik","Assistant","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;
+  --mono:"Cascadia Mono","Consolas","DejaVu Sans Mono","Menlo","Courier New",monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#141b21;--sheet:#1b242c;--ink:#e3e8eb;--ink-2:#a9b6bf;--rule:#33414c;
+  --rain:#5d7180;--slate:#9fb6c9;--citrus:#e9974a;--citrus-ink:#f0ad6b;
+  --anemone:#ec6b74;--olive:#7fbf93;--art-bg:#0e1419;--art-ink:#dfe6ea;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+.rain{height:.8rem;background:repeating-linear-gradient(100deg,transparent 0 9px,var(--rain) 9px 10px);opacity:.55}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 3rem}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--sheet);padding:.4rem .8rem;z-index:1}
+.masthead{border-bottom:3px double var(--rule);padding-bottom:1.5rem;margin-bottom:2rem}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;color:var(--ink-2);font-size:.92rem;margin:0}
+.kicker .sun{width:.8rem;height:.8rem;border-radius:50%;background:var(--citrus);flex:none}
+.en{font-family:var(--sans)}
+.round-id{font-family:var(--mono);font-size:.85rem;letter-spacing:.06em;color:var(--slate);border:1px solid var(--rule);background:var(--sheet);padding:0 .5rem;border-radius:2px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.5rem,8vw,4.75rem);line-height:1.08;margin:.5rem 0 .5rem;overflow-wrap:anywhere}
+.dek{max-width:46rem;color:var(--ink-2);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2)}
+.meta b{color:var(--ink);font-weight:600}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;padding:0 .6rem;border-radius:999px;border:1.5px solid currentColor;line-height:1.6;white-space:nowrap;vertical-align:.08em}
+.chip.ok{color:var(--olive)}.chip.wait{color:var(--slate)}.chip.bad{color:var(--anemone)}
+.banner{margin:0 0 2rem;padding:1rem 1.25rem;border:1.5px solid var(--anemone);border-inline-start-width:.55rem;background:var(--sheet)}
+.banner p{margin:0}.banner strong{color:var(--anemone)}
+.piece{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--slate);padding:clamp(1rem,3vw,1.75rem);margin:0 0 1.5rem}
+.piece.is-bad{border-top-color:var(--anemone)}
+.piece-head{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:baseline;margin-bottom:1.1rem}
+.num{grid-row:span 2;font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--citrus)}
+h2{margin:0;font-family:var(--serif);font-size:1.6rem;line-height:1.25}
+h2 .en{font-size:.85rem;font-weight:400;color:var(--ink-2);margin:0 .2rem}
+.nowrap{white-space:nowrap}
+.byline{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink);background:var(--paper);padding:0 .35rem;border-radius:2px}
+.art{margin:0}
+.canvas{direction:ltr;background:var(--art-bg);color:var(--art-ink);border-radius:3px;padding:clamp(.75rem,3vw,1.5rem);overflow-x:auto}
+.canvas pre{width:max-content;margin:0 auto;font-family:var(--mono);font-size:min(1rem,calc((100vw - 7rem) / (var(--cols) * .6)));line-height:1.22;white-space:pre;tab-size:8;direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0;font-kerning:none}
+figcaption{margin-top:.6rem;font-size:.82rem;color:var(--ink-2)}
+.pair{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+.pair .piece{margin:0}
+@media (min-width:56rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.verse{margin:0;font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.42rem);line-height:1.95;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;padding-inline-start:1.1rem;border-inline-start:3px solid var(--citrus);overflow-wrap:anywhere}
+.joke{margin:0;font-size:1.12rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.void{margin:0;padding:1.1rem;border:1.5px dashed var(--anemone);color:var(--anemone)}
+.flagged{opacity:.8;border-inline-start-color:var(--anemone)}
+.flag-label{font-size:.85rem;color:var(--anemone);margin:0 0 .6rem}
+.note{font-size:.88rem;color:var(--anemone);margin:.8rem 0 0}
+.rounds{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.rounds li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--slate);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.rounds .topic{font-family:var(--serif);font-size:1.55rem;flex:1 1 12rem}
+.rounds .roles{font-size:.88rem;color:var(--ink-2)}
+a{color:var(--slate);text-underline-offset:.18em}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+.foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
+.foot p{margin:.25rem 0}
+.foot code{font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere}
+@media print{
+  :root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--art-bg:#fff;--art-ink:#000;--slate:#000}
+  @page{margin:15mm}
+  body{font-size:11pt}
+  .rain,.skip,.backlink{display:none}
+  .wrap{max-width:none;padding:0}
+  .piece,.banner,.rounds li{break-inside:avoid}
+  .canvas{border:1px solid #000;overflow:visible}
+  .canvas pre{font-size:9pt}
+  .pair{grid-template-columns:1fr}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body data-round="C001" data-round-status="completed">
+<a class="skip" href="#painter">דלגו ליצירות</a>
+<div class="rain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="masthead">
+<p class="kicker"><span class="sun" aria-hidden="true"></span><span>סבב יצירה · <span lang="en" dir="ltr">L04 creative round</span></span><span class="round-id" lang="en" dir="ltr">C001</span><span class="chip ok">הושלם · <span lang="en">completed</span></span><a class="backlink" href="index.html">כל הסבבים</a></p>
+<h1 dir="auto">חורף ישראלי</h1>
+<p class="dek">הסוכן הראשי (<span lang="en" dir="ltr">master</span>) שלח את הנושא לשלושה סוכני <span lang="en" dir="ltr">Claude Code</span> עצמאיים, שעבדו במקביל. כל יצירה מוצגת כפי שנשלחה, בלי עריכה.</p>
+<ul class="meta">
+<li>סטטוס הסבב: <b>הושלם</b> <span lang="en" dir="ltr">(completed)</span></li>
+<li>תוצרים מאושרים: <b>3 מתוך 3</b></li>
+<li>הודעות שנדחו: <b>0</b></li>
+</ul>
+</header>
+<main>
+<section class="piece" id="painter" aria-labelledby="h-painter" data-role="painter" data-role-status="completed">
+<header class="piece-head"><span class="num" aria-hidden="true">01</span>
+<h2 id="h-painter">ציור ASCII <span class="en" lang="en" dir="ltr">ASCII art</span></h2>
+<p class="byline">מאת <span class="agent" lang="en" dir="ltr">painter</span> · סוכן הציור · <span class="chip ok">הושלם · <span lang="en">completed</span></span> · <span class="nowrap">ניסיון 1</span></p></header>
+<figure class="art"><div class="canvas" style="--cols:45"><pre dir="ltr" lang="en" translate="no" role="img" tabindex="0" aria-label="ASCII art by painter. Topic: חורף ישראלי" data-content="painter">
+        .-~~~-.               .-~~~~-.
+   .- ~(       )~ -.     .- ~(        )~ -.
+  (_________________)   (___________________)
+    &#39; / &#39; / &#39; / &#39; /        &#39; / &#39; / &#39; / &#39; /
+   / &#39; / &#39; / &#39; / &#39;        / &#39; / &#39; / &#39; / &#39;
+    &#39; / &#39; / &#39; / &#39; /        &#39; / &#39; / &#39; / &#39; /
+
+     __ \  |  / __                .-&#39;&#39;&#39;&#39;&#39;-.
+       &#39;-.\|/.-&#39;                .&#39;_.-._.-._&#39;.
+     ---==(*)==---                    |
+        .&#39; | &#39;.        .-&quot;-.        o |
+           |          (o o o)      /|-&#39;
+           |           (o o)        |
+           |             |         / \
+  _________|_____________|________________
+  ~~ ~~~ ~~ ~~~~ ~~ ~~~ ~~ ~~~ ~~~~ ~~ ~~~
+         I S R A E L I   W I N T E R</pre></div>
+<figcaption>17 שורות × 45 עמודות, בגופן ברוחב קבוע ומשמאל לימין, בדיוק כפי שצויר. <span lang="en" dir="ltr">Monospace, left-to-right, unaltered.</span></figcaption></figure>
+</section>
+<div class="pair">
+<section class="piece" id="poem" aria-labelledby="h-poem" data-role="poem" data-role-status="completed">
+<header class="piece-head"><span class="num" aria-hidden="true">02</span>
+<h2 id="h-poem">שיר בארבע שורות <span class="en" lang="en" dir="ltr">Four-line poem</span></h2>
+<p class="byline">מאת <span class="agent" lang="en" dir="ltr">poem</span> · סוכן השירה · <span class="chip ok">הושלם · <span lang="en">completed</span></span> · <span class="nowrap">ניסיון 1</span></p></header>
+<p class="verse" dir="rtl" lang="he" data-content="poem">ענן אפור נח מעל הגבעות,
+והגשם שוטף את כל הרחובות;
+בבוקר שמש, בצהריים סערה,
+ובחדשות: &quot;הכנרת עלתה!&quot; — איזו בשורה.</p>
+</section>
+<section class="piece" id="joker" aria-labelledby="h-joker" data-role="joker" data-role-status="completed">
+<header class="piece-head"><span class="num" aria-hidden="true">03</span>
+<h2 id="h-joker">בדיחה <span class="en" lang="en" dir="ltr">Joke</span></h2>
+<p class="byline">מאת <span class="agent" lang="en" dir="ltr">joker</span> · סוכן ההומור · <span class="chip ok">הושלם · <span lang="en">completed</span></span> · <span class="nowrap">ניסיון 1</span></p></header>
+<p class="joke" dir="rtl" lang="he" data-content="joker">– אמא, בתחזית אמרו שמחר מגיע החורף!
+– מהר, תוציא את מעיל הפוך, הצעיף והכפפות!
+– רגע, כמה מעלות יהיו?
+– תשע־עשרה. תתלבש חם!</p>
+</section>
+</div>
+</main>
+<footer class="foot">
+<p>מקור: <code lang="en" dir="ltr">rounds/C001.json</code> · <span lang="en" dir="ltr">SHA-256</span> <code lang="en" dir="ltr">a487d619af55b9addc6ee1410265b3b6978d0ebce05c1fbc4591d4fdc3879ab5</code></p>
+<p>הדף נוצר באופן דטרמיניסטי על ידי <code lang="en" dir="ltr">Render-Round.ps1</code>. כל טקסט עבר קידוד <span lang="en" dir="ltr">HTML</span> ונשמר בדיוק כפי שהסוכן שלח אותו. הדף אינו טוען משאבים חיצוניים.</p>
+</footer>
+</div>
+</body>
+</html>
