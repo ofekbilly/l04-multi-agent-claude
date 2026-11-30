@@ -11,16 +11,46 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: academic report production has begun (milestone 8 of 14).**
-> - **Infrastructure complete (milestones 1–7):** verified on two Windows computers, with
->   203/203 automated tests passing.
-> - **Milestone 8, done:**
->   - the Assignment 02 requirements were analyzed from the official sources;
->   - mesh **M8A 12/12**;
->   - a real **expert committee** of the four agents met on board **B004** (7/7) and produced
->     the **PRD** for the report topic, **Project Sentinel**.
-> - **Next:** milestones 9–14 produce the LuaLaTeX report in Hebrew
->   (see [`academic/planning/`](academic/planning/README.md)).
+> **Status: report production, milestone 9 of 14 done.**
+> - **Infrastructure (milestones 1–7):** complete, verified on two computers.
+> - **Milestone 8:** requirements analysis, expert committee (B004) and the PRD for **Project
+>   Sentinel**.
+> - **Milestone 9:**
+>   - a **professional academic team** of six independent sessions (director, writer,
+>     publisher, detector, fixer, redteam) with **15 Skills**;
+>   - the `report/` LuaLaTeX foundation with a custom class, `sentinel.cls` v0.4;
+>   - Python 3.12 for the graphs;
+>   - a real Detector → Fixer → verification workflow: **38 findings, 36 verified**;
+>   - **gate G1 PASS** after three QA rounds.
+> - **Automated tests:** 115 + 107 passing.
+> - **Next:** chapter production (milestones 10–14), see [`report/PLAN.md`](report/PLAN.md).
+
+## Academic production team (milestone 9)
+| Session | Responsibility | Skills |
+|---|---|---|
+| `director` | Orchestration, project management, requirements enforcement, final acceptance | `sentinel-director`, `qa-super` |
+| `writer` | Academic research, chapter planning, content production | `report-writer` |
+| `publisher` | LaTeX architecture, typography, visual identity, figures | `report-publisher` |
+| `detector` | Independent detection of factual, technical, structural and visual defects | `report-detector` + `qa-BiDi`, `qa-table`, `qa-code`, `qa-img`, `qa-typeset`, `qa-infra`, `qa-cls-version` |
+| `fixer` | Correction of verified defects through Skills or the document class | `report-fixer` |
+| `redteam` | Independent critical review | `report-redteam` |
+
+- **Running it:** start the team with `.\Start-Agents.ps1 -Team academic`. Each session runs in
+  `team/<role>/` with its own role file.
+- **Coordination:** the shared task board, `director` being the coordinator.
+- **Skills:** listed with their files in [`report/SKILLS.md`](report/SKILLS.md).
+- **Registers:** defects in [`report/qa/`](report/qa/README.md), quality gates in
+  [`report/qa/gates.md`](report/qa/gates.md).
+- **Full milestone account:**
+  [`docs/academic-team-report.md`](docs/academic-team-report.md). It includes the Claude
+  usage-limit interruption and how the team recovered from it.
+- **Demo team:** the creative demo (master, painter, poem, joker) is unchanged.
+
+| Typography test (CLS v0.4): Hebrew with English terms, numbers, currency, a Slate assumption box and lists | Table (caption above, status cue) and a Python graph labelled SYNTHETIC |
+|---|---|
+| ![Mixed Hebrew-English page](docs/screenshots/typography-v04-mixed-text.png) | ![Table and graph page](docs/screenshots/typography-v04-table-graph.png) |
+
+![Board B006: QA rounds Q2 and Q3 and the G1 decision, run by the academic team](docs/screenshots/board-B006-desktop.png)
 
 ## Assignment 02: Project Sentinel preliminary report
 The agent team built here now produces the course's **preliminary report** (דוח מכין):
@@ -34,8 +64,8 @@ system itself is not implemented.
 | [Requirements analysis](academic/planning/01-requirements-analysis.md) | Each requirement from the assignment PDF, the Moodle instructions, the preliminary-report booklet and the lesson summaries, with source and class (mandatory / recommended / own decision) |
 | [Traceability matrix v2](academic/planning/02-requirements-traceability-matrix.md) | Requirement → artifact → quality gate → milestone → status |
 | [Committee reports](academic/planning/03-committee-reports.md) · [Consolidation](academic/planning/04-committee-consolidation.md) | Verbatim reports of the expert committee, the cross red team, the chair's decisions and the operator's independent verification |
-| [**PRD**](academic/planning/PRD.md) | Vision, problem, objectives and scope of Sentinel; the report's structure, standards, LaTeX and design specification, agent roles (Writer, Detector, Fixer, red team), quality gates, risks, definition of done |
-| [Production plan](academic/planning/05-production-plan.md) | Milestones 9–14 under the 2026-12-01 deadline |
+| [**PRD**](report/PRD.md) | Vision, problem, objectives and scope of Sentinel; the report's structure, standards, LaTeX and design specification, agent roles (Writer, Detector, Fixer, red team), quality gates, risks, definition of done |
+| [Production plan](report/PLAN.md) | Milestones 9–14 under the 2026-12-01 deadline |
 
 The expert committee on board B004:
 1. Three agents worked independently: **poem** on the academic requirements, **joker** on
@@ -250,8 +280,10 @@ transcripts are not committed; the exact messages are in
 | Board **B003**: failure and recovery (after the fixes) | 2 | **5/5**; joker **failed** T4 at attempt 1, the master **recovered** it, poem completed it at attempt 2; painter's ASCII art stored byte-exact via heredoc |
 | Mesh **M8A** (milestone 8, after the partner's milestones 5–7 were pulled) | 1 | **12/12**, 32 messages, all delivered |
 | Board **B004**: Project Sentinel expert committee | 1 | **7/7**; E1–E3 independent experts, X1–X3 cross red team, C1 chair consolidation through dependencies; every task on attempt 1 |
+| Board **B005**: academic team check-in and QA round Q1 | 1 | 15/15 (one recovery after the Claude usage limit); 6 check-ins; detector found 20 defects; red team "NOT ACCEPTED"; fixer CLS v0.2; G1 **FAIL** (3 new CLS findings) |
+| Board **B006**: QA rounds Q2 and Q3 | 1 | 8/8; CLS v0.3 then v0.4; **G1 PASS** with 2 carried findings; 36 of 38 findings verified |
 
-**Automated: 204 passed, 0 failed** (milestone 8 re-run: renderer 107, task board 97; 203 at milestone 7, plus the check for the new board page).
+**Automated: 222 passed, 0 failed** (milestone 9: task board 115, which adds 16 academic-identity and attribution tests and up-to-date checks for the new board pages; renderer 107).
 - Race tests start 12 real processes released together.
 - Negative controls show that the tests catch the defects they target.
 - Tests are separate from live behavior; untested live paths are listed in the
@@ -317,7 +349,9 @@ All of these are explained in the [review report](docs/infrastructure-review-rep
 | [`docs/html-presentation-report.md`](docs/html-presentation-report.md) | Milestone 5: renderer, second-computer setup, tests |
 | [`docs/creative-rounds-report.md`](docs/creative-rounds-report.md), [`docs/connectivity-report.md`](docs/connectivity-report.md) | Milestones 4 and 3 |
 | [`academic/planning/`](academic/planning/README.md) | Milestone 8: requirements analysis, traceability matrix, committee reports and consolidation, PRD, production plan |
-| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–38, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–14`). Required by the course |
+| [`docs/academic-team-report.md`](docs/academic-team-report.md) | Milestone 9: professional team, LaTeX foundation, QA rounds Q1–Q3, gate G1, the usage-limit interruption and recovery |
+| [`report/`](report/README.md) | The LaTeX report project: PRD, PLAN, TODO, SKILLS, `sentinel.cls`, chapters, figures, tools, QA register |
+| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–41, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–16`). Required by the course |
 
 ## Repository layout
 ```
@@ -331,6 +365,7 @@ docs/  docs/screenshots/                                reports and genuine scre
 prompts/  prompts/agent-communication/                  prompt and message history
 academic/planning/                                      Assignment 02 requirements, committee, PRD, plan
 academic/sources/                                       course-material extracts (git-ignored, copyrighted)
+team/<role>/  report/                                  academic team (M9) and the LaTeX report project
 ```
 
 ## Milestones
@@ -344,8 +379,8 @@ academic/sources/                                       course-material extracts
 | 6 | Shared task board with OS-level concurrency control (`/task-board`) | ✅ |
 | 7 | Independent red-team review, corrections, live regression, final documentation | ✅ |
 | 8 | Assignment 02 requirements, expert committee (B004), Project Sentinel PRD, production plan | ✅ |
-| 9 | Report skeleton: `report/`, custom CLS, LuaLaTeX build, stress page | ⬜ |
-| 10 | Report Skills: Writer, Detector, Fixer, red team, QA | ⬜ |
+| 9 | Professional academic team, 15 Skills, `report/` foundation, `sentinel.cls` v0.4, Python, QA workflow, gate G1 PASS | ✅ |
+| 10 | Chapter wave 1: sources, ch1–ch2 and their figures, QA | ⬜ |
 | 11–12 | Chapters, Python graphs, TikZ illustrations | ⬜ |
 | 13 | Full QA, red team, incident investigations | ⬜ |
 | 14 | Final PDF, README evidence, reproducibility, submission | ⬜ |

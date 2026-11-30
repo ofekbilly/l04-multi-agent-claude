@@ -1,0 +1,347 @@
+{
+    "schema":  1,
+    "board":  "B006",
+    "title":  "Sentinel M9 - QA round Q2 and gate G1 re-decision",
+    "created":  "2026-11-30 18:41:04 UTC",
+    "updated":  "2026-11-30 19:05:13 UTC",
+    "tasks":  [
+                  {
+                      "id":  "F2",
+                      "description":  "FIX ROUND Q2 with the report-fixer Skill for the open CLS findings F-025, F-026 and F-027. Fix each through sentinel.cls with one version bump to v0.3 and changelog lines naming the IDs. Add a case for each to tests/typography-test.tex if it is not already covered, so that the stress page shows it. Rebuild typography-test, inspect every page image, and confirm that the earlier verified findings F-006 to F-023 still hold. Fill root cause, why previous checks missed it, corrective and preventive action, and set status fixed.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Fix round Q2 done; F-025, F-026, F-027 status fixed, verification pending. One bump to sentinel.cls v0.3 with changelog lines naming all three. F-026: under the RTL body direction the geometry left margin is the physical right one, so geometry is now left=3.0cm right=2.5cm; measured on 100 dpi renders, body pages span 2.49 to 17.98 cm, giving a 3.0 cm binding margin on the right per PRD s.11. F-025: for the same reason fancyhdr L is the physical right; chapter name and page N of M moved to L, SENTINEL, strip and ID to R. F-027: babel layout=lists added; bibliography labels now at the block edge. The exact v0.2 trigger is not identified, because v0.1 cannot be rebuilt; stated in the finding. Test cases: all three are already shown by typography-test - margins and header or footer on every page, bibliography on page 9 - so no new case was needed. Build typography-test: 9 pages, 0 errors, 0 missing glyphs, 0 overfull, biber clean, exit 0. I checked all 9 page images; F-006 to F-023 still hold. Preventive rules added to Skills report-publisher, qa-typeset and report-fixer: check every page including the last. Observation, not recorded: a Hebrew itemize bullet U+2022 is a missing glyph in David CLM, in v0.2 and v0.3 alike; the typography test has no Hebrew list.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:41:12 UTC",
+                      "claimed":  "2026-11-30 18:41:21 UTC",
+                      "finished":  "2026-11-30 18:46:30 UTC"
+                  },
+                  {
+                      "id":  "V3",
+                      "description":  "VERIFICATION Q2. 1. Verify F-025, F-026 and F-027 at their evidence locations with measurements as in the findings. 2. Verify the operator TOOL fixes F-028 and F-029: after a build, no staging folder remains in the temp sentinel-build folder; and powershell -NoProfile -File ../../tests/Test-TaskBoard.ps1 runs to the end from your Bash. 3. Full regression of the G1 families on typography-test v0.3: build, scan all, render and inspect every page. Record any new defect as a new finding. Update Verification sections and register rows.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V3 verification Q2 on CLS v0.3 done. Build typography-test: 9 pages, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber 0, exit 0. qa-scan with all families gave 0 candidates. I read all 9 pages at 150 dpi and measured extents on 100 dpi renders. PASS for F-025, F-026, F-027, F-028 and F-029. F-025: chapter name and page N of M now sit on the right, the start side. F-026: body, header and footer span 2.49 to 17.98 cm on all body pages, giving a left margin of 2.49 cm and a right margin of 3.02 cm. That matches PRD s.11 and BOOK Table 11.1: 2.5 cm plus a 0.5 cm gutter on the right binding side. Geometry reads left=3.0cm because under RTL geometry left is the physical right; the physical result is what the rule governs. F-027: the page 9 labels are at the block edge and the entries reach the right edge. F-028: sentinel-build and sentinel-pages in TEMP are empty after build and render. F-029: the powershell 5.1 run from my Bash gives 114 passed, 0 failed. Regression: F-006 to F-023 still hold on every page; the title page text ends at 17.4 cm and the band starts at 18.6 cm. Register rows I changed: F-025 to F-029, status and Verified columns; I added F-030. New finding F-030, blocking, latent G2, locus CLS, open: the fixer\u0027s bullet observation is confirmed. In a minimal v0.3 document, a Hebrew itemize prints an empty box, with 4 log lines Missing character U+2022 in DavidCLM-Medium. Nested, English and enumerate labels are fine. The typography test has no Hebrew list case, so G1 cannot show the fault.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:41:12 UTC",
+                      "claimed":  "2026-11-30 18:46:58 UTC",
+                      "finished":  "2026-11-30 18:49:57 UTC"
+                  },
+                  {
+                      "id":  "R2",
+                      "description":  "RED TEAM R2. Re-review the v0.3 typography test against your RT-B005-R1 points and the binding layout. Write RT-B006-R2.md and say for each earlier point whether it is now resolved. Mark new blocking points clearly.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+                                         "F2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Wrote report/qa/redteam/RT-B006-R2.md against v0.3, images verified as v0.3 by footer and timestamp. All 5 R1 blocking points RESOLVED: title clipping, reversed numbers, mirrored code, displaced boxes, missing banner and footer. Also resolved: shekel glyph, front-matter footer, changelog. Mostly resolved: R1-10 figure width cap and overlaps; partially: R1-7 colour semantics, amber and teal still double-used, Director decision needed. NOT resolved: R1-8 TOC depth still unverified, M1 command names, M2 title wording, M3 biblatex warnings. No new blocking points. New MAJOR N1: typography test has no regression cases for the R1 faults - no subsection, long code line, definition box, warning or on-track status. New minor: N2 IDs like ISO/IEC 42001 break across lines; N3 watch strip runs LTR and repeats after chapter 5; N4 Python figure font is DejaVu Sans. Verdict: usable as template, not gate-ready until N1 and R1-8 are closed.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:41:12 UTC",
+                      "claimed":  "2026-11-30 18:46:50 UTC",
+                      "finished":  "2026-11-30 18:52:19 UTC"
+                  },
+                  {
+                      "id":  "G2",
+                      "description":  "GATE G1 re-decision with qa-super on typography-test v0.3, per PRD section 15: 0 BiDi findings, the template checklist all yes, no blocking or major CLS finding open, and red-team blocking points resolved or recorded as findings. Append the decision row to gates.md.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V3",
+                                         "R2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "GATE G1 re-decision on typography-test v0.3: FAIL, row appended to gates.md at 18:52 UTC. Met: 0 BiDi findings, binding layout correct, F-025 to F-029 verified, F-006 to F-023 regression PASS, no red-team blocking point open. Remaining: F-030 blocking CLS, Hebrew list bullet U+2022 missing glyph, and no Hebrew list case in the stress page. Untriaged red-team points N1, regression cases missing from the typography test, and R1-8 TOC depth. Next: F3 and V4, then a final re-decision G3.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:41:13 UTC",
+                      "claimed":  "2026-11-30 18:52:35 UTC",
+                      "finished":  "2026-11-30 18:52:44 UTC"
+                  },
+                  {
+                      "id":  "T2",
+                      "description":  "TRIAGE of RT-B006-R2. Check point N1 - the typography test has no regression cases for the R1 faults: subsection, long code line, definition box, warning box, on-track status - and point R1-8 - TOC depth - yourself on the v0.3 page images, the CLS and tests/typography-test.tex. Record each confirmed point as a new finding with a register row and the correct locus. List rejected points with a one-line reason. Minor points N2 to N4 are optional.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "T2 triage of RT-B006-R2 done, checked on the v0.3 page images, sentinel.cls and tests/typography-test.tex. New findings, all open. Register rows added: F-031 to F-034; no other row changed.\nN1 confirmed as F-031, major, locus SKILL. The test has no subsection, no wrapping code line, no code block taller than a page while pythonbox is breakable=false, no definition box, no statuswarning or statusontrack, and no Hebrew itemize, which is why F-030 could not show. The cases go into the test file. report-fixer step 4 lets a Skill rule or a scan rule stand in for a test case, so make a stress-page case mandatory for every layout or BiDi fix. Rejected N1 sub-points: sections x.3 and higher outside chapter 1 already exist as 2.3 to 2.5; a box directly after a heading already exists in section 2.4 on page 8.\nR1-8 TOC depth rejected again as a separate finding. In book, tocdepth 2 lists chapter, section and subsection, which is the three levels of PRD s.8 and s.11. The setting is consistent; only the missing subsection case keeps the PDF from proving it, and that is part of F-031.\nR1-7 colour double-use, per the director\u0027s rule from prompt 39, confirmed as F-032, major, locus CLS. Offending amber: chapter numeral, line 142 - F-016 is now itself a violation; radar dot, line 314; assumption box, line 252, which PRD s.11 currently prescribes, so the director decides it. Offending teal: chapter, TOC, list and bibliography heading rule, line 145; the title-page label, line 323; the title-page rule, line 331; code string literals, line 261. Allowed: radar arcs, insight box, design-target histogram. For decision: statusontrack gives teal an on-track meaning. Companion F-033, minor, FIGURE-SRC: the figure\u0027s amber objective line and label, sample_leadtime.py lines 22-25.\nOptional points. N3 confirmed as F-034, minor, CLS: the watch strip advances left to right and repeats after chapter 5, with 8 chapters planned. N2 not recorded: ISO/IEC 42001 and Earned Value Management break at spaces with correct reading order and no hyphen; no rule is broken, so I suggest a non-breaking id command as an improvement. N4 not recorded: no PRD rule names a figure font.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:52:53 UTC",
+                      "claimed":  "2026-11-30 18:53:07 UTC",
+                      "finished":  "2026-11-30 18:54:24 UTC"
+                  },
+                  {
+                      "id":  "F3",
+                      "description":  "FIX ROUND Q3 with the report-fixer Skill: fix F-030 - the Hebrew itemize bullet U+2022 is a missing glyph in DavidCLM-Medium - through sentinel.cls, with a version bump to v0.4 and a changelog line naming the IDs. Add a Hebrew itemize case to tests/typography-test.tex so that the stress page shows it. Also fix every open finding recorded by T2 whose locus is in your write scope. Rebuild typography-test, inspect every page image, confirm that F-006 to F-029 still hold, fill the finding sections, and set status fixed.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "T2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Fix round Q3 done; F-030 to F-034 status fixed, verification pending. One bump to sentinel.cls v0.4 with changelog lines naming all IDs.\nF-030: first-level bullet drawn as a navy TikZ dot, so no font needs U+2022.\nF-031: report-fixer step 4 now makes a stress case mandatory for every layout or BiDi fix. typography-test gains all six T2 cases: subsection 1.4.1 also in the TOC, a wrapping code line, a 55-line code block - pythonbox is now breakable and splits over pages 9 to 11 - a definition box, statuswarning and statusontrack, and a Hebrew itemize with a nested list and an enumerate. The new cases exposed two latent faults, also fixed in v0.4: italic DejaVu Mono missing, so comments are upright Slate; and a status icon detached from its value in running text, so value and icon are one LTR unit.\nF-032 per the director\u0027s decisions: chapter numeral navy, which supersedes F-016 on colour, with a note added to F-016; heading rules navy; assumption box Slate; title label Slate; title rule navy; radar dot white; code strings Slate. Statusontrack teal kept.\nF-033: figure objective line and label navy.\nF-034: watch strip fills from the right, ceil of chapter x 5 / SentinelChapterTotal, default 8, no repeats.\nColour rule and glyph rule added to the report-publisher Skill.\nBuild typography-test: 12 pages, 0 errors, 0 missing glyphs, 0 overfull, biber clean, exit 0. I read all 12 page images and measured margins at 2.5 cm left and 3.0 cm right. F-006 to F-029 still hold.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:52:53 UTC",
+                      "claimed":  "2026-11-30 18:54:41 UTC",
+                      "finished":  "2026-11-30 19:01:26 UTC"
+                  },
+                  {
+                      "id":  "V4",
+                      "description":  "VERIFICATION Q3. Verify F-030 and every finding fixed in F3 at their evidence locations, including the new Hebrew list case on the stress page and the build log free of missing characters. Then run a full regression of the G1 families on typography-test v0.4: build, scan all, render and inspect every page. Record any new defect as a new finding, and update Verification sections and register rows.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F3"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V4 verification Q3 on CLS v0.4 done. Build typography-test: 12 pages, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber 0, exit 0, and no Missing character line in the log. qa-scan with all families: 56 qa-code candidates, all deliberate over-long lines of the wrap stress case. I read all 12 pages at 150 dpi. PASS for F-030 to F-034. F-030: the Hebrew bullets are navy dots on page 5, with nested dashes and the enumerate on page 6. F-031: all six cases are present; subsection 1.4.1 appears in the text and the TOC; the 55-line pythonbox breaks cleanly over pages 9 to 11 with a frame on each part and no line lost. F-032: every listed CLS use is fixed; amber is left only on statuswarning, and teal on radar arcs, insight box, statusontrack and the design-target histogram. F-033: the objective line is navy. F-034: the strip fills from the right, 1 segment for chapter 1 and 2 for chapter 2, with no repeat.\nLatent faults recorded, then verified PASS: F-035, minor - in v0.3, italic DejaVu Mono was not loaded, so the log shows a font-shape fallback to upright for comments; F-036, major - in v0.3, the status icon was glued to the preceding Hebrew word, not to its value. I reconstructed both with the kept v0.3 class on a minimal document, and both are gone in v0.4. I filled their fix columns as fixer v0.4 F3; root cause and actions are left for the fixer to write.\nNew findings, open: F-037, major, FIGURE-SRC - in the TikZ diagram on page 8, Monitor agents is violet and human approval is teal, which breaks the colour rule; F-032 covered only the CLS. F-038, minor, CLS - on page 8, the first continuation of the 141-character code line has no indent, while the wraps on pages 9 to 11 are indented, so it reads as a new statement.\nRegister rows I changed: F-030 to F-034, status and Verified columns. I added F-035 to F-038.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:52:54 UTC",
+                      "claimed":  "2026-11-30 19:01:44 UTC",
+                      "finished":  "2026-11-30 19:04:52 UTC"
+                  },
+                  {
+                      "id":  "G3",
+                      "description":  "GATE G1 final re-decision with qa-super on typography-test v0.4, per PRD section 15: 0 BiDi findings, the template checklist all yes, no blocking or major CLS finding open, and red-team blocking points resolved or recorded as findings. Append the decision row to gates.md and report to the operator.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V4"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "GATE G1 final re-decision on typography-test with sentinel.cls v0.4: PASS with carried items, row in gates.md at 19:05 UTC. Build clean, 12 pages, no missing characters. 0 BiDi findings open; stress cases complete per F-031; no blocking or major CLS finding open - F-001 to F-036 verified; red-team blocking points all resolved. Carried, not G1 criteria: F-037 major FIGURE-SRC, sample diagram colours; F-038 minor CLS, code-wrap indent; fixer sections still missing in F-035 and F-036; PRD s.11 colour-rule update.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:52:54 UTC",
+                      "claimed":  "2026-11-30 19:05:04 UTC",
+                      "finished":  "2026-11-30 19:05:13 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-11-30 18:41:04 UTC",
+                        "agent":  "director",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "Sentinel M9 - QA round Q2 and gate G1 re-decision"
+                    },
+                    {
+                        "at":  "2026-11-30 18:41:12 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F2",
+                        "detail":  "FIX ROUND Q2 with the report-fixer Skill for the open CLS findings F-025, F-026 and F-027. Fix each through sentinel.cls with one version bump to v0.3 and changelog lines naming the IDs. Add a case for each to tests/typography-test.tex if it is not already covered, so that the stress page shows it. Rebuild typography-test, inspect every page image, and confirm that the earlier verified findings F-006 to F-023 still hold. Fill root cause, why previous checks missed it, corrective and preventive action, and set status fixed."
+                    },
+                    {
+                        "at":  "2026-11-30 18:41:12 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V3",
+                        "detail":  "VERIFICATION Q2. 1. Verify F-025, F-026 and F-027 at their evidence locations with measurements as in the findings. 2. Verify the operator TOOL fixes F-028 and F-029: after a build, no staging folder remains in the temp sentinel-build folder; and powershell -NoProfile -File ../../tests/Test-TaskBoard.ps1 runs to the end from your Bash. 3. Full regression of the G1 families on typography-test v0.3: build, scan all, render and inspect every page. Record any new defect as a new finding. Update Verification sections and register rows."
+                    },
+                    {
+                        "at":  "2026-11-30 18:41:12 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "R2",
+                        "detail":  "RED TEAM R2. Re-review the v0.3 typography test against your RT-B005-R1 points and the binding layout. Write RT-B006-R2.md and say for each earlier point whether it is now resolved. Mark new blocking points clearly."
+                    },
+                    {
+                        "at":  "2026-11-30 18:41:13 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G2",
+                        "detail":  "GATE G1 re-decision with qa-super on typography-test v0.3, per PRD section 15: 0 BiDi findings, the template checklist all yes, no blocking or major CLS finding open, and red-team blocking points resolved or recorded as findings. Append the decision row to gates.md."
+                    },
+                    {
+                        "at":  "2026-11-30 18:41:21 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F2",
+                        "detail":  "attempt 1, lease bd4c3a98"
+                    },
+                    {
+                        "at":  "2026-11-30 18:46:30 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:46:50 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "R2",
+                        "detail":  "attempt 1, lease 745b09f9"
+                    },
+                    {
+                        "at":  "2026-11-30 18:46:58 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V3",
+                        "detail":  "attempt 1, lease c3abd429"
+                    },
+                    {
+                        "at":  "2026-11-30 18:49:57 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:19 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "R2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:35 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G2",
+                        "detail":  "attempt 1, lease 84bcc0c9"
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:44 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:53 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "T2",
+                        "detail":  "TRIAGE of RT-B006-R2. Check point N1 - the typography test has no regression cases for the R1 faults: subsection, long code line, definition box, warning box, on-track status - and point R1-8 - TOC depth - yourself on the v0.3 page images, the CLS and tests/typography-test.tex. Record each confirmed point as a new finding with a register row and the correct locus. List rejected points with a one-line reason. Minor points N2 to N4 are optional."
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:53 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F3",
+                        "detail":  "FIX ROUND Q3 with the report-fixer Skill: fix F-030 - the Hebrew itemize bullet U+2022 is a missing glyph in DavidCLM-Medium - through sentinel.cls, with a version bump to v0.4 and a changelog line naming the IDs. Add a Hebrew itemize case to tests/typography-test.tex so that the stress page shows it. Also fix every open finding recorded by T2 whose locus is in your write scope. Rebuild typography-test, inspect every page image, confirm that F-006 to F-029 still hold, fill the finding sections, and set status fixed."
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:54 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V4",
+                        "detail":  "VERIFICATION Q3. Verify F-030 and every finding fixed in F3 at their evidence locations, including the new Hebrew list case on the stress page and the build log free of missing characters. Then run a full regression of the G1 families on typography-test v0.4: build, scan all, render and inspect every page. Record any new defect as a new finding, and update Verification sections and register rows."
+                    },
+                    {
+                        "at":  "2026-11-30 18:52:54 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G3",
+                        "detail":  "GATE G1 final re-decision with qa-super on typography-test v0.4, per PRD section 15: 0 BiDi findings, the template checklist all yes, no blocking or major CLS finding open, and red-team blocking points resolved or recorded as findings. Append the decision row to gates.md and report to the operator."
+                    },
+                    {
+                        "at":  "2026-11-30 18:53:07 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "T2",
+                        "detail":  "attempt 1, lease 4c09b79d"
+                    },
+                    {
+                        "at":  "2026-11-30 18:54:24 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "T2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:54:41 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F3",
+                        "detail":  "attempt 1, lease ec2024f9"
+                    },
+                    {
+                        "at":  "2026-11-30 19:01:26 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:01:44 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V4",
+                        "detail":  "attempt 1, lease 84821879"
+                    },
+                    {
+                        "at":  "2026-11-30 19:04:52 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V4",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:05:04 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G3",
+                        "detail":  "attempt 1, lease 281a8bec"
+                    },
+                    {
+                        "at":  "2026-11-30 19:05:13 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G3",
+                        "detail":  ""
+                    }
+                ]
+}

@@ -1,0 +1,30 @@
+% Project Sentinel - preliminary report (Assignment 02). Main file.
+% Holds ONLY the class, the bibliography resource, the front matter, one \input per chapter and
+% the bibliography (PRD s.10, BOOK s.13.3). Build: powershell -NoProfile -File tools/build.ps1
+\documentclass{sentinel}
+\addbibresource{references.bib}
+\input{front/metadata}
+
+\begin{document}
+\frontmatter
+\SentinelTitlePage
+\pagestyle{frontmatter}
+\input{front/abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{front/abbreviations}
+
+\mainmatter
+\pagestyle{fancy}
+\input{chapters/ch1-introduction}
+\input{chapters/ch2-problem}
+\input{chapters/ch3-literature}
+\input{chapters/ch4-market}
+\input{chapters/ch5-alternatives}
+\input{chapters/ch6-workplan}
+\input{chapters/ch7-risks}
+\input{chapters/ch8-summary}
+
+\SentinelBibliography
+\end{document}

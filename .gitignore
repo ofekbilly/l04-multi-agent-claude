@@ -46,3 +46,8 @@ boards/*.lock
 # --- Course materials extracted for the academic committee (copyrighted, local only) ---
 academic/sources/
 /report.pdf
+
+# --- Report build outputs and the local Python environment (milestone 9) ---
+report/.venv/
+report/build/
+__pycache__/

@@ -14,7 +14,9 @@
     free again. Writes go to a temporary file that atomically replaces the board.
 
     Identity: the acting agent is derived from the caller's working directory: the
-    project root is "master", painter/ poem/ joker/ are the specialists. -Agent is only
+    project root is "master", painter/ poem/ joker/ are the specialists of the creative demo,
+    and team/<role>/ are the academic team (milestone 9): director (coordinator, same board rights
+    as master), writer, publisher, detector, fixer, redteam. -Agent is only
     a cross-check: a different name is refused. This prevents accidental cross-agent
     actions; it is not a security boundary (a process started in another agent's folder
     acts as that agent). Development/operator sessions should only use status and show.
@@ -80,7 +82,9 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } 
 $Root = $PSScriptRoot
 if (-not $BoardDir) { $BoardDir = Join-Path $Root 'boards' }
 if (-not $OutDir)   { $OutDir   = Join-Path $Root 'html' }
-$Agents   = @('master', 'painter', 'poem', 'joker')
+$Agents   = @('master', 'painter', 'poem', 'joker', 'director', 'writer', 'publisher', 'detector', 'fixer', 'redteam')
+$Coordinators = @('master', 'director')                            # may create, add, recover, render
+$TeamRoles = @('director', 'writer', 'publisher', 'detector', 'fixer', 'redteam')   # team/<role>/
 $Statuses = @('pending', 'in_progress', 'completed', 'failed')
 $TimeFmt  = "yyyy-MM-dd HH:mm:ss 'UTC'"   # deliberately not ISO 8601, so PS 7 keeps it a string
 $Utf8     = New-Object System.Text.UTF8Encoding($false)
@@ -111,15 +115,19 @@ function Get-CallerAgent {
     foreach ($r in 'painter', 'poem', 'joker') {
         if ($here -ieq (Join-Path $root $r)) { return $r }
     }
+    foreach ($r in $TeamRoles) {
+        if ($here -ieq (Join-Path (Join-Path $root 'team') $r)) { return $r }
+    }
     $null
 }
 
 function Get-Me([string] $Need) {
     $me = Get-CallerAgent
     if (-not $me) {
-        Stop-Refused "'$Action' must be run from the project root (master) or from painter/, poem/ or joker/. The agent identity comes from the working directory." }
+        Stop-Refused "'$Action' must be run from the project root (master), from painter/, poem/ or joker/, or from team/<role>/. The agent identity comes from the working directory." }
     if ($Agent -and $Agent -ne $me) {
         Stop-Refused "this process runs in the '$me' folder, so it cannot act as '$Agent'. Agents may only act for themselves." }
+    if ($Need -eq 'master' -and $Coordinators -contains $me) { return $me }
     if ($Need -and $me -ne $Need) { Stop-Refused "'$Action' is reserved for $Need (you are $me)." }
     $me
 }
@@ -300,7 +308,11 @@ function Get-Counts($B) {
     $c
 }
 
-function Get-ScriptRef([string] $Me) { if ($Me -eq 'master') { 'powershell -NoProfile -File Task-Board.ps1' } else { 'powershell -NoProfile -File ../Task-Board.ps1' } }
+function Get-ScriptRef([string] $Me) {
+    if ($Me -eq 'master') { 'powershell -NoProfile -File Task-Board.ps1' }
+    elseif ($TeamRoles -contains $Me) { 'powershell -NoProfile -File ../../Task-Board.ps1' }   # team/<role>/ (F-024)
+    else { 'powershell -NoProfile -File ../Task-Board.ps1' }
+}
 
 # Results come in as one argument. "\n" separates lines and "\\" is a literal backslash.
 function ConvertFrom-ResultArg([string] $Text) {
@@ -437,7 +449,7 @@ function New-BoardPage($B, [string] $SourceName) {
 
 # --- Operations ---------------------------------------------------------------------------
 function Invoke-Create {
-    Get-Me 'master' | Out-Null
+    $coord = Get-Me 'master'
     if (-not $Title -or -not $Title.Trim()) { Stop-Refused 'create needs -Title.' }
     $lock = Enter-Lock (Join-Path $BoardDir '.create.lock')
     try {
@@ -454,7 +466,7 @@ function Invoke-Create {
         $now = Get-Now
         $b = [ordered]@{ schema = 1; board = $id; title = $Title; created = $now; updated = $now
             tasks = (New-Object System.Collections.Generic.List[object]); history = (New-Object System.Collections.Generic.List[object]) }
-        Add-History $b 'master' 'create' '' $Title
+        Add-History $b $coord 'create' '' $Title
         Save-Board $file $b
         Write-Line "CREATED $id | title: $Title"
     } finally { $lock.Dispose() }
@@ -467,7 +479,7 @@ function Invoke-Locked([string] $BoardId, [scriptblock] $Body) {
 }
 
 function Invoke-Add {
-    Get-Me 'master' | Out-Null
+    $coord = Get-Me 'master'
     if (-not $Id -or $Id -notmatch '^[A-Za-z][A-Za-z0-9_-]{0,31}$') { Stop-Refused 'add needs a valid -Id (letters, digits, _ or -, starting with a letter).' }
     if (-not $Description -or -not $Description.Trim()) { Stop-Refused 'add needs -Description.' }
     $elig = @(Split-List $Eligible)
@@ -481,7 +493,7 @@ function Invoke-Add {
         $b.tasks.Add([ordered]@{ id = $Id; description = $Description; eligible = @($elig); depends_on = @($deps); status = 'pending'
             owner = $null; lease = $null; attempts = 0; max_attempts = $MaxAttempts; result = $null; error = ''
             created = (Get-Now); claimed = $null; finished = $null })
-        Add-History $b 'master' 'add' $Id $Description
+        Add-History $b $coord 'add' $Id $Description
         Save-Board $file $b
         Write-Line ("ADDED {0} to {1} | eligible: {2} | depends on: {3}" -f $Id, $Board, ($elig -join ', '), $(if ($deps.Count) { $deps -join ', ' } else { 'none' }))
     }
@@ -584,7 +596,7 @@ function Invoke-Fail {
 }
 
 function Invoke-Recover {
-    Get-Me 'master' | Out-Null
+    $coord = Get-Me 'master'
     Invoke-Locked $Board {
         param($b, $file)
         $t = Find-Task $b $Id
@@ -609,7 +621,7 @@ function Invoke-Recover {
         $prev = $t.owner
         $t.status = 'pending'; $t.owner = $null; $t.lease = $null; $t.claimed = $null; $t.finished = $null
         $t.error = "recovered ($why)"
-        Add-History $b 'master' 'recover' $t.id ("$why; previous owner $prev" + $(if ($Reason) { "; $Reason" } else { '' }))
+        Add-History $b $coord 'recover' $t.id ("$why; previous owner $prev" + $(if ($Reason) { "; $Reason" } else { '' }))
         Save-Board $file $b
         Write-Line ("RECOVERED {0} | board: {1} | back to pending | attempts used {2}/{3}" -f $t.id, $Board, $t.attempts, $t.max_attempts)
     }

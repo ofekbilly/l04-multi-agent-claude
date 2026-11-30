@@ -27,6 +27,11 @@
     cross-session messages are delivered and not held for approval. Bypass modes are
     deliberately not offered. The default is 'manual', which prompts as usual.
 
+.PARAMETER Team
+    demo (default): the L04 creative demo - master, painter, poem, joker.
+    academic: the Project Sentinel report team (milestone 9) - director, writer, publisher,
+    detector, fixer, redteam, each in team/<role>/.
+
 .PARAMETER Role
     Internal. Used by the launcher to start one agent inside its own tab or window.
 
@@ -34,6 +39,8 @@
     .\Start-Agents.ps1
 .EXAMPLE
     .\Start-Agents.ps1 -CheckOnly
+.EXAMPLE
+    .\Start-Agents.ps1 -Team academic
 #>
 [CmdletBinding(DefaultParameterSetName = 'Launch')]
 param(
@@ -43,11 +50,15 @@ param(
     [Parameter(ParameterSetName = 'Launch')]
     [switch] $NoWindowsTerminal,
 
+    [Parameter(ParameterSetName = 'Launch')]
+    [ValidateSet('demo', 'academic')]
+    [string] $Team = 'demo',
+
     [ValidateSet('manual', 'acceptEdits', 'auto', 'dontAsk')]
     [string] $PermissionMode = 'manual',
 
     [Parameter(ParameterSetName = 'Agent', Mandatory)]
-    [ValidateSet('master', 'painter', 'poem', 'joker')]
+    [ValidateSet('master', 'painter', 'poem', 'joker', 'director', 'writer', 'publisher', 'detector', 'fixer', 'redteam')]
     [string] $Role
 )
 
@@ -58,13 +69,27 @@ $ErrorActionPreference = 'Stop'
 # (https://code.claude.com/docs/en/cross-session-messaging).
 $MinClaudeVersion = [version]'2.1.234'
 $Root   = $PSScriptRoot
-$Agents = [ordered]@{ master = '.'; painter = 'painter'; poem = 'poem'; joker = 'joker' }
+$Teams = @{
+    demo     = [ordered]@{ master = '.'; painter = 'painter'; poem = 'poem'; joker = 'joker' }
+    academic = [ordered]@{ director = 'team/director'; writer = 'team/writer'; publisher = 'team/publisher';
+                           detector = 'team/detector'; fixer = 'team/fixer'; redteam = 'team/redteam' }
+}
+if ($PSCmdlet.ParameterSetName -eq 'Agent') {
+    $Team = if ($Teams.academic.Contains($Role)) { 'academic' } else { 'demo' }
+}
+$Agents = $Teams[$Team]
+$Label  = if ($Team -eq 'academic') { 'Sentinel' } else { 'L04' }
 
 function Get-AgentDir([string] $Name) {
     [System.IO.Path]::GetFullPath((Join-Path $Root $Agents[$Name]))
 }
 
 function Get-StartupPrompt([string] $Name) {
+    if ($Team -eq 'academic') {
+        return "Startup: you are the $Name agent of the Project Sentinel academic team, as defined in your CLAUDE.md. " +
+               "Do not use any tools now. Reply with exactly one line: '$Name ready - ' followed by your " +
+               "Responsibility exactly as written in the Identity section of your CLAUDE.md. Then wait for incoming messages."
+    }
     if ($Name -eq 'master') {
         return "Startup: you are the master agent of the L04 team, as defined in CLAUDE.md. " +
                "Do not use any tools now. Reply with exactly one line: " +
@@ -137,7 +162,7 @@ function Test-Preflight {
     $running = @(Get-RunningAgentNames $claude.Source)
     $ok = (Write-Check ($running.Count -eq 0) $(if ($running.Count) {
         "Sessions already running with these names: $($running -join ', '). Close them first."
-    } else { 'No session named master/painter/poem/joker is running' })) -and $ok
+    } else { "No session named $(($Agents.Keys) -join '/') is running" })) -and $ok
 
     $ok
 }
@@ -145,9 +170,9 @@ function Test-Preflight {
 # --- Agent mode: runs inside one tab/window and starts a single Claude session --------
 if ($PSCmdlet.ParameterSetName -eq 'Agent') {
     $dir = Get-AgentDir $Role
-    try { $Host.UI.RawUI.WindowTitle = "L04 - $Role" } catch { }
+    try { $Host.UI.RawUI.WindowTitle = "$Label - $Role" } catch { }
     Set-Location -LiteralPath $dir
-    Write-Host "L04 agent '$Role' starting in $dir" -ForegroundColor Cyan
+    Write-Host "$Label agent '$Role' starting in $dir" -ForegroundColor Cyan
     if ($env:CLAUDECODE -or $env:CLAUDE_CODE_CHILD_SESSION) {
         Write-Warning 'This shell inherited a Claude session environment, so this agent will run as a child session that cannot be reached for messaging.'
     }
@@ -183,17 +208,17 @@ $wt = if (-not $NoWindowsTerminal) {
 # Windows Terminal uses ';' to separate commands, so fall back if a path contains one.
 if ($wt -and $Root -notmatch ';') {
     $tabs = foreach ($name in $Agents.Keys) {
-        "new-tab --title `"L04 - $name`" --suppressApplicationTitle -d `"$(Get-AgentDir $name)`" " +
+        "new-tab --title `"$Label - $name`" --suppressApplicationTitle -d `"$(Get-AgentDir $name)`" " +
         "$shellExe -NoLogo -NoExit -File `"$script`" -Role $name -PermissionMode $PermissionMode"
     }
     Start-Process -FilePath $wt.Source -ArgumentList ('-w new ' + ($tabs -join ' ; '))
-    Write-Host 'Opened a Windows Terminal window with tabs: master, painter, poem, joker.'
+    Write-Host "Opened a Windows Terminal window with tabs: $(($Agents.Keys) -join ', ')."
 }
 else {
     foreach ($name in $Agents.Keys) {
         Start-Process -FilePath $shellExe -WorkingDirectory (Get-AgentDir $name) -ArgumentList @(
             '-NoLogo', '-NoExit', '-File', "`"$script`"", '-Role', $name, '-PermissionMode', $PermissionMode)
     }
-    Write-Host 'Opened four PowerShell windows: master, painter, poem, joker.'
+    Write-Host "Opened PowerShell windows: $(($Agents.Keys) -join ', ')."
 }
 Write-Host 'If a tab asks whether to trust the folder, confirm it once in that tab.'

@@ -7,6 +7,9 @@
 > - **Specialist:** a session in `painter/`, `poem/` or `joker/`. It also loads this file,
 >   because Claude Code loads parent-directory CLAUDE.md files. It must ignore this file and
 >   follow the CLAUDE.md in its own directory, which takes precedence.
+> - **Academic team member** (milestone 9): a session in `team/<role>/` (`director`, `writer`,
+>   `publisher`, `detector`, `fixer`, `redteam`), started with `Start-Agents.ps1 -Team academic`.
+>   It must ignore this file and follow `team/<role>/CLAUDE.md`. The demo team below is separate.
 > - **Development/operator session:** any other session in the project root, for example a
 >   collaborator's Claude Code session used to develop the project. You are **not** the
 >   master:

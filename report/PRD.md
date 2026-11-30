@@ -1,15 +1,15 @@
 # PRD – Project Sentinel preliminary report
 
-**Product Requirements Document for Assignment 02.** Version **1.0**, milestone 8, 2026-11-30.
+**Product Requirements Document for Assignment 02.** Version **1.1** (milestone 9, 2026-11-30). v1.0 was approved in milestone 8. v1.1 revises the page target (§8) and the agent team (§13).
 
 | Field | Value |
 |---|---|
 | Product | A professional **preliminary report** (דוח מכין) in Hebrew, produced with LuaLaTeX by an AI agent team. It plans the proposed system *Project Sentinel* |
 | Topic (approved by the students, prompt 37) | **Project Sentinel: A Multi-Agent AI System for Predictive Project Risk Management and Proactive Failure Prevention.** Hebrew: מערכת מבוססת צוות סוכני בינה מלאכותית לחיזוי סיכונים ומניעת כשלים בפרויקטים ארגוניים |
 | Authority | This PRD is the committee's document (MOODLE: "מסמך הוועדה הוא ה-PRD שלכם") |
-| Committee | Board B004: E1 poem (academic requirements), E2 joker (project planning), E3 painter (publication and quality), X1–X3 cross red team, C1 master (chair). Reports in [03](03-committee-reports.md); decisions in [04](04-committee-consolidation.md) |
+| Committee | Board B004: E1 poem (academic requirements), E2 joker (project planning), E3 painter (publication and quality), X1–X3 cross red team, C1 master (chair). Reports in [03](../academic/planning/03-committee-reports.md); decisions in [04](../academic/planning/04-committee-consolidation.md) |
 | Assembly | The operator session assembled the PRD from E1–E3 as amended by C1, plus operator findings OV-1 to OV-6 (marked **[OV-n]**). Section sources are given as [E1], [E2], [E3], [C1] |
-| Location | Here during milestone 8; it moves (`git mv`) to `report/PRD.md` in M9, as EX02 §3.3 requires |
+| Location | `report/PRD.md`, as EX02 §3.3 requires (moved from `academic/planning/` with `git mv` in M9) |
 | Deadline | 2026-12-01; **exact time unconfirmed** (prompt 37). Plan as if the deadline were 08:00 [E2 P1] |
 
 > **Two kinds of requirements.** Part I describes the *proposed system*: what the report will
@@ -103,8 +103,8 @@ and a verification method (BOOK §4.3).
 # Part II – Producing the report
 
 ## 7. Mandatory academic requirements (summary)
-The full list, with sources, is in [01-requirements-analysis.md](01-requirements-analysis.md),
-and its traceability in [02-requirements-traceability-matrix.md](02-requirements-traceability-matrix.md).
+The full list, with sources, is in [01-requirements-analysis.md](../academic/planning/01-requirements-analysis.md),
+and its traceability in [02-requirements-traceability-matrix.md](../academic/planning/02-requirements-traceability-matrix.md).
 The committee's final checklist is E1 §2. The non-negotiable core [E2 never-cut list, C1]:
 - **Document:**
   - LuaLaTeX;
@@ -140,15 +140,17 @@ The committee's final checklist is E1 §2. The non-negotiable core [E2 never-cut
   - the self-grade.
 
 ## 8. Report structure, page budget and chapter owners [C1 D1, role mapping; BOOK Part A]
-**Length decision:**
-- the target is 24 numbered body pages;
+**Length decision (revised in v1.1, prompt 39):**
+- the target is **35–40 meaningful body pages**, following the BOOK Table 1.1 budget of 37;
 - the hard floor is 15 (EX02);
-- up to 30 pages if time allows;
-- front matter is numbered separately.
+- front matter is numbered separately;
+- if time runs short, a complete and rigorous report comes before length. The "minimum viable"
+  budget of [`PLAN.md`](PLAN.md) §1 is 26 pages. Padding is never allowed.
 
-This departs from the course recommendation of about 40 pages (L04 Table 9, BOOK §1.2),
-which the committee judged infeasible by the deadline. **[OV-2: a known deviation;
-self-grade consideration.]**
+v1.0 had set 24 pages (committee decision C1 D1, operator note OV-2). The students raised the
+target to stay close to the course recommendation of about 40 pages (L04 Table 9, BOOK §1.2).
+**The page figures in the table below are the v1.0 budget; [`PLAN.md`](PLAN.md) §1 is
+authoritative.**
 
 | Part | Content (BOOK reference) | Pages | Writer | Red team | Required elements |
 |---|---|---|---|---|---|
@@ -227,7 +229,7 @@ self-grade consideration.]**
 - **Palette:** defined once in the CLS and mirrored in `sentinel_style.py`.
   - Functional body colors, each with one fixed meaning:
     - SentinelNavy `#12263A`: structure;
-    - SignalAmber `#D98E04`: warning;
+    - SignalAmber `#D98E04`: warning and risk **only**, used sparingly (never decorative; prompt 39);
     - BreachRed `#B3261E`: critical, R ≥ 12;
     - ClearTeal `#1F7A6D`: on track or recommended.
   - **ForecastViolet `#5B4B8A`** is reserved for AI-forecast output. It is the signature
@@ -240,11 +242,11 @@ self-grade consideration.]**
   "watch strip".
 - **Footer:** "page N of M", document ID `SNT-PR-01`, the CLS version and the copyright line.
 - **Boxes, never split across pages:** `sentinelinsight` (teal), `riskalert` (red),
-  `assumption` (amber; used for every assumption), `aiforecast` (violet) and `definition`
+  `assumption` (Slate, used for every assumption; it was amber until v1.1, changed by the decision on red-team point R1-7, F-032), `aiforecast` (violet) and `definition`
   (navy).
 - **Tables:** a navy header, Paper zebra rows, the first column on the right, width at most
   12.4 cm.
-- **Headings:** an amber chapter numeral in an outlined square; navy sections; slate
+- **Headings:** a chapter numeral in an outlined square, in navy or teal, **never amber** (v1.1, decision on red-team point R1-7: the students' design direction in prompt 39 reserves restrained amber for risks and warnings only); navy sections; slate
   subsections; TOC down to level 3.
 
 ## 12. Graphs and illustrations [E3 §3, C1 D3]
@@ -263,9 +265,27 @@ self-grade consideration.]**
   number shown inside an image is repeated in a table or the text. Data is labelled per CS-5.
 - **Minimum set:** about 7 Python graphs and about 7 TikZ diagrams, as listed in §8.
 
-## 13. Agent responsibilities and workflow [C1 role mapping, E3 §4, OV-3, OV-4]
-No new orchestration system is built. The roles become **Skills** in `.claude/skills/` and
-run as board tasks (the B004 pattern) over native messaging.
+## 13. Agent responsibilities and workflow [C1 role mapping, E3 §4, OV-3, OV-4; revised in v1.1]
+No new orchestration system is built. The roles are **Skills** in `.claude/skills/` and run as
+board tasks (the B004 pattern) over native messaging.
+
+**v1.1 (milestone 9, prompt 39): a dedicated professional team replaces the demo agents.**
+Six independent sessions in `team/<role>/` are started with `Start-Agents.ps1 -Team academic`.
+Each has its own role file and Skills.
+
+| Agent | Responsibility | Skills |
+|---|---|---|
+| `director` | Orchestration, project management, requirements enforcement, final acceptance; board coordinator | `sentinel-director`, `qa-super`, `sentinel-board` |
+| `writer` | Academic research, chapter planning, content production | `report-writer` |
+| `publisher` | LaTeX architecture, typography, visual identity, figures, publication quality | `report-publisher` |
+| `detector` | Independent detection of factual, technical, structural and visual defects | `report-detector` + `qa-BiDi`, `qa-table`, `qa-code`, `qa-img`, `qa-typeset`, `qa-infra`, `qa-cls-version` |
+| `fixer` | Correction of verified defects through Skills, the CLS or figure sources | `report-fixer` (+ `report-writer` for ONE-PLACE fixes) |
+| `redteam` | Independent critical review of assumptions, claims, methodology, quality | `report-redteam` |
+
+All of them also use `sentinel-board`. The register and workflow are defined in
+[`qa/README.md`](qa/README.md).
+
+*The v1.0 mapping onto the demo agents, kept for history:*
 
 | Agent | Roles | Skills (M10) |
 |---|---|---|
@@ -354,7 +374,7 @@ page-by-page layout record (BOOK §19.4).
 | P9 **[OV-3]** | painter becomes the bottleneck | 3×3=9 | Rebalance ch6–ch7 to poem at the M11 checkpoint |
 
 ## 17. Requirements traceability
-[02-requirements-traceability-matrix.md](02-requirements-traceability-matrix.md) **v2** maps
+[02-requirements-traceability-matrix.md](../academic/planning/02-requirements-traceability-matrix.md) **v2** maps
 every requirement, including the committee additions A6.9 and B14–B19, to its artifact, its
 verification (gate), its milestone and its status.
 
@@ -370,7 +390,7 @@ The submission is done when:
 ## 19. Decisions taken and open questions
 **Decisions taken (committee and operator):**
 - D-01: the `report/` layout.
-- D-02: 24 pages as the target **[OV-2]**.
+- D-02: page target **35–40** (v1.1, prompt 39; v1.0 had 24, OV-2).
 - D-03: the fonts (David CLM / Arial).
 - D-04: the watchtower identity and palette.
 - D-05: Gantt and risk matrix in Python.

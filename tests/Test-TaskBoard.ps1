@@ -66,7 +66,12 @@ function Get-Board([string] $B = 'B001') {
     [IO.File]::ReadAllText((Join-Path $BD "$B.json"), $Strict) | ConvertFrom-Json
 }
 function Get-Task([string] $TaskId, [string] $B = 'B001') { (Get-Board $B).tasks | Where-Object { $_.id -eq $TaskId } }
-function Get-Hash([string] $File) { (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash }
+# .NET SHA-256 instead of Get-FileHash: that cmdlet is missing when PS 5.1 is started from an
+# agent's Bash with an inherited PSModulePath (F-029).
+function Get-Hash([string] $File) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($File))).Replace('-', '') } finally { $sha.Dispose() }
+}
 
 # --- Concurrency harness: N real processes wait at a barrier, then act together ---------
 $Helper = Join-Path $Tmp 'race-helper.ps1'
@@ -385,6 +390,39 @@ try {
         Check ("committed html/board-{0}.html is up to date" -f $bf.BaseName) (
             [IO.File]::ReadAllText($committed, $Strict) -ceq [IO.File]::ReadAllText((Join-Path $fresh ("board-{0}.html" -f $bf.BaseName)), $Strict))
     }
+
+    # --- Academic team identities (milestone 9): team/<role>/ folders, director = coordinator ---
+    $r = TB 'team\writer' @('create', '-Title', 'writer may not create')
+    Check 'writer (team/writer) cannot create a board' ($r.Code -eq 1 -and $r.Out -match 'reserved for master \(you are writer\)')
+    $r = TB 'team\director' @('create', '-Title', 'academic board')
+    Check 'director (team/director) creates a board like master' ($r.Code -eq 0 -and $r.Out -match '^CREATED (B\d{3})')
+    $ab = [regex]::Match($r.Out, 'B\d{3}').Value
+    $r = TB 'team\director' @('add', '-Board', $ab, '-Id', 'D1', '-Description', 'detect', '-Eligible', 'detector')
+    Check 'director adds a task for detector' ($r.Code -eq 0)
+    $r = TB 'team\director' @('add', '-Board', $ab, '-Id', 'F1', '-Description', 'fix', '-Eligible', 'fixer', '-DependsOn', 'D1')
+    Check 'director adds a dependent fixer task' ($r.Code -eq 0)
+    Check 'fixer gets NO-TASK while D1 is open' ((TB 'team\fixer' @('claim', '-Board', $ab)).Code -eq 3)
+    Check 'writer is not eligible for D1' ((TB 'team\writer' @('claim', '-Board', $ab, '-Id', 'D1')).Code -eq 1)
+    $r = TB 'team\detector' @('claim', '-Board', $ab)
+    Check 'detector claims D1 from team/detector' ($r.Code -eq 0 -and $r.Out -match 'CLAIMED D1 .*agent: detector')
+    $r = TB 'team\detector' @('claim', '-Board', $ab, '-Agent', 'fixer')
+    Check 'detector cannot act as fixer' ($r.Code -eq 1 -and $r.Out -match "cannot act as 'fixer'")
+    $r = TB-Stdin 'team\detector' @('complete', '-Board', $ab, '-Id', 'D1', '-Lease', (Get-Task 'D1' $ab).lease, '-ResultStdin') 'F-003 recorded'
+    Check 'detector completes D1 through stdin' ($r.Code -eq 0 -and (Get-Task 'D1' $ab).owner -eq 'detector')
+    $r = TB 'team\fixer' @('claim', '-Board', $ab)
+    Check 'fixer claims F1 once D1 is completed' ($r.Code -eq 0 -and $r.Out -match 'CLAIMED F1 .*agent: fixer')
+    Check 'director can recover a task (coordinator right)' ((TB 'team\director' @('recover', '-Board', $ab, '-Id', 'F1', '-Force')).Code -eq 0)
+    Check 'redteam cannot recover (coordinator right only)' ((TB 'team\redteam' @('recover', '-Board', $ab, '-Id', 'F1', '-Force')).Code -eq 1)
+    Check 'unknown agent in -Eligible is still refused' ((TB 'team\director' @('add', '-Board', $ab, '-Id', 'X1', '-Description', 'x', '-Eligible', 'reviewer')).Code -eq 1)
+    Check 'demo master still creates boards' ((TB 'master' @('create', '-Title', 'demo still works')).Code -eq 0)
+    # F-024: coordinator actions are logged under the real coordinator; team agents get ../../ in NEXT hints.
+    $hist = @((Get-Board $ab).history)
+    Check 'history records director (not master) for create, add and recover' (
+        @($hist | Where-Object { $_.action -in 'create', 'add', 'recover' -and $_.agent -eq 'director' }).Count -eq 4 -and
+        @($hist | Where-Object { $_.agent -eq 'master' }).Count -eq 0)
+    $null = TB 'team\director' @('add', '-Board', $ab, '-Id', 'R9', '-Description', 'review', '-Eligible', 'redteam')
+    $r = TB 'team\redteam' @('claim', '-Board', $ab, '-Id', 'R9')
+    Check 'NEXT hint for a team agent uses ../../Task-Board.ps1' ($r.Out -match 'NEXT: powershell -NoProfile -File \.\./\.\./Task-Board\.ps1 complete')
 
     $sb = [IO.File]::ReadAllBytes($Script)
     Check 'Task-Board.ps1 is saved as UTF-8 with BOM' ($sb[0] -eq 0xEF -and $sb[1] -eq 0xBB -and $sb[2] -eq 0xBF)

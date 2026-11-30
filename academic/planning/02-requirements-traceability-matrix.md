@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | **v2.0** (milestone 8). v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
-| Gates | G1–G12 are defined in [PRD.md §15](PRD.md). Milestones follow [05-production-plan.md](05-production-plan.md) |
+| Version | **v2.1** (milestone 9: statuses updated after gate G1). v2.0 was milestone 8. v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
+| Gates | G1–G12 are defined in [PRD.md §15](../../report/PRD.md). Milestones follow [report/PLAN.md](../../report/PLAN.md) |
 | Classes | M mandatory · R recommended · D our design decision · U unconfirmed |
 | Status values | ✅ met · 🟡 partly met / infrastructure ready · ⬜ not started · ❓ blocked on an open item |
 
@@ -21,19 +21,19 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | A1.5 | R | ≥ 1 image, ≥ 1 table, ≥ 1 formula | Chapters (formulas Sⱼ and R) | G7 | 12 | ⬜ |
 | A1.6 | M | Chapters, TOC, IEEE bibliography | `main.tex`, `references.bib` | G2 (biber clean), G11 | 9, 13 | ⬜ |
 | A1.7 | R | Footer and banner | `sentinel.cls` | G1, visual check | 9 | ⬜ |
-| A1.8 | M | Custom `.cls` | `sentinel.cls` (versioned) | G1 | 9 | ⬜ |
-| A1.9 | M* | Full BiDi, Hebrew and English | CLS wrappers plus markup | G1 stress page, G3 | 9–13 | ⬜ |
-| A1.10 | M | Book design, heading levels | `sentinel.cls` | G1; TOC to level 3 | 9 | ⬜ |
-| A1.11 | M | Reproducible: rebuild gives an identical PDF | All sources committed; `check-repro.ps1` | **G9, blocking (OV-1):** same page count and `pdftotext` hash on two fresh-clone builds | 9, 14 | ⬜ |
-| A1.12 | R | lualatex/biber sequence | `build.ps1` | Script | 9 | ⬜ |
-| A1.13 | R | Minimal compiling project first | M9 skeleton | Compiles before content | 9 | ⬜ |
-| A2.1 | M | `main.tex` plus one `.tex` per chapter | `report/chapters/ch1–ch8` | G10 | 9 | ⬜ |
-| A2.2 | M | `.cls` in the project | `report/sentinel.cls` | G10 | 9 | ⬜ |
-| A2.3 | M | `PRD.md`, `PLAN.md`, `TODO.md` | `report/` (O4 closed by C1) | G10 | 8 → 9 | 🟡 PRD v1.0 and the plan are in `academic/planning/` and move to `report/` in M9 |
+| A1.8 | M | Custom `.cls` | `sentinel.cls` (versioned) | G1 | 9 | ✅ `sentinel.cls` v0.4, G1 PASS |
+| A1.9 | M* | Full BiDi, Hebrew and English | CLS wrappers plus markup | G1 stress page, G3 | 9–13 | 🟡 template ✅ (G1: 0 BiDi findings); chapters pending |
+| A1.10 | M | Book design, heading levels | `sentinel.cls` | G1; TOC to level 3 | 9 | ✅ G1 |
+| A1.11 | M | Reproducible: rebuild gives an identical PDF | All sources committed; `check-repro.ps1` | **G9, blocking (OV-1):** same page count and `pdftotext` hash on two fresh-clone builds | 9, 14 | 🟡 P2: two builds identical (page count, text hash); fresh-clone check in M14 |
+| A1.12 | R | lualatex/biber sequence | `build.ps1` | Script | 9 | ✅ |
+| A1.13 | R | Minimal compiling project first | M9 skeleton | Compiles before content | 9 | ✅ |
+| A2.1 | M | `main.tex` plus one `.tex` per chapter | `report/chapters/ch1–ch8` | G10 | 9 | ✅ M9 |
+| A2.2 | M | `.cls` in the project | `report/sentinel.cls` | G10 | 9 | ✅ M9 |
+| A2.3 | M | `PRD.md`, `PLAN.md`, `TODO.md` | `report/` (O4 closed by C1) | G10 | 8 → 9 | ✅ `report/PRD.md`, `PLAN.md`, `TODO.md` |
 | A2.4 | M | `README.md` at the repository root (and at the project root, E1 E-2) | `README.md`, `report/README.md` | G10 | 8, 14 | 🟡 the root README exists |
-| A2.5 | M | Organized folders | `report/` tree (PRD §10) | G10 | 9 | ⬜ |
+| A2.5 | M | Organized folders | `report/` tree (PRD §10) | G10 | 9 | ✅ M9 |
 | A2.6 | M | `.bib` file | `report/references.bib` | G2 | 11 | ⬜ |
-| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | ❓ Python missing on this computer (P2) |
+| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | 🟡 Python 3.12 + `.venv`; sample graph works; chapter graphs in M10–M12 |
 | A3.2 | M | No copyrighted web images | Generated figures only | G4 | 12–13 | ⬜ |
 | A3.3 | R | Code-generated illustrations (TikZ) | `figures/tikz/` | G4 inventory | 12 | ⬜ |
 | A3.4 | M | Every figure and table referenced **and explained** | Chapters | G4 plus a semantic red-team check (CS-2) | 13 | ⬜ |
@@ -41,19 +41,19 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | A3.6 | M | Python code committed | `figures/src/` | G10 | 12, 14 | ⬜ |
 | A4.1 | M | Working agent team, verified | `Start-Agents.ps1`, `/mesh-check` | Mesh 12/12 | 8 | ✅ M8A 12/12 on this computer |
 | A4.2 | R | Expert committee → PRD | Board B004, `PRD.md` | `prompts/agent-communication/14-committee-B004.md` | 8 | ✅ B004 7/7 |
-| A4.3 | M | Role agents built as Skills | `.claude/skills/` (PRD §13) | Skill files plus logged runs | 10 | ⬜ |
-| A4.4 | M | Detector and Fixer | `qa-detector` (joker), `cls-fixer` (painter) | G12 | 10, 13 | ⬜ |
-| A4.5 | M | Automatic red team between agents | `report-redteam` board tasks | G8 | 10, 13 | 🟡 pattern proven on B002 and B004 |
-| A4.6 | M | Incident investigation per human-found fault | `report/qa/incidents/INC-*.md` | G12 | 13 | ⬜ |
-| A4.7 | M | Iron rule: fix via Skill or CLS (locus rule) | Git history, `qa/findings/` | `qa-super` git-log check (PRD §14) | 10–14 | ⬜ |
-| A4.8 | M | `qa-super`, `qa-BiDi`, `qa-table`, `qa-code`, `qa-img` | Named families (OV-4) | Run log per family | 10, 13 | ⬜ |
-| A4.9 | R | `qa-typeset`, `qa-infra`, `qa-cls-version` | As above (cut item 3) | Run log | 10, 13 | ⬜ |
+| A4.3 | M | Role agents built as Skills | `.claude/skills/` (PRD §13) | Skill files plus logged runs | 10 | ✅ M9 (Skills and logged runs, B005/B006) |
+| A4.4 | M | Detector and Fixer | `qa-detector` (joker), `cls-fixer` (painter) | G12 | 10, 13 | ✅ M9 (Skills and logged runs, B005/B006) |
+| A4.5 | M | Automatic red team between agents | `report-redteam` board tasks | G8 | 10, 13 | ✅ RT-B005-R1, RT-B006-R2 |
+| A4.6 | M | Incident investigation per human-found fault | `report/qa/incidents/INC-*.md` | G12 | 13 | ⬜ no human-found fault yet (none invented) |
+| A4.7 | M | Iron rule: fix via Skill or CLS (locus rule) | Git history, `qa/findings/` | `qa-super` git-log check (PRD §14) | 10–14 | ✅ locus rule applied: 36 findings fixed through CLS, Skill, figure or tool |
+| A4.8 | M | `qa-super`, `qa-BiDi`, `qa-table`, `qa-code`, `qa-img` | Named families (OV-4) | Run log per family | 10, 13 | ✅ M9 (Skills and logged runs, B005/B006) |
+| A4.9 | R | `qa-typeset`, `qa-infra`, `qa-cls-version` | As above (cut item 3) | Run log | 10, 13 | ✅ M9 (Skills and logged runs, B005/B006) |
 | A4.10 | R | Page-by-page PDF check | `qa/` page record | G6 (best effort) | 13 | ⬜ |
 | A4.11 | M | Precise agent instructions | Skills plus prompts | Prompt logs | 8–14 | 🟡 ongoing |
 | A4.12 | R | Resource management | Production plan, resource rules | No unnecessary rounds | 8–14 | 🟡 |
 | A4.13 | D | Native Claude Code messaging | Existing infrastructure | Mesh checks | 8 | ✅ |
 | A5.1 | M | Prompts folder plus Skill files | `prompts/`, `.claude/skills/` | Index complete, verbatim | every milestone | 🟡 prompts 01–38 recorded |
-| A5.2 | M | Skills used, list with files | `report/SKILLS.md` | G10 | 10, 14 | 🟡 three infrastructure Skills listed |
+| A5.2 | M | Skills used, list with files | `report/SKILLS.md` | G10 | 10, 14 | ✅ `report/SKILLS.md` (18 Skills with files) |
 | A5.3 | M | New repository, not Assignment 01's | This repository | Students (O3) | – | ❓ open for the students |
 | A5.4 | M | Full LaTeX project and the PDF in the repository | Git tree | G10, G9 | 14 | ⬜ |
 | A5.5 | M | README with genuine visuals | `README.md`, `docs/screenshots/` | G10 | 14 | 🟡 infrastructure screenshots exist |
@@ -88,7 +88,7 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | B11 | M | Two-way references, verified sources | `.bib` plus text | G2; G11 item 7 | 11–13 | ⬜ |
 | B12 | M | Measurable commitments | ch2, ch5, ch6 | CS-7 | 11–13 | ⬜ |
 | B13 | M/R | Topic: applied; approved if non-standard | Topic decision (prompt 37) | OV-6 | 8 | ✅ Project Sentinel |
-| B14 | M | Binding layout, BOOK Table 11.1 (E1) | `sentinel.cls` | G7; `pdffonts`, CLS settings, caption positions | 9 | ⬜ |
+| B14 | M | Binding layout, BOOK Table 11.1 (E1) | `sentinel.cls` | G7; `pdffonts`, CLS settings, caption positions | 9 | ✅ CLS v0.4 (F-026: gutter on the binding side, verified) |
 | B15 | M | No ID numbers in a public copy, BOOK p.6 (E1) | Title page | Red-team PDF check; D-10 | 11, 14 | ⬜ |
 | B16 | M | Every number has a source, BOOK p.8, p.18 (E1) | Chapters | CS-3, CS-5, G7 | 11–13 | ⬜ |
 | B17 | M | Every source opened and verified, BOOK p.14, §17.3 (E1) | `references.bib` | CS-4 log | 11 | ⬜ |

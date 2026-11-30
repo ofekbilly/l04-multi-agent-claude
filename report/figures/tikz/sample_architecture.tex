@@ -1,0 +1,27 @@
+% Sample diagram for the typography test: the Sentinel agent loop (illustrative).
+% Built inside the sentineldiagram (English) environment; Hebrew labels via \texthebrew.
+\begin{sentineldiagram}
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    node distance=6mm and 9mm,
+    box/.style={draw=SentinelNavy, fill=white, line width=0.8pt, minimum width=24mm,
+                minimum height=10mm, align=center, rounded corners=1pt},
+    ai/.style={box, draw=ForecastViolet, fill=ForecastViolet!8},
+    red/.style={box, draw=BreachRed, fill=BreachRed!6},
+    human/.style={box, draw=ClearTeal, fill=ClearTeal!10, line width=1.1pt},
+    flow/.style={-{Stealth[length=2.2mm]}, SentinelNavy, line width=0.8pt},
+    back/.style={-{Stealth[length=2.2mm]}, BreachRed, line width=0.8pt, dashed}]
+  \node[box]   (data)  {Project data\\ \footnotesize budget, schedule, procurement};
+  \node[ai, right=of data]  (mon)   {Monitor agents\\ \footnotesize early signals};
+  \node[ai, right=of mon]   (fc)    {Forecaster\\ \footnotesize overrun \& delay};
+  \node[red, below=of fc]   (rt)    {Red-team agent\\ \footnotesize challenges};
+  \node[human, below=of mon](pm)    {\texthebrew{מנהל הפרויקט}\\ \footnotesize human approval};
+  \draw[flow] (data) -- (mon);
+  \draw[flow] (mon) -- (fc);
+  \draw[flow] (fc) -- (rt);
+  % Routed below the nodes: the label sits under the long horizontal segment, not in the
+  % 9 mm gap between rt and pm, where it overlapped both nodes (F-018).
+  \draw[flow] (rt.south) -- ++(0,-5mm) -| node[pos=0.25, below, font=\footnotesize]{recommendation} (pm.south);
+  \draw[back] (rt.east) -- ++(4mm,0) |- node[pos=0.25, right, font=\footnotesize]{revise} (fc.east);
+\end{tikzpicture}
+\end{sentineldiagram}

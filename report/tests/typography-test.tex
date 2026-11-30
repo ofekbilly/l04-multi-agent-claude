@@ -1,0 +1,201 @@
+% Typography and layout test document (BOOK s.14.7 Prompt B4 "stress test", PRD gate G1).
+% Compiled by tools/build.ps1 -Target typography-test on every change of sentinel.cls.
+% Every new BiDi or layout fault found in the report gets a case here (incident rule).
+\documentclass{sentinel}
+\addbibresource{references.bib}
+
+\SentinelSetup{
+  title={מבחן טיפוגרפיה ועימוד},
+  subtitle={מסמך בדיקה לתבנית הדוח של \en{Project Sentinel}},
+  title-en={Project Sentinel - typography and layout test},
+  authors={צוות \en{Sentinel}},
+  authors-en={Project Sentinel team},
+  affiliation={מסמך פנימי לבקרת איכות},
+  date={\num{30.11.2026}}
+}
+
+\begin{document}
+\frontmatter
+\SentinelTitlePage
+\pagestyle{frontmatter}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\pagestyle{fancy}
+\chapter{עברית ואנגלית באותה שורה}
+\label{ch:mixed}
+
+\section{פסקאות בעברית}
+מערכת \en{Sentinel} מוצעת כצוות של סוכני בינה מלאכותית (\en{AI agents}) שמנטר את נתוני הפרויקטים בארגון ומתריע מוקדם על חריגות בתקציב ובלוחות הזמנים. הדוח מתאר את המערכת המוצעת בלבד; המערכת אינה ממומשת במסגרת העבודה. פסקה זו בודקת יישור דו-צדדי, ריווח שורות של \num{1.5} וגופן עברי תקני בגודל \num{12} נקודות, כפי שנדרש בטבלת כללי העיצוב המחייבים.
+
+\section{משפטים מעורבים}
+מנהל המשרד לניהול פרויקטים (\en{Project Management Office, PMO}) מקבל המלצה מסוכן התחזית (\en{Forecaster}) לאחר שסוכן הצוות האדום (\en{Red Team}) בחן אותה. המונח \en{Earned Value Management (EVM)} מופיע כאן בתוך משפט עברי, וכך גם השמות \en{Monte Carlo} ו-\en{ISO/IEC 42001}. גרסת התבנית היא \num{v\SentinelClassVersion}, ומזהה המסמך הוא \num{\SentinelDocId}.
+
+\section{מספרים, אחוזים, טווחים ומטבע}
+בתיק סינתטי של \num{120} פרויקטים, \pct{35} מסתיימים בחריגה של יותר מ-\pct{10} מהתקציב. זמן ההתרעה הנוכחי הוא \range{0.5}{1.5} שבועות, והיעד הוא לפחות \num{4} שבועות. עלות פיילוט משוערת: \nis{450,000} או \usd{120,000}; שיעור שגיאה \num{MAPE ≤ 10\%}; תאריך יעד \num{01/03/2027}; גודל קובץ \unit{2.5}{MB}. כל הערכים בפסקה זו סינתטיים.
+
+\begin{assumption}[ -- נתונים סינתטיים]
+המספרים בפרק זה נוצרו לצורך הבדיקה בלבד ומסומנים כסינתטיים, בהתאם לכלל תיוג הנתונים במסמך הדרישות.
+\end{assumption}
+
+\section{רשימות}
+% Stress case F-030 [Q3]: Hebrew bullet list, nested list and numbered list.
+רשימה עם תבליטים בעברית, רשימה מקוננת ורשימה ממוספרת:
+\begin{itemize}
+  \item פריט ראשון עם מונח \en{Early Warning}.
+  \item פריט שני עם רשימה מקוננת:
+  \begin{itemize}
+    \item פריט מקונן ראשון.
+    \item פריט מקונן שני.
+  \end{itemize}
+\end{itemize}
+\begin{enumerate}
+  \item שלב ראשון: איסוף נתונים.
+  \item שלב שני: תחזית וביקורת.
+\end{enumerate}
+
+\subsection{תת-סעיף לבדיקת מספור}
+% Stress case F-031 item 1: subsection numbering [1.4.1] and TOC depth.
+תת-סעיף זה בודק שהמספור הוא \num{1.4.1} ולא בסדר הפוך, ושהוא מופיע בתוכן העניינים.
+
+\section{נוסחאות}
+הציון המשוקלל של חלופה $j$ מחושב כסכום משוקלל של הציונים, וסכום המשקלים הוא \num{1.0} (משוואה~\ref{eq:score}):
+\begin{equation}
+  S_j = \sum_{i=1}^{n} w_i \, s_{ij}, \qquad \sum_{i=1}^{n} w_i = 1
+  \label{eq:score}
+\end{equation}
+ציון הסיכון הוא מכפלת ההסתברות בהשפעה, $R = P \times I$, וסיכון קריטי מוגדר כאשר $R \geq 12$. נוסחה עם מילה עברית: $\heb{עלות} = C_0 \cdot (1 + \delta)$.
+
+\chapter{טבלאות, איורים ומקורות}
+\label{ch:floats}
+
+\section{טבלה}
+טבלה~\ref{tab:risks} מציגה את שלושת הסיכונים הראשונים של המערכת המוצעת; העמודה הראשונה נמצאת בצד ימין, והכותרת מעל הטבלה.
+
+\begin{table}[htbp]
+  \caption{דוגמה לרישום סיכונים: הסתברות, השפעה וציון (ערכים סינתטיים)}
+  \label{tab:risks}
+  \centering\SentinelZebra
+  \begin{tabular}{l l c c c}
+    \SentinelTableHead
+    \colhead{מזהה} & \colhead{סיכון} & \colhead{\en{P}} & \colhead{\en{I}} & \colhead{\en{R}} \\
+    \en{AI-02}  & המלצה שאינה מבוססת על נתוני המקור & \num{4} & \num{5} & \statuscritical{\num{20}} \\
+    \en{DAT-01} & נתוני \en{ERP} חסרים או באיכות נמוכה & \num{4} & \num{4} & \statuscritical{\num{16}} \\
+    \en{OPS-04} & התרעות שווא ועייפות התרעה & \num{3} & \num{4} & \statuscritical{\num{12}} \\
+  \end{tabular}
+\end{table}
+
+\section{גרף שנוצר ב-\en{Python}}
+איור~\ref{fig:leadtime} מראה התפלגות של זמן ההתרעה בתיק הסינתטי: רוב הפרויקטים מקבלים היום התרעה של פחות משבועיים, בעוד שיעד התכן הוא ארבעה שבועות לפחות. הגרף נוצר בקוד \en{Python} מנתונים סינתטיים.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{sample_leadtime.pdf}
+  \caption{זמן התרעה לפני חריגה: המצב הנוכחי מול יעד התכן (נתונים סינתטיים)}
+  \label{fig:leadtime}
+\end{figure}
+
+\section{תרשים מקוד}
+איור~\ref{fig:arch} הוא תרשים מקורי שנוצר בקוד \en{TikZ}: הנתונים זורמים לסוכני הניטור, התחזית עוברת ביקורת של הצוות האדום, וההחלטה נשארת בידי מנהל הפרויקט.
+
+\begin{figure}[htbp]
+  \input{figures/tikz/sample_architecture.tex}
+  \caption{לולאת הסוכנים המוצעת של \en{Sentinel} (המחשה)}
+  \label{fig:arch}
+\end{figure}
+
+\section{תיבות וקוד}
+\begin{sentinelinsight}
+ההחלטה הסופית נשארת תמיד בידי אדם: כל המלצה עוברת ביקורת של הצוות האדום ואישור של מנהל הפרויקט.
+\end{sentinelinsight}
+
+\begin{riskalert}
+סיכון \en{AI-02}: המלצה שאינה מבוססת על נתוני המקור. ציון \num{R = 20}, קריטי.
+\end{riskalert}
+
+\begin{aiforecast}
+תחזית לדוגמה: הסתברות של \pct{62} לחריגה מהתקציב ברבעון הבא (ערך סינתטי).
+\end{aiforecast}
+
+% Stress cases F-031 items 4 and 5: the definition box and all three status marks.
+\begin{definition}[ -- סטטוס]
+סטטוס פרויקט מסומן בצבע ובסמל: קריטי \statuscritical{\num{20}}, אזהרה \statuswarning{\num{9}}, בתלם \statusontrack{\num{4}}.
+\end{definition}
+
+\begin{pythonbox}
+def risk_score(p: int, i: int) -> int:
+    """Risk score R = P x I on 1-5 scales; critical when R >= 12."""
+    return p * i
+\end{pythonbox}
+
+% Stress case F-031 item 2: a code line longer than the box must wrap, not overflow.
+\begin{pythonbox}
+alert = forecaster.predict(project_id="DAT-01", horizon_weeks=4, include_confidence_interval=True, scenario="baseline")  # one very long line
+\end{pythonbox}
+
+% Stress case F-031 item 3: a code block taller than a page must break across pages.
+\begin{pythonbox}
+step_01 = monitor(project, week=1, signals=["budget", "schedule"])  # synthetic step 1
+step_02 = monitor(project, week=2, signals=["budget", "schedule"])  # synthetic step 2
+step_03 = monitor(project, week=3, signals=["budget", "schedule"])  # synthetic step 3
+step_04 = monitor(project, week=4, signals=["budget", "schedule"])  # synthetic step 4
+step_05 = monitor(project, week=5, signals=["budget", "schedule"])  # synthetic step 5
+step_06 = monitor(project, week=6, signals=["budget", "schedule"])  # synthetic step 6
+step_07 = monitor(project, week=7, signals=["budget", "schedule"])  # synthetic step 7
+step_08 = monitor(project, week=8, signals=["budget", "schedule"])  # synthetic step 8
+step_09 = monitor(project, week=9, signals=["budget", "schedule"])  # synthetic step 9
+step_10 = monitor(project, week=10, signals=["budget", "schedule"])  # synthetic step 10
+step_11 = monitor(project, week=11, signals=["budget", "schedule"])  # synthetic step 11
+step_12 = monitor(project, week=12, signals=["budget", "schedule"])  # synthetic step 12
+step_13 = monitor(project, week=13, signals=["budget", "schedule"])  # synthetic step 13
+step_14 = monitor(project, week=14, signals=["budget", "schedule"])  # synthetic step 14
+step_15 = monitor(project, week=15, signals=["budget", "schedule"])  # synthetic step 15
+step_16 = monitor(project, week=16, signals=["budget", "schedule"])  # synthetic step 16
+step_17 = monitor(project, week=17, signals=["budget", "schedule"])  # synthetic step 17
+step_18 = monitor(project, week=18, signals=["budget", "schedule"])  # synthetic step 18
+step_19 = monitor(project, week=19, signals=["budget", "schedule"])  # synthetic step 19
+step_20 = monitor(project, week=20, signals=["budget", "schedule"])  # synthetic step 20
+step_21 = monitor(project, week=21, signals=["budget", "schedule"])  # synthetic step 21
+step_22 = monitor(project, week=22, signals=["budget", "schedule"])  # synthetic step 22
+step_23 = monitor(project, week=23, signals=["budget", "schedule"])  # synthetic step 23
+step_24 = monitor(project, week=24, signals=["budget", "schedule"])  # synthetic step 24
+step_25 = monitor(project, week=25, signals=["budget", "schedule"])  # synthetic step 25
+step_26 = monitor(project, week=26, signals=["budget", "schedule"])  # synthetic step 26
+step_27 = monitor(project, week=27, signals=["budget", "schedule"])  # synthetic step 27
+step_28 = monitor(project, week=28, signals=["budget", "schedule"])  # synthetic step 28
+step_29 = monitor(project, week=29, signals=["budget", "schedule"])  # synthetic step 29
+step_30 = monitor(project, week=30, signals=["budget", "schedule"])  # synthetic step 30
+step_31 = monitor(project, week=31, signals=["budget", "schedule"])  # synthetic step 31
+step_32 = monitor(project, week=32, signals=["budget", "schedule"])  # synthetic step 32
+step_33 = monitor(project, week=33, signals=["budget", "schedule"])  # synthetic step 33
+step_34 = monitor(project, week=34, signals=["budget", "schedule"])  # synthetic step 34
+step_35 = monitor(project, week=35, signals=["budget", "schedule"])  # synthetic step 35
+step_36 = monitor(project, week=36, signals=["budget", "schedule"])  # synthetic step 36
+step_37 = monitor(project, week=37, signals=["budget", "schedule"])  # synthetic step 37
+step_38 = monitor(project, week=38, signals=["budget", "schedule"])  # synthetic step 38
+step_39 = monitor(project, week=39, signals=["budget", "schedule"])  # synthetic step 39
+step_40 = monitor(project, week=40, signals=["budget", "schedule"])  # synthetic step 40
+step_41 = monitor(project, week=41, signals=["budget", "schedule"])  # synthetic step 41
+step_42 = monitor(project, week=42, signals=["budget", "schedule"])  # synthetic step 42
+step_43 = monitor(project, week=43, signals=["budget", "schedule"])  # synthetic step 43
+step_44 = monitor(project, week=44, signals=["budget", "schedule"])  # synthetic step 44
+step_45 = monitor(project, week=45, signals=["budget", "schedule"])  # synthetic step 45
+step_46 = monitor(project, week=46, signals=["budget", "schedule"])  # synthetic step 46
+step_47 = monitor(project, week=47, signals=["budget", "schedule"])  # synthetic step 47
+step_48 = monitor(project, week=48, signals=["budget", "schedule"])  # synthetic step 48
+step_49 = monitor(project, week=49, signals=["budget", "schedule"])  # synthetic step 49
+step_50 = monitor(project, week=50, signals=["budget", "schedule"])  # synthetic step 50
+step_51 = monitor(project, week=51, signals=["budget", "schedule"])  # synthetic step 51
+step_52 = monitor(project, week=52, signals=["budget", "schedule"])  # synthetic step 52
+step_53 = monitor(project, week=53, signals=["budget", "schedule"])  # synthetic step 53
+step_54 = monitor(project, week=54, signals=["budget", "schedule"])  # synthetic step 54
+step_55 = monitor(project, week=55, signals=["budget", "schedule"])  # synthetic step 55
+\end{pythonbox}
+
+\section{מקורות}
+המסמך מפנה לספר הידע של ניהול פרויקטים~\cite{pmi2021pmbok}, לסקירה על פרויקטי ענק~\cite{flyvbjerg2014megaprojects} ולמסגרת ניהול הסיכונים של \en{NIST} לבינה מלאכותית~\cite{nist2023airmf}.
+
+\SentinelBibliography
+\end{document}

@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | 8 (first milestone of the report-production phase) |
 | Author | Operator (development) session. Independent source analysis, written **before** the expert committee convened |
-| Status | **v1.2.** v1.1 added the official Moodle instructions (prompt 36). v1.2 resolves O1 and O9 (prompt 37) and corrects the BOOK Part B range. The expert committee reviewed v1.1; its additions (A6.9, B14–B19) and decisions are in [04](04-committee-consolidation.md), [RTM v2](02-requirements-traceability-matrix.md) and the [PRD](PRD.md), which take precedence |
+| Status | **v1.2.** v1.1 added the official Moodle instructions (prompt 36). v1.2 resolves O1 and O9 (prompt 37) and corrects the BOOK Part B range. The expert committee reviewed v1.1; its additions (A6.9, B14–B19) and decisions are in [04](04-committee-consolidation.md), [RTM v2](02-requirements-traceability-matrix.md) and the [PRD](../../report/PRD.md), which take precedence |
 | Traceability | Every requirement ID here appears in [`02-requirements-traceability-matrix.md`](02-requirements-traceability-matrix.md) |
 
 > **Scope note.** Assignment 02 asks for a *preliminary report* (דוח מכין) that **plans** a project.

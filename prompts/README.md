@@ -5,15 +5,16 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **38 user inputs:** 20 typed or pasted prompts (one of them typed mid-turn) and 18 answers
+- **41 user inputs:** 23 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
   - 01–16 come from the first computer (milestones 1–4).
   - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
     27–32 milestone 7.
   - 33–38 come from the first computer again (milestone 8: requirements, expert committee, PRD).
-- **230 inter-agent messages, 94 `Task-Board.ps1`/`Render-Round.ps1` commands run by the
-  agents, and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
-  (logs 01–14).
+  - 39–41 come from the first computer (milestone 9: professional academic team, LaTeX foundation, recovery after the usage limit).
+- **276 inter-agent messages, 203 commands run by the agents** (`Task-Board.ps1`, `Render-Round.ps1` and, from
+  milestone 9, the report tools), **and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
+  (logs 01–16).
 
 All times are UTC on 2026-11-30.
 
@@ -81,6 +82,9 @@ All times are UTC on 2026-11-30.
 | 36 | [36-moodle-assignment-instructions.md](36-moodle-assignment-instructions.md) | 15:56:46 | 8 | Prompt | The lecturer's official Moodle instructions for Assignment 02: update the requirements analysis and RTM; the topic decision follows separately |
 | 37 | [37-decisions-topic-permissions-launch.md](37-decisions-topic-permissions-launch.md) | 16:07:52 | 8 | Prompt | Decisions: topic **Project Sentinel**, local permission rules (option A), the deadline (2026-12-01) is not a blocker, and the launcher is run by the user |
 | 38 | [38-answer-agents-ready-proceed.md](38-answer-agents-ready-proceed.md) | 16:20:51 | 8 | Prompt | Launcher step: the four agents are running; proceed autonomously with mesh check, committee and PRD |
+| 39 | [39-milestone9-academic-team-latex.md](39-milestone9-academic-team-latex.md) | 16:43:49 | 9 | Prompt | Milestone 9 specification: professional academic agent team, Skill-based QA workflow, LaTeX foundation, visual identity, Python, 35–40 page target |
+| 40 | [40-answer-academic-agents-ready.md](40-answer-academic-agents-ready.md) | 17:09:02 | 9 | Prompt | Launcher step: the six academic agents are running; proceed with the coordination test, the QA workflow and gate G1 |
+| 41 | [41-recovery-after-usage-limit.md](41-recovery-after-usage-limit.md) | 18:26:06 | 9 | Prompt | Recovery after the Claude usage limit: inspect sessions, board and tree; resume without duplicate work |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -102,6 +106,8 @@ Each file lists the messages in send order.
 | [12-task-board-B003.md](agent-communication/12-task-board-B003.md) | 7 | Live regression: board B003 with a planned failure, recovery and re-claim, plus heredoc art | 12 + 24 commands |
 | [13-mesh-check-M8A.md](agent-communication/13-mesh-check-M8A.md) | 8 | Full-mesh check M8A on the first computer after the partner's milestones 5–7 were pulled: 12/12 | 32 |
 | [14-committee-B004.md](agent-communication/14-committee-B004.md) | 8 | **Project Sentinel expert committee** on board B004: operator request, 3 BOARD-OPEN, re-opens, reports and the chair's consolidation, plus all 38 `Task-Board.ps1` commands of the four agents (claims, `show` reads, heredoc submissions) | 12 + 38 commands |
+| [15-academic-team-B005.md](agent-communication/15-academic-team-B005.md) | 9 | **Academic team** coordination test and QA round Q1 on board B005: check-ins, detection, red team, fix, verification, the usage-limit interruption and recovery, gate G1 (FAIL), plus all agent board and report-tool commands | 29 + 72 commands |
+| [16-academic-team-B006.md](agent-communication/16-academic-team-B006.md) | 9 | QA rounds Q2 and Q3 on board B006 and the G1 re-decision (final **PASS**), with all agent commands | 17 + 37 commands |
 
 ## Skills (the prompts that agents execute)
 All three skills are tracked by Git. They are the reusable instructions the `master` session
@@ -112,6 +118,7 @@ follows.
 | `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06`, `10`, `13` |
 | `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6); 27 changed the worker loop to heredoc submission (`-ResultStdin`) and full commands | `agent-communication/08`, `09`, `12`, `14` |
 | `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07`, `11` |
+| Academic team Skills (15): `sentinel-director`, `sentinel-board`, `report-writer`, `report-publisher`, `report-detector`, `report-fixer`, `report-redteam`, `qa-super`, `qa-BiDi`, `qa-table`, `qa-code`, `qa-img`, `qa-typeset`, `qa-infra`, `qa-cls-version` | `.claude/skills/<name>/SKILL.md`; list with links in [`report/SKILLS.md`](../report/SKILLS.md) | 39 (milestone 9). In fix round Q1 the fixer added prevention rules, each naming its finding, to `report-publisher`, `report-writer`, `qa-img` and `qa-table` (iron rule: fixes through Skills) | `agent-communication/15`, `16` |
 
 The skill calls a deterministic script rather than a prompt:
 [`Render-Round.ps1`](../Render-Round.ps1) (created by prompt 17) turns `rounds/<id>.json` into
@@ -157,9 +164,18 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
     operator, master, painter, poem and joker. The operator's own read-only `status`/`show`
     commands are excluded from the command lists.
 
+- **First computer, milestone 9:**
+  - **Interruption:** a Claude usage limit stopped all sessions from about 17:22 to 18:21 UTC. The
+    fixer held task F1 on board B005 when the limit hit. After the reset the director recovered F1
+    (board history, 18:21:22) and the fixer completed it on attempt 2; no task ran twice. The user's
+    recovery instruction is prompt 41. Logs 15 and 16 show the gap. No messages were lost: every
+    `SendMessage` in the window reports delivered.
+  - The startup prompts of the six academic agents come from `Start-Agents.ps1 -Team academic`. They
+    ask each agent to repeat its Responsibility line, which the transcripts confirm.
+
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number (next: `39-<short-description>.md`) with the same header table
+1. Create the next number (next: `42-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).

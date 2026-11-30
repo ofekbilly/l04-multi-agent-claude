@@ -1,0 +1,649 @@
+{
+    "schema":  1,
+    "board":  "B005",
+    "title":  "Sentinel M9 - team check-in and QA round Q1 on the typography test",
+    "created":  "2026-11-30 17:11:49 UTC",
+    "updated":  "2026-11-30 18:38:18 UTC",
+    "tasks":  [
+                  {
+                      "id":  "K1",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "director in team/director/, responsibility: orchestration, project management, requirements enforcement and final acceptance. Read sentinel-director, qa-super and sentinel-board SKILL.md files; the Skill tool lists all three by name. Write scope: report/qa/gates.md, report/TODO.md, report/qa/register.md for gate decisions only; boards only via Task-Board.ps1. Note: the claim NEXT hint prints ../Task-Board.ps1, but from team/role/ the correct path is ../../Task-Board.ps1.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:56 UTC",
+                      "claimed":  "2026-11-30 17:13:22 UTC",
+                      "finished":  "2026-11-30 17:13:27 UTC"
+                  },
+                  {
+                      "id":  "K2",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "writer in team/writer/ - academic research, chapter planning and content production. Read both Skill files: report-writer and sentinel-board. The Skill tool lists both by name. Write scope: report/chapters/**, report/front/**, report/references.bib; everything else read-only. Note: the NEXT hint printed by claim shows ../Task-Board.ps1, but from team/writer/ the correct path is ../../Task-Board.ps1.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:57 UTC",
+                      "claimed":  "2026-11-30 17:13:24 UTC",
+                      "finished":  "2026-11-30 17:13:27 UTC"
+                  },
+                  {
+                      "id":  "K3",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "publisher in team/publisher - LaTeX architecture, typography, visual identity, figures and publication quality. Read both Skills: report-publisher and sentinel-board; the Skill tool lists both by name. Write scope: report/main.tex, report/sentinel.cls for new features only, report/figures/**, report/tests/**, report/tools/**. Everything else read-only; no chapter prose, defects go to the Fixer.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:57 UTC",
+                      "claimed":  "2026-11-30 17:13:25 UTC",
+                      "finished":  "2026-11-30 17:13:28 UTC"
+                  },
+                  {
+                      "id":  "K4",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "detector in team/detector. Responsibility: independent detection of factual, technical, structural and visual defects; never fixes. Read all 9 Skill files: report-detector, qa-BiDi, qa-table, qa-code, qa-img, qa-typeset, qa-infra, qa-cls-version, sentinel-board. The Skill tool lists all 9 by name. Write scope: report/qa/findings/** and report/qa/register.md - new rows and verification results only; all else read-only.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:58 UTC",
+                      "claimed":  "2026-11-30 17:13:24 UTC",
+                      "finished":  "2026-11-30 17:13:33 UTC"
+                  },
+                  {
+                      "id":  "K5",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "fixer, team/fixer/. Role: correction of verified defects through the appropriate Skills or document class. Read report-fixer, report-writer, sentinel-board SKILL.md; the Skill tool lists all three by name. Write scope: report/sentinel.cls, report/figures/**, report/tests/**, .claude/skills/**, report/chapters/** ONE-PLACE only via report-writer, report/qa/findings/**, report/qa/incidents/**, report/qa/register.md fix columns. Only Detector-recorded findings; never mark own fix verified.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:58 UTC",
+                      "claimed":  "2026-11-30 17:13:24 UTC",
+                      "finished":  "2026-11-30 17:13:30 UTC"
+                  },
+                  {
+                      "id":  "K6",
+                      "description":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Identity: redteam session in team/redteam/, role: independent critical review of assumptions, claims, methodology and overall quality. Read both Skill files: report-redteam and sentinel-board; the Skill tool lists both by name. Write scope: report/qa/redteam/** only, everything else read-only. Note: the claim output NEXT line shows ../Task-Board.ps1, which is wrong from team/role/ - correct path is ../../Task-Board.ps1.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:58 UTC",
+                      "claimed":  "2026-11-30 17:13:24 UTC",
+                      "finished":  "2026-11-30 17:13:29 UTC"
+                  },
+                  {
+                      "id":  "P1",
+                      "description":  "REPRODUCIBILITY PRE-CHECK. Build the typography-test target twice with the build command of the sentinel-board Skill. After each build record the page count from the summary file and a SHA-256 hash of ../../report/build/typography-test.txt by reading the file, or report that you cannot hash it. Report whether page counts and text are identical. Do not edit any file.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "NOT REPRODUCIBLE. Run 1: exit 2, no PDF, pages 0, 4 errors - sample_leadtime figure file not found and figures/tikz/sample_architecture.tex not found, emergency stop at typography-test.tex line 84; no text output, so no hash for run 1. Note sample_architecture.tex already existed at 18:52, so cause is unclear - possibly a concurrent build or figure regeneration race; TO-VERIFY. Run 2: pages 9, errors 0, missing glyphs 3 - U+22FC not in DavidCLM-Medium, overfull 1 at 18pt line 106; SHA-256 of typography-test.txt = e83cfdaae76bda56bd2635745df2b53c7623a39623dff310df7ebbf883cab469. Page counts differ 0 vs 9; text not comparable. Extra defect: build.ps1 line 114 reads undefined variable fatal under strict mode when the build succeeds, so a clean-ish run exits with a PowerShell error. No files edited.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:59 UTC",
+                      "claimed":  "2026-11-30 17:13:29 UTC",
+                      "finished":  "2026-11-30 17:14:40 UTC"
+                  },
+                  {
+                      "id":  "D1",
+                      "description":  "DETECTION RUN Q1 on target typography-test with the report-detector Skill and all seven qa family Skills. Build, scan with family all, render every page and inspect every page image. Record each real defect as a finding F-004 onward in ../../report/qa/findings with register rows. Also independently verify the two operator findings F-001 and F-002 already in the register: reproduce their evidence and append your Verification section. Infrastructure files that exist only as skeletons for later milestones are not defects.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "K4"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Q1 detection run on typography-test done: build, scan all, 9 pages rendered and read at 70 and 150 dpi, all seven qa families applied. Build: 9 pages, 0 errors, 0 undefined, 3 missing glyphs, 1 overfull 18pt, biber 0. 15 new findings F-004..F-018, all open in register.md, files in report/qa/findings. Blocking: F-005 build.ps1 crashes on unset fatal variable so exit code is always 1; F-006 shekel in nis is missing glyph U+22FC; F-007 pythonbox overfull 18pt; F-008 pythonbox code set RTL and mirrored; F-009 section, table and figure numbers reversed, 2.1 shown as 1.2. Major: F-004 concurrent builds share the staging folder, already patched with per-PID folder, unverified; F-010 box background in right margin, not behind text; F-011 English term hyphenated across a line in Hebrew; F-012 no banner, continuation pages use front-matter footer; F-014 title-page band covers line starts; F-017 figure annotation overlaps legend; F-018 TikZ label overlaps nodes. Minor: F-013 footer total excludes front matter; F-015 band label not visible; F-016 chapter numeral teal, PRD says amber. Loci: 11 CLS, 2 TOOL, 2 FIGURE-SRC. F-001 and F-002 independently verified PASS, Verification sections appended, register set to verified.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:12:59 UTC",
+                      "claimed":  "2026-11-30 17:13:34 UTC",
+                      "finished":  "2026-11-30 17:20:31 UTC"
+                  },
+                  {
+                      "id":  "R1",
+                      "description":  "RED TEAM R1 of the template design. Review the typography test PDF page images and ../../report/sentinel.cls against ../../report/PRD.md sections 10 to 12, the binding layout of BOOK Table 11.1 as summarised in the PRD, and the design direction of an enterprise technology intelligence report: deep navy primary, teal for system intelligence, restrained amber for warnings, clean editorial typography, correct Hebrew right-to-left layout. Write ../../report/qa/redteam/RT-B005-R1.md with the report-redteam Skill. Mark blocking points clearly.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+                                         "K6"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "NOT ACCEPTED. Wrote report/qa/redteam/RT-B005-R1.md: 5 blocking, 5 major, 4 minor. BLOCKING content findings for the Director: 1 title page text clipped by navy band, band 3.2 cm wider than right margin 3.0 cm; 2 all section, figure, table and equation numbers render reversed, e.g. 2.1 shown as 1.2 in TOC, headings, captions and refs; 3 pythonbox code is mirrored RTL plus 18pt overfull; 4 box backgrounds displaced into right margin, content not framed; 5 running header and banner never appear, no watch strip, ordinary body pages fall back to a centered number footer. MAJOR: shekel missing glyph; teal and violet colour semantics broken, chapter numeral changed from PRD amber without changelog; TOC depth unverified vs PRD level 3; front-matter footer says page iii of 5; figure width and label overlaps not enforced by the CLS. Strengths: palette, fonts and binding layout parameters are correct in the source.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:13:00 UTC",
+                      "claimed":  "2026-11-30 17:13:30 UTC",
+                      "finished":  "2026-11-30 17:16:10 UTC"
+                  },
+                  {
+                      "id":  "T1",
+                      "description":  "TRIAGE of RT-B005-R1. For each blocking or major red-team point, check it yourself on the page images or the CLS. Record each confirmed point as a new finding with a register row; list rejected points with a one-line reason in your result.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "D1",
+                                         "R1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Triage of RT-B005-R1, 10 blocking or major points, each checked on the 150 dpi page images and in the CLS source. Duplicates of D1 findings, so no new finding: RT1 title band = F-014; RT2 reversed numbers = F-009; RT3 pythonbox RTL and overfull = F-008 and F-007; RT4 boxes in margin = F-010; RT5 no header and wrong body footer = F-012; RT6 shekel = F-006; RT7 teal numeral = F-016; RT9 front-matter footer = F-013; RT10 overlapping labels = F-017 and F-018. Severity gaps for the director: RT rates RT1, RT4 and RT5 blocking, D1 rated them major; RT rates RT9 major, D1 minor. New confirmed findings, open in register: F-019 no watch strip in the CLS banner; F-020 SENTINEL in capitals, not small caps; F-021 SYNTHETIC stamp in ForecastViolet; F-022 red-only status cells, no second cue and no CLS status command; F-023 figure printed about 13.9 cm, over the 12.5 cm limit, and no capped figure command. Rejected: RT7 decorative teal - PRD palette rule covers functional body colours, and the PRD conflict is a director decision, not a reproducible defect. RT8 TOC depth - tocdepth 2 includes subsections, which is level 3 with chapter as level 1; no defect is shown in the PDF, only a documentation gap. RT10 table cap - the table on page 7 is about 10.7 cm, within 12.4. RT10 DejaVu figure font - no PRD rule names a figure font. Minor points M1-M4 not triaged; the task covers blocking and major only.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:13:00 UTC",
+                      "claimed":  "2026-11-30 17:20:33 UTC",
+                      "finished":  "2026-11-30 17:21:26 UTC"
+                  },
+                  {
+                      "id":  "F1",
+                      "description":  "FIX ROUND Q1 with the report-fixer Skill: fix every open finding whose locus is CLS, FIGURE-SRC or SKILL through that locus, with a CLS version bump and changelog line naming the finding IDs, rebuild typography-test and look at the affected page images, then fill root cause, why previous checks missed it, corrective and preventive action, and set status fixed. Leave findings outside your write scope, such as locus TOOL, open with a note.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "T1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "Fix round Q1 done. Fixed, status fixed, verification pending: F-006 to F-016, F-019, F-020, F-022, F-023 in report/sentinel.cls v0.2, one bump with a changelog line naming all IDs; F-017, F-018, F-021 in figure sources sample_leadtime.py and sample_architecture.tex. Key root causes: F-006 unicode-math redefines nis as U+22FC at begin document; F-009 babel counters keep parts RTL, now babelsublr; F-010 tcolorbox drawn mirrored in RTL and after a heading, now LTR start plus after-heading hook; F-012 shared fancyhdr fields, now self-contained styles; F-015 TikZ node text lost in RTL. Test: typography-test lines 64-66 use the new statuscritical command. Preventive rules added to Skills report-publisher, report-writer, qa-img, qa-table. Build typography-test: 9 pages, 0 errors, 0 missing glyphs, 0 overfull, 0 undefined; pages 1-8 checked as images. Left open with a Fixer note, locus TOOL outside scope: F-004, F-005 - F-005 still makes a clean build exit 1. New observation for the Detector, not a recorded finding: header and footer lines sit about 0.5 cm left of the text block with left and right fields swapped under RTL, noted in F-012.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:13:01 UTC",
+                      "claimed":  "2026-11-30 18:21:30 UTC",
+                      "finished":  "2026-11-30 18:27:57 UTC"
+                  },
+                  {
+                      "id":  "V1",
+                      "description":  "VERIFICATION Q1. Rebuild, re-render and re-check every fixed finding at its evidence location; append Verification with PASS or FAIL; set register status verified or back to open; record any new defect a fix introduced as a new finding.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V1 verification on CLS v0.2 done. I rebuilt typography-test: 9 pages, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber 0, build exit 0. qa-scan with all families gave 0 candidates. I rendered all 9 pages at 150 dpi, read every page including page 9, and measured margins on 100 dpi renders. PASS for all 18 fixer findings, F-006 to F-023; each got a Verification section, and register status is now verified. Register rows I changed: F-006 to F-023, status and Verified columns only. New rows I added: F-025, F-026, F-027. I did not touch F-001 to F-005 or F-024. New findings, all major, locus CLS, open: F-025 header and footer fields mirrored under RTL - chapter name and page number print on the left, G3 mirrored headers. F-026 text block margins mirrored - body, header and footer all span 3.00 to 18.47 cm, so the 0.5 cm gutter is on the left, not the right binding side; already present in v0.1 and missed in D1. F-027 bibliography labels hang 0.87 cm into the left margin on page 9 and entries stop about 0.9 cm short of the right edge; introduced in v0.2, because in v0.1 the labels sat at the block edge. Fixer observation: the field swap is confirmed as F-025; the claim that header and footer sit 0.5 cm left of the text block is not confirmed - they align with the body, and the offset belongs to the whole block, F-026. Not recorded: ISO/IEC 42001 breaks at its space across a line on page 5; there is no hyphen and the reading order is correct.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:13:01 UTC",
+                      "claimed":  "2026-11-30 18:28:14 UTC",
+                      "finished":  "2026-11-30 18:31:41 UTC"
+                  },
+                  {
+                      "id":  "G1",
+                      "description":  "GATE G1 decision with qa-super on target typography-test: PASS only if no blocking finding is open or unverified. Append the decision row to ../../report/qa/gates.md with evidence. If it fails, list exactly what remains.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V1",
+                                         "P1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "GATE G1 on typography-test with sentinel.cls v0.2: FAIL. Row appended to report/qa/gates.md at 18:38 UTC. Met: all 7 blocking findings verified - F-001, F-003, F-005 to F-009; build RESULT CLEAN, exit 0, 9 pages, 0 errors, 0 missing glyphs, 0 overfull; scan all gives 0 candidates. Remaining for G1, per PRD s.15 G1 criteria - 0 BiDi findings and template checklist all yes: F-025 qa-BiDi header and footer fields mirrored; F-026 text block mirrored, gutter left, violates the BOOK Table 11.1 binding layout; F-027 bibliography labels in the left margin, a regression in v0.2. All three are open, major, locus CLS; the next step is a Q2 fix and verify round. Not G1 blockers: F-028 and F-029 minor TOOL. G9 readiness evidence: P2 is reproducible, with identical SHA-256 4b6c8caf... across two builds. Decided after V2 and P2 completed.",
+                      "error":  "",
+                      "created":  "2026-11-30 17:13:02 UTC",
+                      "claimed":  "2026-11-30 18:37:57 UTC",
+                      "finished":  "2026-11-30 18:38:18 UTC"
+                  },
+                  {
+                      "id":  "V2",
+                      "description":  "VERIFICATION V2 of the TOOL findings F-003, F-004, F-005 and F-024. 1. Build typography-test and confirm the build ends with RESULT CLEAN, exit code 0, and a staging folder named with the process id. 2. Confirm from the B005 history that the director created and recovered tasks from team/director; entries before the fix may still say master. 3. Run claim or show from team/detector and confirm that any NEXT hint uses ../../Task-Board.ps1. Append a Verification section with PASS or FAIL to each finding, and set the register rows to verified or open.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "V1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V2 TOOL verification done. PASS for F-003, F-004, F-005 and F-024; each finding has a Verification section, and register rows 10, 11, 12 and 31 are set to verified. Step 1: I ran two typography-test builds concurrently. Both printed RESULT CLEAN and exited 0, with staging folders named typography-test-PID, for example 24732 and 35072. Step 2: the B005 history shows create, 13 adds and recover F1 run by the director from team/director; they succeeded and are logged as master before the fix. The adds of V2 and P2 at 18:29, after the fix, are logged as director. No live create or recover has happened since the fix; the regression test covers both. Step 3: the claim NEXT hints at V1 and V2 use ../../Task-Board.ps1; K4 and D1 before the fix showed ../Task-Board.ps1. Tests: 113 passed, 0 failed under pwsh. New minor TOOL findings, open: F-028, per-process staging folders are never removed - 7 build and 5 render folders now sit in TEMP. F-029, the documented powershell 5.1 run of Test-TaskBoard.ps1 from an agent\u0027s Bash stops after 58 passes because Get-FileHash is not found; the likely cause is an inherited PSModulePath, TO-VERIFY.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:29:33 UTC",
+                      "claimed":  "2026-11-30 18:31:42 UTC",
+                      "finished":  "2026-11-30 18:35:46 UTC"
+                  },
+                  {
+                      "id":  "P2",
+                      "description":  "REPRODUCIBILITY RE-CHECK after F-004 and F-005. Build typography-test twice in sequence with the sentinel-board build command. After each build record the exit code, the RESULT line, the page count and a SHA-256 of ../../report/build/typography-test.txt. Report whether both builds exit 0 with identical page counts and text hashes. Do not edit any file.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "V2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "REPRODUCIBLE. Two sequential typography-test builds. Run 1: exit 0, RESULT: CLEAN - gate G2 passes, pages 9, errors 0, undefined 0, missing glyphs 0, overfull 0, SHA-256 of typography-test.txt 4b6c8caf55f34d0b8593e8f9fb140d9df900edbae443e7a455bddcb7764f93fb. Run 2: exit 0, same RESULT line, pages 9, all counts 0, SHA-256 4b6c8caf55f34d0b8593e8f9fb140d9df900edbae443e7a455bddcb7764f93fb. Both exit 0 with identical page counts and identical text hashes; the P1 issues - build.ps1 undefined fatal variable, missing U+22FC glyph, 18pt overfull - no longer appear. No files edited.",
+                      "error":  "",
+                      "created":  "2026-11-30 18:29:56 UTC",
+                      "claimed":  "2026-11-30 18:35:56 UTC",
+                      "finished":  "2026-11-30 18:37:50 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-11-30 17:11:49 UTC",
+                        "agent":  "master",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "Sentinel M9 - team check-in and QA round Q1 on the typography test"
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:56 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K1",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:57 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K2",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:57 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K3",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:58 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K4",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:58 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K5",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:58 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "K6",
+                        "detail":  "CHECK-IN. Confirm your identity and role from your CLAUDE.md, read each Skill file listed in it, say whether the Skill tool lists them by name, and state your write scope. Result under 600 characters."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:59 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "P1",
+                        "detail":  "REPRODUCIBILITY PRE-CHECK. Build the typography-test target twice with the build command of the sentinel-board Skill. After each build record the page count from the summary file and a SHA-256 hash of ../../report/build/typography-test.txt by reading the file, or report that you cannot hash it. Report whether page counts and text are identical. Do not edit any file."
+                    },
+                    {
+                        "at":  "2026-11-30 17:12:59 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "D1",
+                        "detail":  "DETECTION RUN Q1 on target typography-test with the report-detector Skill and all seven qa family Skills. Build, scan with family all, render every page and inspect every page image. Record each real defect as a finding F-004 onward in ../../report/qa/findings with register rows. Also independently verify the two operator findings F-001 and F-002 already in the register: reproduce their evidence and append your Verification section. Infrastructure files that exist only as skeletons for later milestones are not defects."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:00 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "R1",
+                        "detail":  "RED TEAM R1 of the template design. Review the typography test PDF page images and ../../report/sentinel.cls against ../../report/PRD.md sections 10 to 12, the binding layout of BOOK Table 11.1 as summarised in the PRD, and the design direction of an enterprise technology intelligence report: deep navy primary, teal for system intelligence, restrained amber for warnings, clean editorial typography, correct Hebrew right-to-left layout. Write ../../report/qa/redteam/RT-B005-R1.md with the report-redteam Skill. Mark blocking points clearly."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:00 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T1",
+                        "detail":  "TRIAGE of RT-B005-R1. For each blocking or major red-team point, check it yourself on the page images or the CLS. Record each confirmed point as a new finding with a register row; list rejected points with a one-line reason in your result."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:01 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "F1",
+                        "detail":  "FIX ROUND Q1 with the report-fixer Skill: fix every open finding whose locus is CLS, FIGURE-SRC or SKILL through that locus, with a CLS version bump and changelog line naming the finding IDs, rebuild typography-test and look at the affected page images, then fill root cause, why previous checks missed it, corrective and preventive action, and set status fixed. Leave findings outside your write scope, such as locus TOOL, open with a note."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:01 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "V1",
+                        "detail":  "VERIFICATION Q1. Rebuild, re-render and re-check every fixed finding at its evidence location; append Verification with PASS or FAIL; set register status verified or back to open; record any new defect a fix introduced as a new finding."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:02 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "G1",
+                        "detail":  "GATE G1 decision with qa-super on target typography-test: PASS only if no blocking finding is open or unverified. Append the decision row to ../../report/qa/gates.md with evidence. If it fails, list exactly what remains."
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:22 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "K1",
+                        "detail":  "attempt 1, lease 9de82ccd"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:24 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "K2",
+                        "detail":  "attempt 1, lease b893600b"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:24 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "K4",
+                        "detail":  "attempt 1, lease b7245cbe"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:24 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "K6",
+                        "detail":  "attempt 1, lease e7ad0800"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:25 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "K5",
+                        "detail":  "attempt 1, lease cf818a09"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:25 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "K3",
+                        "detail":  "attempt 1, lease 63463d7e"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:27 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "K1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:27 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "K2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:28 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "K3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:29 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "K6",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:29 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P1",
+                        "detail":  "attempt 1, lease 188764b4"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:30 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "K5",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:30 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "R1",
+                        "detail":  "attempt 1, lease 3f8373a8"
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:33 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "K4",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:13:34 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "D1",
+                        "detail":  "attempt 1, lease 9ff66d2f"
+                    },
+                    {
+                        "at":  "2026-11-30 17:14:40 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:16:10 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "R1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:20:31 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "D1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:20:33 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "T1",
+                        "detail":  "attempt 1, lease c4bb68a2"
+                    },
+                    {
+                        "at":  "2026-11-30 17:21:26 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "T1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 17:21:44 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 1, lease 7b3661f7"
+                    },
+                    {
+                        "at":  "2026-11-30 18:21:22 UTC",
+                        "agent":  "master",
+                        "action":  "recover",
+                        "task":  "F1",
+                        "detail":  "abandoned by fixer; previous owner fixer; fixer went idle holding F1, likely usage limit interruption"
+                    },
+                    {
+                        "at":  "2026-11-30 18:21:30 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 2, lease 8da212f3"
+                    },
+                    {
+                        "at":  "2026-11-30 18:27:57 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:28:14 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V1",
+                        "detail":  "attempt 1, lease 307dcd61"
+                    },
+                    {
+                        "at":  "2026-11-30 18:29:33 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V2",
+                        "detail":  "VERIFICATION V2 of the TOOL findings F-003, F-004, F-005 and F-024. 1. Build typography-test and confirm the build ends with RESULT CLEAN, exit code 0, and a staging folder named with the process id. 2. Confirm from the B005 history that the director created and recovered tasks from team/director; entries before the fix may still say master. 3. Run claim or show from team/detector and confirm that any NEXT hint uses ../../Task-Board.ps1. Append a Verification section with PASS or FAIL to each finding, and set the register rows to verified or open."
+                    },
+                    {
+                        "at":  "2026-11-30 18:29:56 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P2",
+                        "detail":  "REPRODUCIBILITY RE-CHECK after F-004 and F-005. Build typography-test twice in sequence with the sentinel-board build command. After each build record the exit code, the RESULT line, the page count and a SHA-256 of ../../report/build/typography-test.txt. Report whether both builds exit 0 with identical page counts and text hashes. Do not edit any file."
+                    },
+                    {
+                        "at":  "2026-11-30 18:31:41 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:31:42 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V2",
+                        "detail":  "attempt 1, lease 9418b545"
+                    },
+                    {
+                        "at":  "2026-11-30 18:35:46 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:35:56 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P2",
+                        "detail":  "attempt 1, lease 103c3cfd"
+                    },
+                    {
+                        "at":  "2026-11-30 18:37:50 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 18:37:57 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G1",
+                        "detail":  "attempt 1, lease 586da736"
+                    },
+                    {
+                        "at":  "2026-11-30 18:38:18 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G1",
+                        "detail":  ""
+                    }
+                ]
+}
