@@ -1,5 +1,105 @@
 # Handoff
 
+## ▶ Current handoff: milestone 10 done, transferred to the partner's computer (prompt 43)
+- **Repository state.** The last milestone commit is `90aba8b` (milestone 10); this handoff
+  commit comes after it.
+- **Boards.** B004–B007 are all complete. Nothing is in progress, and no milestone 10 change is
+  uncommitted.
+- **Stopping point.** Academic production stopped before milestone 11 because the first
+  account's usage quota was nearly exhausted.
+- **Deadline.** 2026-12-01; the exact hour is unconfirmed.
+
+**Done (milestones 8–10):**
+- Requirements: `academic/planning/` and the RTM v2.2.
+- PRD v1.2, PLAN v2.0 and TODO (`report/`).
+- The six-agent academic team and its 15 Skills (`report/SKILLS.md`).
+- `sentinel.cls` **v0.6** (gate G1 PASS on v0.4).
+- The build, scan and render tools (`report/tools/`).
+- **14 verified sources** in `report/research/sources.md` and `references.bib`.
+- **ch1 and ch2 written** (about 7 pp.; Figures 1.1, 2.1, 2.2; Tables 2.1, 2.2). Gates G2, G3, G4
+  PASS.
+- The intermediate PDF in `report/intermediate/`.
+- QA register `report/qa/` with 58 findings, 54 verified.
+
+**Open findings (none blocking), from `report/TODO.md` "M11 – carried from M10":**
+| ID | Owner | Item |
+|---|---|---|
+| F-055 | writer | Backfill the supporting-text column of `report/research/sources.md` |
+| F-056 | writer | Add verified sources on limitations: automation bias, failure modes of multi-agent debate |
+| F-057 | writer, via fixer (ONE-PLACE) | ch1 line 24: a conclusion goes beyond the Flyvbjerg 2006 abstract |
+| F-058 | fixer (CLS) | A letter-spaced DOI in bibliography entry 2, a side effect of the CLS v0.6 note change |
+
+**Research gaps and the flagship paper:**
+- Every source was read at abstract level only.
+- No verified source yet covers **predictive analytics in project management**; ch3 needs one.
+- **Flagship candidate:** Du et al. 2024, *Improving Factuality and Reasoning in Language Models
+  through Multiagent Debate* (ICML, `du2024debate`). It is accepted on condition that the
+  **open-access full text is read** before ch3 analyses it.
+- The problem-side anchor is Williams et al. 2012.
+- `pmi2021pmbok` failed verification and must not be cited.
+
+**Next steps.** Page targets come from `report/PLAN.md` §1. Keep using the director with one
+board per wave, as in B007.
+1. **M11:** fix the four carried findings. Read the flagship full text and add a verified
+   predictive-analytics source. Write **ch3** Literature and flagship paper (about 9 pp.;
+   literature matrix, TikZ three-criteria figure, one-sentence gap) and **ch4** Market (about
+   6 pp.; TAM/SAM/SOM, comparison table, Python radar and scatter marked illustrative). Run a
+   QA round and gates.
+2. **M12:** **ch5** Alternatives (about 8 pp.; three alternatives, weighted matrix Sⱼ,
+   sensitivity, architecture), **ch6** Work plan (about 4 pp.; WBS, RACI, Python Gantt) and
+   **ch7** Risks (about 2 pp.; register from PRD §16A, Python heat matrix). QA round.
+3. **M13:** **ch8** Summary, the executive summary (250–350 words) with 5–7 keywords, the
+   abbreviations, and the title-page author names (no ID numbers, PRD D-10). Then a full
+   `qa-super` round on `main`, incident records for faults humans find, zero `TO-VERIFY`, and
+   gates G7, G8, G11, G12.
+4. **M14:** two fresh-clone builds (G9), the final `report/main.pdf` committed, README
+   screenshots (G10), push. **Students:** lecturer access to the repository (it is private
+   now), the `<group-code>-ex02.pdf` form from the Word template, the self-grade, and separate
+   Moodle uploads.
+
+**Launching the six academic agents on another Windows computer:**
+1. Run `git pull`, then `.\Start-Agents.ps1 -Team academic -CheckOnly` from a **normal**
+   terminal (not inside Claude Code).
+2. Run `.\Start-Agents.ps1 -Team academic`. Six tabs open: director, writer, publisher, detector,
+   fixer, redteam. Confirm folder trust once per tab. Each tab answers "`<role>` ready -
+   `<its responsibility>`".
+3. Close the old demo window (master, painter, poem, joker) if it is open. It is not needed.
+4. From a development session, send **one request** to `director` (operator pattern, examples in
+   `prompts/agent-communication/15`–`17`). Never message the workers directly.
+
+**Local prerequisites not tracked by Git:**
+- **Permissions:** each `team/<role>/.claude/settings.local.json` is git-ignored. Recreate them
+  with these contents:
+  - `additionalDirectories`: the project folder;
+  - `allow`: `Bash(powershell -NoProfile -File ../../Task-Board.ps1:*)` and the same rule for
+    `../../report/tools/build.ps1`, `render-pages.ps1` and `qa-scan.ps1`;
+  - `Edit(//<drive>/<posix path of the project>/<scope>)` rules for each role's write scope, as
+    listed in `team/<role>/CLAUDE.md` (for example the writer gets `report/chapters/**`,
+    `report/front/**`, `report/references.bib`, `report/research/**`). Windows paths are written
+    in POSIX form: `E:\x\y` becomes `//e/x/y`. Only `Edit(...)` rules are needed, not `Write(...)`;
+  - `WebSearch` and `WebFetch` for writer and detector only.
+
+  The rules are hot-reloaded, so no restart is needed. Without them every action prompts in the
+  tabs.
+- **Python:** Python 3.12, then in `report/` run `py -3.12 -m venv .venv` and
+  `.venv\Scripts\python -m pip install -r figures\requirements.txt` (matplotlib 3.9.2, numpy 2.1.3).
+  Without Python, the build uses the committed `figures/out/*.pdf`.
+- **LaTeX:** MiKTeX with LuaLaTeX and biber (`biblatex-ieee`, `culmus` fonts, `libertinus-fonts`,
+  `tcolorbox`, `fancyhdr` and others; MiKTeX installs them on demand). Arial is a Windows font. The
+  build stages files to `%TEMP%`, because biber fails on non-ASCII paths (F-001). Check with
+  `cd report; powershell -NoProfile -File tools\build.ps1 -Target main`, which should give 23
+  pages and `RESULT: CLEAN`.
+- **Course materials:** the git-ignored `academic/sources/` extracts exist only on the first
+  computer. Copy them if needed; they are copyrighted and must never be committed.
+
+**Pending enhancement (not implemented):** `Start-Agents.ps1 -Team academic -Resume`, to restore
+the six agent sessions on the same computer. For example, it could pass the newest session ID per
+role to `claude --resume` with the same `--name`, so an agent keeps its context after a restart.
+
+---
+
+## Earlier status (before this handoff)
+
 **Status:**
 - **The multi-agent infrastructure is complete:** milestones 1–7, verified live on **two
   computers**, with an independent red-team review and 203/203 automated tests.
@@ -276,7 +376,7 @@ addresses, session IDs and absolute paths.
 - **Record your prompts (course requirement).** Save every user prompt you give a
   development session, including follow-ups, corrections, mid-turn messages and answers to
   Claude's questions. Keep each one verbatim as the next numbered file in `prompts/` (next:
-  `43-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
+  `44-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
   messages in `prompts/agent-communication/`. Follow the format and redaction rules in
   `prompts/README.md`.
 - Commit only project files. Never commit transcripts, `.claude/settings.local.json`,

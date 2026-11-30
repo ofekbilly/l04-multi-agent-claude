@@ -5,7 +5,7 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **42 user inputs:** 24 typed or pasted prompts (one of them typed mid-turn) and 18 answers
+- **43 user inputs:** 25 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
   - 01–16 come from the first computer (milestones 1–4).
   - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
@@ -87,6 +87,7 @@ All times are UTC on 2026-11-30.
 | 40 | [40-answer-academic-agents-ready.md](40-answer-academic-agents-ready.md) | 17:09:02 | 9 | Prompt | Launcher step: the six academic agents are running; proceed with the coordination test, the QA workflow and gate G1 |
 | 41 | [41-recovery-after-usage-limit.md](41-recovery-after-usage-limit.md) | 18:26:06 | 9 | Prompt | Recovery after the Claude usage limit: inspect sessions, board and tree; resume without duplicate work |
 | 42 | [42-milestone10-research-chapters-1-2.md](42-milestone10-research-chapters-1-2.md) | 19:11:48 | 10 | Prompt | Milestone 10 specification: verified research, ch1 and ch2, figures, independent QA, intermediate PDF |
+| 43 | [43-handoff-to-partner-computer.md](43-handoff-to-partner-computer.md) | 23:58:08 | Handoff | Prompt | Stop before milestone 11; lightweight handoff to the partner's computer and account |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -182,7 +183,7 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number (next: `43-<short-description>.md`) with the same header table
+1. Create the next number (next: `44-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).
