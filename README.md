@@ -226,6 +226,96 @@ The screenshots below are real headless-Edge captures of the committed pages:
 More: [C001](docs/screenshots/C001-desktop.png), [C002](docs/screenshots/C002-desktop.png),
 and the full report in [`docs/html-presentation-report.md`](docs/html-presentation-report.md).
 
+## Shared task board
+A persistent board lets several independent agents coordinate work:
+- the master posts tasks;
+- eligible agents **claim** them, do them and **complete** them **on their own**, then claim
+  the next one until nothing is left;
+- the board file (`boards/B###.json`) is the authority on task state, and messages only
+  announce work and report back.
+
+Every change goes through [`Task-Board.ps1`](Task-Board.ps1), a dependency-free script that
+works on Windows PowerShell 5.1 and 7:
+
+| Guarantee | How |
+|---|---|
+| One owner per task, even under simultaneous claims | Every operation holds an OS file lock (`FileShare.None`) during read → check → write. A crashed process releases it automatically. Writes are atomic: a temporary file, then `File.Replace` |
+| No acting for another agent | The identity comes from the caller's working directory (root = master, `poem/` = poem, …). A different `-Agent` is refused. Only the owner with the current lease can complete or fail |
+| No duplicates | A task can't be claimed twice, completed twice or added twice. Each agent holds one task at a time |
+| Valid transitions only | `pending → in_progress → completed / failed`. `failed` or abandoned `in_progress` → `pending` via master `recover`, with attempt limits. Malformed boards are refused and never rewritten |
+| Dependencies | A task with `-DependsOn` can't be claimed until those tasks are completed |
+
+**In the master tab** (the [`/task-board`](.claude/skills/task-board/SKILL.md) skill):
+```
+/task-board create <request>     # split into tasks, create the board, then start
+/task-board start B001           # BOARD-OPEN to the eligible agents (one turn)
+/task-board status B001          # readable status, including results
+/task-board recover B001 T2      # failed or abandoned task back to pending
+/task-board render B001          # html/board-B001.html
+```
+The `BOARD-OPEN` message carries the whole worker loop:
+1. Claim a task: `powershell -NoProfile -File ../Task-Board.ps1 claim -Board B001`.
+2. Do the task, then submit it:
+   `… complete -Board B001 -Id T1 -Lease <lease> -Result 'line\nline'`.
+3. Claim again, and repeat until `NO-TASK`.
+4. Send one `BOARD-REPORT` to master.
+
+Agents run the script with the **Bash** tool. A native call from the PowerShell tool would
+drop embedded `"` on PowerShell 5.1.
+
+**By hand** (project root = acting as master; `status` works from anywhere):
+```powershell
+.\Task-Board.ps1 create -Title "ארבע עונות"
+.\Task-Board.ps1 add -Board B001 -Id T1 -Description "הייקו על החורף" -Eligible poem,joker
+.\Task-Board.ps1 status -Board B001
+cd poem; ..\Task-Board.ps1 claim -Board B001     # acting as poem
+```
+Exit codes: `0` done, `1` refused (nothing changed), `3` no task available.
+
+**Optional: no approval prompts for board commands.** In `manual` mode each board command
+asks for approval. You can pre-approve only this script in the **git-ignored**
+`.claude/settings.local.json` of the root and the worker folders:
+- root: `{"permissions":{"allow":["Bash(powershell -NoProfile -File Task-Board.ps1:*)"]}}`
+- `poem/` and `joker/`: the same rule with `../Task-Board.ps1`.
+
+Restart the agents afterwards. Without the rule, approve the prompts in the tabs.
+
+### Four-season demonstration (real agents)
+The master created board B001 with four Hebrew-haiku tasks (one per season), eligible to
+`poem` and `joker`. The two independent sessions then took the tasks themselves:
+
+| Task | Season | Claimed and completed by | Haiku |
+|---|---|---|---|
+| T1 | חורף | poem | גשם בחלון / ענן כבד שוקע / תה חם בידיים |
+| T2 | אביב | joker | פריחת שקדים / רוח חמה נושבת / ציפור שרה שוב |
+| T3 | קיץ | poem | שמש מעל ים / חול חם בין האצבעות / גלידה נמסה |
+| T4 | סתיו | joker | עלים נושרים / רוח לוחשת לעץ / גשם ראשון בא |
+
+- **Outcome:** each task was completed exactly once, on its first attempt. Each agent
+  looped claim → complete → claim until `NO-TASK`, with no human prompts, then reported to
+  the master.
+- **Authorship:** each stored result is byte-identical to the text in that agent's own
+  `complete` command (from its transcript).
+- **Evidence:** [`docs/task-board-report.md`](docs/task-board-report.md) and
+  [`prompts/agent-communication/08-task-board-B001.md`](prompts/agent-communication/08-task-board-B001.md).
+
+| Board view (`html/board-B001.html`) | Phone width |
+|---|---|
+| ![Board B001](docs/screenshots/board-B001-desktop.png) | ![Board B001 mobile](docs/screenshots/board-B001-mobile.png) |
+
+**Tests** (deterministic, separate from the live run):
+```powershell
+powershell -NoProfile -File tests\Test-TaskBoard.ps1     # 79 passed, 0 failed
+```
+- **Races:** 12 real processes released together onto one task give exactly one winner;
+  12 processes onto 6 tasks give one task per agent; 8 simultaneous completions give exactly
+  one.
+- **Rules:** duplicate and unauthorized operations, invalid transitions, recovery,
+  dependencies and malformed boards (all left unchanged).
+- **Robustness:** lock timeout, crash release, persistence, and Hebrew text.
+- **Negative control:** with the lock disabled, 11 of 12 racers "won" the same task, so the
+  tests do catch races.
+
 ## Complete workflow
 1. In a normal terminal, run `.\Start-Agents.ps1`. Confirm folder trust in each tab and wait
    for four `ready` lines.
@@ -240,6 +330,7 @@ and the full report in [`docs/html-presentation-report.md`](docs/html-presentati
 | First launch on a machine | Each tab may ask whether you trust the folder. Confirm once per folder |
 | Master writes `rounds/*.json` | Approve the write in the master tab ("allow for this session" is fine) |
 | Master runs `Render-Round.ps1` | Approve the command in the master tab |
+| Agents run `Task-Board.ps1` | Approve in the tab, or pre-approve only that script with the optional git-ignored rule (see [Shared task board](#shared-task-board)) |
 | A specialist asks to read a file outside its folder (seen once: joker reading the mesh-check skill) | Harmless; approve or deny. Don't leave it pending, or that agent stalls |
 | Messaging, `ListAgents`, reading skills | Nothing; no prompt |
 
@@ -256,6 +347,8 @@ they would put incoming messages on hold, and they remove the safety prompts.
 | `SendMessage` says `Not delivered: this session keeps answering other sessions` | Type any prompt in that session to resume sending (the docs' loop throttle) |
 | One agent's tab says `Claude session '<role>' ended` (or never got a `ready` line) | In that tab, run `..\Start-Agents.ps1 -Role <role>` (`.\Start-Agents.ps1 -Role master` for the master). That restarts just that agent with the same name and mode. Check `ListAgents` shows the name once |
 | `Render-Round.ps1` prints `ERROR … No page written` | The record is malformed or its ID doesn't match the file name. Fix the round state through the skill (`status`, `close`), never by editing the creative text |
+| `Task-Board.ps1` says `the board is busy` | Another process held the lock longer than `-LockTimeoutSeconds`. Nothing changed; run the command again |
+| A board task stays `in_progress` after its agent stopped | In the master tab, run `/task-board recover B001 T2` (add `-Force` if it was claimed under 15 min ago). Then `/task-board start B001` |
 | You edited a `CLAUDE.md` | Relaunch the agents. Running sessions do not reload CLAUDE.md, although skills are reloaded live |
 | The script is blocked by execution policy | `Unblock-File .\Start-Agents.ps1`, or run it from `pwsh`, which allows local scripts by default |
 
@@ -268,15 +361,15 @@ they would put incoming messages on hold, and they remove the safety prompts.
 | 3 | Full-mesh PING/PONG with native `ListAgents`/`SendMessage`, the `/mesh-check` skill, and a verified report (12/12) | ✅ Done |
 | 4 | `/creative-round`: parallel delegation, validation, round state in `rounds/<id>.json` | ✅ Done |
 | 5 | HTML presentation: deterministic renderer, `/creative-round` integration, tests, and a cross-machine run (mesh 12/12, round C003) | ✅ Done |
-| 6 | Shared task board showing task status across agents | ⏳ Next |
-| 7 | Final review, demo run, documentation and submission | ⏳ |
+| 6 | Shared task board: `Task-Board.ps1` with OS-level locking, the `/task-board` skill, autonomous claiming by real agents (four-season demo), 79 tests | ✅ Done |
+| 7 | Final review, demo run, documentation and submission | ⏳ Next |
 
-Details and recommendations for milestones 6–7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
+Details and recommendations for milestone 7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
 
 ## Prompt documentation
 The course requires the original prompts. All of them are recorded verbatim in
-[`prompts/`](prompts/README.md): 23 user prompts and answers in chronological order (01–16 from
-the first computer, 17–23 from the second), plus
+[`prompts/`](prompts/README.md): 26 user prompts and answers in chronological order (01–16 from
+the first computer, 17–26 from the second), plus
 the exact task messages exchanged between the agents (`prompts/agent-communication/`).
 **Every new development session must add its user prompts there.** See the rules at the
 end of `prompts/README.md`.

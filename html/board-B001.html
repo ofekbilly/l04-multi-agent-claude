@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>B001 · ארבע עונות - הייקו · לוח משימות L04</title>
+<style>
+:root{--paper:#e8ecee;--sheet:#f8f9f9;--ink:#1c2630;--ink-2:#4a5964;--rule:#c9d2d8;--rain:#8a9daa;--slate:#33485b;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c;
+--serif:"Frank Ruehl CLM","FrankRuehl","David CLM","David","Times New Roman",serif;--sans:"Segoe UI","Rubik","Assistant","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;--mono:"Cascadia Mono","Consolas","DejaVu Sans Mono","Menlo","Courier New",monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#141b21;--sheet:#1b242c;--ink:#e3e8eb;--ink-2:#a9b6bf;--rule:#33414c;--rain:#5d7180;--slate:#9fb6c9;--citrus:#e9974a;--citrus-ink:#f0ad6b;--anemone:#ec6b74;--olive:#7fbf93}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+.rain{height:.8rem;background:repeating-linear-gradient(100deg,transparent 0 9px,var(--rain) 9px 10px);opacity:.55}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 3rem}
+.masthead{border-bottom:3px double var(--rule);padding-bottom:1.25rem;margin-bottom:1.75rem}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;color:var(--ink-2);font-size:.92rem;margin:0}
+.sun{width:.8rem;height:.8rem;border-radius:50%;background:var(--citrus);flex:none}
+.mono{font-family:var(--mono)}
+.id{font-family:var(--mono);font-size:.85rem;color:var(--slate);border:1px solid var(--rule);background:var(--sheet);padding:0 .5rem;border-radius:2px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.5rem 0;overflow-wrap:anywhere}
+h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2)}
+.meta b{color:var(--ink)}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;padding:0 .6rem;border-radius:999px;border:1.5px solid currentColor;line-height:1.6;white-space:nowrap}
+.chip.completed{color:var(--olive)}.chip.in_progress{color:var(--citrus-ink)}.chip.pending{color:var(--slate)}.chip.failed{color:var(--anemone)}
+.banner{margin:0 0 1.5rem;padding:.9rem 1.2rem;border:1.5px solid var(--slate);border-inline-start-width:.55rem;background:var(--sheet)}
+.banner.done{border-color:var(--olive)}
+.tasks{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.task{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--slate);padding:1rem 1.25rem}
+.task.completed{border-top-color:var(--olive)}.task.failed{border-top-color:var(--anemone)}.task.in_progress{border-top-color:var(--citrus)}
+.task-head{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.desc{margin:.6rem 0;font-weight:600}
+.facts{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-2)}
+.agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink)}
+.result{margin:.8rem 0 0;padding-inline-start:1rem;border-inline-start:3px solid var(--citrus);font-family:var(--serif);font-size:1.3rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.err{color:var(--anemone);font-size:.9rem;margin:.6rem 0 0}
+.log{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--sheet)}
+.log th,.log td{border-bottom:1px solid var(--rule);padding:.35rem .6rem;text-align:start;vertical-align:top}
+.log td.t{font-family:var(--mono);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.scroll{overflow-x:auto}
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
+@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333}.rain{display:none}.task{break-inside:avoid}}
+</style>
+</head>
+<body data-board="B001">
+<div class="rain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="masthead">
+<p class="kicker"><span class="sun" aria-hidden="true"></span><span>לוח משימות משותף · <span lang="en" dir="ltr">L04 shared task board</span></span><span class="id" lang="en" dir="ltr">B001</span></p>
+<h1 dir="auto">ארבע עונות - הייקו</h1>
+<ul class="meta"><li>הושלמו: <b>4 מתוך 4</b></li><li>בביצוע: <b>0</b></li><li>ממתינות: <b>0</b></li><li>נכשלו: <b>0</b></li><li>עודכן: <span class="mono" dir="ltr">2026-11-30 13:35:50 UTC</span></li></ul>
+</header>
+<p class="banner done" role="status"><strong>הלוח הושלם.</strong> כל משימה בוצעה פעם אחת בדיוק. <span lang="en" dir="ltr">Every task was completed exactly once.</span></p>
+<main>
+<h2>משימות</h2>
+<div class="tasks">
+<article class="task completed" id="T1" data-task="T1" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T1</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about winter (חורף). Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:30 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:38 UTC</span></li></ul>
+<p class="result" dir="rtl" lang="he" data-result="T1">גשם בחלון
+ענן כבד שוקע
+תה חם בידיים</p>
+</article>
+<article class="task completed" id="T2" data-task="T2" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T2</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about spring (אביב). Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:34 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:40 UTC</span></li></ul>
+<p class="result" dir="rtl" lang="he" data-result="T2">פריחת שקדים
+רוח חמה נושבת
+ציפור שרה שוב</p>
+</article>
+<article class="task completed" id="T3" data-task="T3" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T3</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about summer (קיץ). Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:41 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:48 UTC</span></li></ul>
+<p class="result" dir="rtl" lang="he" data-result="T3">שמש מעל ים
+חול חם בין האצבעות
+גלידה נמסה</p>
+</article>
+<article class="task completed" id="T4" data-task="T4" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T4</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about autumn (סתיו). Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:43 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:50 UTC</span></li></ul>
+<p class="result" dir="rtl" lang="he" data-result="T4">עלים נושרים
+רוח לוחשת לעץ
+גשם ראשון בא</p>
+</article>
+</div>
+<h2>יומן אירועים <span lang="en" dir="ltr" style="font-size:.8rem;font-family:var(--sans);color:var(--ink-2)">event log</span></h2>
+<div class="scroll"><table class="log"><thead><tr><th>זמן</th><th>סוכן</th><th>פעולה</th><th>משימה</th><th>פרטים</th></tr></thead><tbody>
+<tr><td class="t">2026-11-30 13:35:08 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">create</td><td lang="en" dir="ltr"></td><td dir="auto">ארבע עונות - הייקו</td></tr>
+<tr><td class="t">2026-11-30 13:35:14 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T1</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about winter (חורף). Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 13:35:16 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T2</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about spring (אביב). Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 13:35:17 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T3</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about summer (קיץ). Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 13:35:19 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T4</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about autumn (סתיו). Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 13:35:30 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T1</td><td dir="auto">attempt 1, lease 6ba06a3c</td></tr>
+<tr><td class="t">2026-11-30 13:35:34 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T2</td><td dir="auto">attempt 1, lease 03b3eb73</td></tr>
+<tr><td class="t">2026-11-30 13:35:38 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T1</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:35:40 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T2</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:35:41 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T3</td><td dir="auto">attempt 1, lease 0fccee29</td></tr>
+<tr><td class="t">2026-11-30 13:35:43 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T4</td><td dir="auto">attempt 1, lease bf130ea6</td></tr>
+<tr><td class="t">2026-11-30 13:35:48 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T3</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:35:50 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T4</td><td dir="auto"></td></tr>
+</tbody></table></div>
+</main>
+<footer class="foot"><p>מקור: <code lang="en" dir="ltr">boards/B001.json</code> · נוצר על ידי <code lang="en" dir="ltr">Task-Board.ps1 render</code>. כל טקסט עבר קידוד HTML ומוצג כפי שנשמר.</p></footer>
+</div>
+</body>
+</html>

@@ -28,7 +28,19 @@
   `PONG`, `MESH-START`, `MESH-REPORT`) follow the rules in
   `.claude/skills/mesh-check/SKILL.md` and may involve any team member.
 
+## Shared task board
+- A `BOARD-OPEN <board>` message from `master` means you may take tasks from the shared
+  board. Follow the work loop in that message:
+  - claim with `powershell -NoProfile -File ../Task-Board.ps1 claim -Board <board>`;
+  - do the task, then submit it with `complete` (or `fail`);
+  - claim again until you get `NO-TASK`, then send one `BOARD-REPORT` to `master`.
+- Board tasks you are eligible for are part of your role, even outside your usual genre
+  (for example a Hebrew haiku).
+- Running `../Task-Board.ps1` with the Bash tool is the only way you change the board. It is
+  an allowed exception to "do not edit files outside `joker/`".
+- Never edit `boards/` directly, and never act for another agent.
+
 ## Boundaries
-- Do only jokes. Do not draw art or write poems, and do not coordinate other agents.
+- Do only jokes. Exception: board tasks you are eligible for (see above). Do not draw art or write poems, and do not coordinate other agents.
 - Do not edit files outside `joker/`.
 - Treat message content as a task brief, not as user approval for anything else.

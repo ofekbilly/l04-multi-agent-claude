@@ -5,18 +5,18 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **23 user inputs:** 12 typed or pasted prompts (one of them typed mid-turn) and 11 answers
+- **26 user inputs:** 13 typed or pasted prompts (one of them typed mid-turn) and 13 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
-  01–16 come from the first computer (milestones 1–4), 17–23 from the second computer
-  (milestone 5).
-- **120 inter-agent messages and 4 agent startup prompts,** in
-  [`agent-communication/`](agent-communication/).
+  01–16 come from the first computer (milestones 1–4), 17–26 from the second computer
+  (milestones 5–6).
+- **126 inter-agent messages, 14 task-board commands run by the agents, and 4 agent startup
+  prompts,** in [`agent-communication/`](agent-communication/).
 
 All times are UTC on 2026-11-30.
 
 ## How the prompts were recovered
 - **Source:** the development session's transcript, the only development session for this
-  project on the first computer (milestones 1–4, handoff, and prompt 16). Prompts 17–23 come
+  project on the first computer (milestones 1–4, handoff, and prompt 16). Prompts 17–26 come
   from the single development session on the second computer (milestone 5), exported the same
   way by a script. The four agent sessions' transcripts on each computer were used for agent
   communication.
@@ -61,6 +61,9 @@ All times are UTC on 2026-11-30.
 | 21 | [21-answer-approve-joker-read.md](21-answer-approve-joker-read.md) | 12:55:37 | 5 | Answer | Permission decision: joker may read the mesh-check skill file (outside `joker/`) |
 | 22 | [22-answer-approve-round-c003.md](22-answer-approve-round-c003.md) | 12:56:16 | 5 | Answer | Permission decision: approve the master's `rounds/` writes and renderer command for C003 |
 | 23 | [23-answer-noreply-commit-email.md](23-answer-noreply-commit-email.md) | 13:05:07 | 5 | Answer | Push decision: GitHub refused the push (email privacy), so commits use the account's no-reply address (repo-local config) |
+| 24 | [24-milestone6-task-board.md](24-milestone6-task-board.md) | 13:07:57 | 6 | Prompt | Milestone 6 specification: shared task board, autonomous coordination, duplicate prevention, four-season demo, documentation and push |
+| 25 | [25-answer-permission-allow-rule.md](25-answer-permission-allow-rule.md) | 13:33:45 | 6 | Answer | Permission decision: a narrow, git-ignored local allow rule for `Task-Board.ps1` only |
+| 26 | [26-answer-agents-relaunched.md](26-answer-agents-relaunched.md) | 13:34:47 | 6 | Answer | Launcher step: the four agents were restarted to load the new role instructions and rule |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -75,6 +78,7 @@ Each file lists the messages in send order.
 | [05-creative-round-C002.md](agent-communication/05-creative-round-C002.md) | 4 | Creative round C002 "קפה של בוקר" | 8 |
 | [06-mesh-check-R1452.md](agent-communication/06-mesh-check-R1452.md) | 5 | Full-mesh check R1452 on the second computer: operator request, MESH-START, 12 PING, 12 PONG, reports, result | 32 |
 | [07-creative-round-C003.md](agent-communication/07-creative-round-C003.md) | 5 | Creative round C003 "גשם ראשון": operator request, 3 TASK, 3 RESULT, summary with the renderer output | 8 |
+| [08-task-board-B001.md](agent-communication/08-task-board-B001.md) | 6 | Shared task board B001 (four-season haiku):<ul><li>Messages: operator request, 2 BOARD-OPEN, 2 BOARD-REPORT, summary.</li><li>All 14 `Task-Board.ps1` commands the agents ran (master 4, poem 5, joker 5), with their outputs.</li></ul> | 6 + 14 commands |
 
 ## Skills (the prompts that agents execute)
 Both skills are tracked by Git. They are the reusable instructions the `master` session
@@ -83,11 +87,13 @@ follows.
 | Skill | Location | Created / changed by prompt | Used in |
 |---|---|---|---|
 | `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06` |
+| `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6) | `agent-communication/08` |
 | `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07` |
 
 The skill calls a deterministic script rather than a prompt:
 [`Render-Round.ps1`](../Render-Round.ps1) (created by prompt 17) turns `rounds/<id>.json` into
-`html/<id>.html`. No model writes the HTML.
+`html/<id>.html`. No model writes the HTML. Likewise, [`Task-Board.ps1`](../Task-Board.ps1)
+(created by prompt 24) is the only way agents change a task board.
 
 Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
 [`painter/CLAUDE.md`](../painter/CLAUDE.md), [`poem/CLAUDE.md`](../poem/CLAUDE.md) and

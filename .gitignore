@@ -38,3 +38,7 @@ desktop.ini
 l04-summary.pdf
 Multi-Agent-With-Claude.pdf
 USER_MANUAL_slides.html
+
+# --- Task board runtime files (milestone 6) ---
+boards/*.lock
+**/.claude/settings.local.json

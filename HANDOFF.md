@@ -1,7 +1,7 @@
 # Handoff
 
-**Status:** milestones 1–5 of 7 are complete and verified, on **two computers**. Next is
-milestone 6 (shared task board). This file is self-contained: you do not need any earlier
+**Status:** milestones 1–6 of 7 are complete and verified, on **two computers**. Next is
+milestone 7 (final review and submission). This file is self-contained: you do not need any earlier
 conversation or session history.
 
 Repo: `https://github.com/ofekbilly/l04-multi-agent-claude` (private, branch `main`).
@@ -25,7 +25,11 @@ Repo: `https://github.com/ofekbilly/l04-multi-agent-claude` (private, branch `ma
 4. Smoke test: type `/mesh-check` in the master tab. Expect 12/12.
 5. Demo: type `/creative-round חורף ישראלי` in the master tab. Approve its write to
    `rounds/` and its `Render-Round.ps1` command, then open `html\index.html`.
-6. Tests: `powershell -NoProfile -File tests\Test-RenderRound.ps1` (expect 91 passed).
+6. Tests: `powershell -NoProfile -File tests\Test-RenderRound.ps1` (expect 91 passed) and
+   `powershell -NoProfile -File tests\Test-TaskBoard.ps1` (expect 79 passed, takes about
+   1 minute).
+8. Task board: in the master tab, run `/task-board create <request>`, then
+   `/task-board status B00n`. See the README for the optional local allow rule.
 7. If one agent's tab says its session ended, run `..\Start-Agents.ps1 -Role <role>` in that
    tab.
 
@@ -43,10 +47,16 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | `Render-Round.ps1` | Milestone 5: deterministic renderer, `rounds/*.json` → `html/<id>.html` + `html/index.html`. UTF-8 **with BOM** (needed by PS 5.1) |
 | `html/` | Generated pages (committed; regenerating them is byte-identical) |
 | `tests/Test-RenderRound.ps1` | 91 dependency-free regression tests for the renderer |
+| `Task-Board.ps1` | Milestone 6: the shared task board (create/add/claim/complete/fail/recover/status/show/render), with OS-level locking. UTF-8 **with BOM** |
+| `.claude/skills/task-board/SKILL.md` | `/task-board`: the master's procedure plus the `BOARD-OPEN` worker loop |
+| `boards/B001.json` | The real four-season board (authoritative state and history). `*.lock` files are runtime-only and git-ignored |
+| `html/board-B001.html` | The rendered board view |
+| `tests/Test-TaskBoard.ps1` | 79 tests with real concurrent processes |
+| `docs/task-board-report.md` | Milestone 6 design, live-run evidence, tests, limitations, and the academic-agent extension |
 | `docs/html-presentation-report.md`, `docs/screenshots/` | Milestone 5 evidence: second-computer setup, mesh R1452, round C003, tests, real screenshots |
 | `docs/connectivity-report.md` | Milestone 3 evidence: 12/12 in two runs |
 | `docs/creative-rounds-report.md` | Milestone 4 evidence: outputs, concurrency, authorship |
-| `prompts/` | **Required course documentation:** every user prompt (verbatim, numbered 01–23) and all inter-agent messages. See `prompts/README.md` |
+| `prompts/` | **Required course documentation:** every user prompt (verbatim, numbered 01–26) and all inter-agent messages. See `prompts/README.md` |
 
 ## 3. Milestones done and their actual results
 | # | Result |
@@ -56,6 +66,7 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | 3 | `/mesh-check`: **12/12** directed links in runs R1407 and R1409. 31 messages per run, 0 failed, 0 duplicates, no loops. The R1407 report race was fixed in the skill and confirmed in R1409 |
 | 4 | `/creative-round`: **C001 "חורף ישראלי"** and **C002 "קפה של בוקר"**, both completed 3/3 on the first attempt. The three TASKs went out in one model response and the specialists worked in parallel. Stored texts are byte-identical to what each specialist sent. C001 was unchanged by C002 |
 | 5 | **Second computer** (Windows 11, PS 5.1 only, Claude Code 2.1.330): fresh clone at `797fe74`, launcher preflight OK.<ul><li>`/mesh-check` **R1452: 12/12** (32 messages, all delivered).</li><li>New round **C003 "גשם ראשון"**: 3/3 on attempt 1, TASKs in one model response, stored texts byte-identical to what each specialist sent. The master itself ran `Render-Round.ps1`, which produced `html/C003.html`.</li><li>Pages for C001–C003 and an index; 91/91 renderer tests; screenshots inspected visually.</li></ul>Details: `docs/html-presentation-report.md` |
+| 6 | **Shared task board,** on the second computer.<ul><li>Board B001 "ארבע עונות - הייקו": 4 tasks, eligible `poem,joker`. poem completed T1 and T3; joker completed T2 and T4. Each task was completed once, on attempt 1.</li><li>Each agent looped claim → complete until `NO-TASK`, then reported. There was one operator request and no human input in the tabs.</li><li>Ownership and authorship were checked in all transcripts.</li><li>79/79 board tests, including real 12-process races; a negative control showed the tests catch races. Renderer 91/91.</li></ul>Details: `docs/task-board-report.md` |
 
 ## 4. Implementation decisions (and why)
 - **Separate CLI sessions, native messaging only.** This is a course requirement. No
@@ -99,6 +110,22 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
     repo. A test fails if a committed page is out of date.
   - **Script encoding.** The scripts contain Hebrew and are saved as UTF-8 with BOM, which
     Windows PowerShell 5.1 needs. `Start-Agents.ps1` stays pure ASCII.
+- **Shared task board (milestone 6).**
+  - **Storage and locking.** One JSON file per board, changed only by `Task-Board.ps1`
+    while holding an OS lock (`FileShare.None` on `B###.json.lock`). That gives atomic
+    claims across processes with no database or service, and a crashed holder releases the
+    lock automatically. Writes are atomic: a temporary file, then `File.Replace`.
+  - **Identity and leases.** Identity comes from the working directory. Each claim issues a
+    new lease, so stale results after a recovery are refused. One task per agent at a time.
+  - **Recovery** is the master's job (`recover`), on a failure or on an idle notice from an
+    agent that still owns a task.
+  - **Messaging.** `BOARD-OPEN` and `BOARD-REPORT` are notifications only; the board is the
+    authority. `BOARD-OPEN` carries the full worker loop, because running agents don't
+    reload `CLAUDE.md`.
+  - **Bash, not PowerShell.** Agents call the script through the **Bash** tool. A native call
+    from the PowerShell tool on PS 5.1 drops embedded `"` (verified).
+  - **Permissions.** The narrow allow rule for the script is local and git-ignored, a
+    decision the user made (prompt 25). It is not committed, so each machine decides.
 - **Operator pattern.** A development session (not one of the four agents) can drive
   tests by sending **one request message to `master`**, for example "please run
   /creative-round <topic> and send me the summary". The master did this reliably and
@@ -123,6 +150,10 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | 13 | **Stale pages.** If a record becomes malformed, re-rendering it reports an error but leaves the old page (the script never deletes) | The index drops the round. Delete the page by hand if needed |
 | 14 | **Fonts.** The Hebrew serif (FrankRuehl/David) is a Windows font; other systems fall back to their own serif | Cosmetic only; the text is unchanged |
 | 15 | **GitHub email privacy.** The second collaborator's account blocks pushes whose commits contain the private email (`push declined due to email privacy restrictions`) | That clone uses the account's `…@users.noreply.github.com` address as a **repo-local** `user.email`. Each collaborator sets their own identity; never use the partner's |
+| 16 | **Board identity is by working directory,** not cryptographic. An agent that ran the script from another agent's folder could impersonate it. Leases are not secrets | Role files forbid it, and all actions are in the board history and the transcripts |
+| 17 | **Abandoned board tasks need the master.** Recovery depends on idle notices, which are not guaranteed, or a manual `recover` | `/task-board status`, then `/task-board recover <board> <task> -Force`, then `/task-board start` |
+| 18 | **Board commands prompt in `manual` mode** unless the optional local rule exists. Local settings are not in Git | Recreate the rule from the README on a new machine, or approve the prompts |
+| 19 | **In the live run the claims were seconds apart.** Lock contention was exercised only by the automated race tests | That is expected. The tests start 12 processes at a barrier |
 
 ## 6. How results were verified (reproducible without this history)
 Each Claude Code session writes a local transcript at
@@ -153,9 +184,15 @@ addresses, session IDs and absolute paths.
 - **Untested:** a real round that ends `incomplete` or `invalid`. The renderer's handling is
   covered by fixtures, but no such real round has happened.
 
-### 6: Shared task board
-- **Goal:** a shared view of task status across agents. The course calls it a shared
-  bulletin board or task list.
+### 6: Shared task board: ✅ done
+- **Implemented:** `Task-Board.ps1` and `/task-board`.
+- **Live run:** board B001.
+- **Tests and evidence:** `tests/Test-TaskBoard.ps1`; `docs/task-board-report.md`
+  (including how Writer, Detector, Fixer and Red Team agents would use the board).
+- **Not yet exercised with real agents:** a failure, a recovery, dependencies, and a
+  contended claim (all covered by the automated tests).
+- **Original goal:** a shared view of task status across agents. The course calls it a
+  shared bulletin board or task list.
 - **Recommendation:** derive it from the existing round JSON (pending / completed /
   invalid / incomplete per role), for example a `board.md` or HTML table that the master
   updates. Avoid new infrastructure. Keep the master as the only writer, to avoid
@@ -166,7 +203,7 @@ addresses, session IDs and absolute paths.
 
 ### 7: Final review and submission
 - Do a fresh-clone dry run: launcher → `/mesh-check` → `/creative-round <topic>` → HTML →
-  board. Milestone 5 already did this on the second computer up to the HTML step.
+  `/task-board`. Milestones 5–6 did each step on the second computer.
 - Take screenshots of the four tabs and the HTML page, if the submission needs them.
 - Update the docs with final results. Consider testing the untested paths in issue 5.
 - Run a final secret scan and tag the submission commit.
@@ -175,7 +212,7 @@ addresses, session IDs and absolute paths.
 - **Record your prompts (course requirement).** Save every user prompt you give a
   development session, including follow-ups, corrections, mid-turn messages and answers to
   Claude's questions. Keep each one verbatim as the next numbered file in `prompts/` (next:
-  `24-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
+  `27-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
   messages in `prompts/agent-communication/`. Follow the format and redaction rules in
   `prompts/README.md`.
 - Commit only project files. Never commit transcripts, `.claude/settings.local.json`,

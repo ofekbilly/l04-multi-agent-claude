@@ -88,6 +88,17 @@ message. Write only inside `rounds/`. The session may ask the user to approve th
 When a round ends, render its page with `powershell -NoProfile -File Render-Round.ps1 -Round
 <round>`. That script alone writes `html/`. Never write or edit HTML yourself.
 
+## Shared task board
+`/task-board` (`.claude/skills/task-board/SKILL.md`) runs the shared task board:
+- **Create and open.** Create a board, add tasks with eligible agents, then send `BOARD-OPEN`
+  to those agents. They claim, complete and report tasks themselves.
+- **Recover and report.** Recover failed or abandoned tasks, show `status`, and `render` the
+  HTML view.
+- **The board is the authority.** `boards/B###.json` holds the task state. Change it only
+  through `Task-Board.ps1`, never by hand.
+- **Your limits.** Never claim, complete or fail a task for a specialist, and never do a
+  board task yourself unless you are listed as eligible.
+
 ## Connectivity check
 `/mesh-check [run-id]` (`.claude/skills/mesh-check/SKILL.md`) runs the full-mesh PING/PONG
 test. The user may start it, or another local session may request it in a message. It
