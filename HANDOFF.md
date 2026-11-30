@@ -3,8 +3,15 @@
 **Status:**
 - **The multi-agent infrastructure is complete:** milestones 1–7, verified live on **two
   computers**, with an independent red-team review and 203/203 automated tests.
-- **Not started:** the academic report production (LaTeX report, committee, PRD, writing
-  and QC agents, PDF). See [section 8](#7-completed-infrastructure-vs-the-remaining-academic-assignment).
+- **Milestone 8 (report phase 1 of 7) is complete.**
+  - **Requirements:** analyzed from the official sources.
+  - **Mesh:** M8A 12/12.
+  - **Committee:** board B004 (7/7) produced the **PRD** for **Project Sentinel**.
+  - **Plan:** a production plan covers milestones 9–14.
+
+  Start with [`academic/planning/README.md`](academic/planning/README.md).
+- **Deadline:** **2026-12-01**; the exact time is unconfirmed. Next is **milestone 9**: the
+  `report/` skeleton, the custom CLS and the LuaLaTeX build (see section 7).
 
 This file is self-contained: you do not need any earlier conversation or session history.
 
@@ -35,7 +42,7 @@ Repo: `https://github.com/ofekbilly/l04-multi-agent-claude` (private, branch `ma
 7. Tests:
    - `powershell -NoProfile -File tests\Test-RenderRound.ps1`: expect 107 passed (grows
      by 16 per real round);
-   - `powershell -NoProfile -File tests\Test-TaskBoard.ps1`: expect 96 passed, takes 1–2
+   - `powershell -NoProfile -File tests\Test-TaskBoard.ps1`: expect 97 passed (one more per committed board page), takes 1–2
      minutes.
 8. If one agent's tab says its session ended, run `..\Start-Agents.ps1 -Role <role>` in that
    tab. It refuses if the name is still in use.
@@ -56,15 +63,16 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | `tests/Test-RenderRound.ps1` | 107 dependency-free regression tests for the renderer |
 | `Task-Board.ps1` | Milestone 6: the shared task board (create/add/claim/complete/fail/recover/status/show/render), with OS-level locking. UTF-8 **with BOM** |
 | `.claude/skills/task-board/SKILL.md` | `/task-board`: the master's procedure plus the `BOARD-OPEN` worker loop |
-| `boards/B001.json`, `B002.json`, `B003.json` | Real boards: four seasons; the red-team review committee; failure and recovery. `*.lock` files are runtime-only and git-ignored |
+| `boards/B001.json` … `B004.json` | Real boards: four seasons; the red-team review committee; failure and recovery; the Project Sentinel expert committee (milestone 8). `*.lock` files are runtime-only and git-ignored |
 | `html/board-B00n.html` | Rendered board views (rendered by the master) |
-| `tests/Test-TaskBoard.ps1` | 96 tests with real concurrent processes |
+| `tests/Test-TaskBoard.ps1` | 97 tests with real concurrent processes (they include one up-to-date check per committed board page) |
+| `academic/planning/` | **Milestone 8:** requirements analysis, RTM v2, committee reports (B004), consolidation, **PRD**, production plan. Course-text extracts live in the git-ignored `academic/sources/` |
 | `docs/infrastructure-review-report.md` | Milestone 7: reviewer findings, verdicts, root causes, fixes, final live and automated regression, limitations, mapping to the academic assignment |
 | `docs/task-board-report.md` | Milestone 6 design, live-run evidence, tests, limitations, and the academic-agent extension |
 | `docs/html-presentation-report.md`, `docs/screenshots/` | Milestone 5 evidence: second-computer setup, mesh R1452, round C003, tests, real screenshots |
 | `docs/connectivity-report.md` | Milestone 3 evidence: 12/12 in two runs |
 | `docs/creative-rounds-report.md` | Milestone 4 evidence: outputs, concurrency, authorship |
-| `prompts/` | **Required course documentation:** every user prompt (verbatim, numbered 01–32) and all inter-agent messages. See `prompts/README.md` |
+| `prompts/` | **Required course documentation:** every user prompt (verbatim, numbered 01–38) and all inter-agent messages. See `prompts/README.md` |
 
 ## 3. Milestones done and their actual results
 | # | Result |
@@ -76,6 +84,8 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | 5 | **Second computer** (Windows 11, PS 5.1 only, Claude Code 2.1.330): fresh clone at `797fe74`, launcher preflight OK.<ul><li>`/mesh-check` **R1452: 12/12** (32 messages, all delivered).</li><li>New round **C003 "גשם ראשון"**: 3/3 on attempt 1, TASKs in one model response, stored texts byte-identical to what each specialist sent. The master itself ran `Render-Round.ps1`, which produced `html/C003.html`.</li><li>Pages for C001–C003 and an index; 91/91 renderer tests; screenshots inspected visually.</li></ul>Details: `docs/html-presentation-report.md` |
 | 6 | **Shared task board,** on the second computer.<ul><li>Board B001 "ארבע עונות - הייקו": 4 tasks, eligible `poem,joker`. poem completed T1 and T3; joker completed T2 and T4. Each task was completed once, on attempt 1.</li><li>Each agent looped claim → complete until `NO-TASK`, then reported. There was one operator request and no human input in the tabs.</li><li>Ownership and authorship were checked in all transcripts.</li><li>79/79 board tests, including real 12-process races; a negative control showed the tests catch races. Renderer 91/91.</li></ul>Details: `docs/task-board-report.md` |
 | 7 | **Red-team review and final regression,** on the second computer.<ul><li>painter, poem and joker reviewed the code and docs read-only as board tasks (B002), and the master consolidated them through a dependent task: 31 findings became 25 items.</li><li>The operator verified every item and found 3 more. 19 were fixed, including a **high** one: `-Result` lost backslashes in art, fixed with `-ResultStdin`.</li><li>After restarting the agents: mesh **M7A 12/12**; round **C004 3/3**, rendered by the master; board **B003 5/5** with a **real failure and recovery** (joker failed T4, the master recovered it, poem completed it).</li><li>**203/203 automated tests.**</li></ul>Details: `docs/infrastructure-review-report.md` |
+
+| 8 | **Back on the first computer: synchronization, requirements, committee, PRD.**<ul><li>Fast-forward pull to `b1bfde8`; 203/203 tests passed locally (PowerShell 5.1 runner). No stale agent sessions.</li><li>Course materials were located, and the missing ones were provided by the user. The assignment PDF has a broken Hebrew text layer, so it was transcribed from page images. Text extracts are in the git-ignored `academic/sources/`.</li><li>Local, git-ignored permission rules (prompt 37, option A): read-only `additionalDirectories` for the specialists, and an allow rule for `Task-Board.ps1` only.</li><li>Mesh **M8A 12/12**.</li><li>Board **B004**, the expert committee: 7/7, every task on attempt 1. The operator verified the committee's citations against the booklet and found 6 issues (OV-1 to OV-6), all applied in the PRD.</li></ul>Details: `academic/planning/` |
 
 ## 4. Implementation decisions (and why)
 - **Separate CLI sessions, native messaging only.** This is a course requirement. No
@@ -212,28 +222,38 @@ addresses, session IDs and absolute paths.
 - An independent red-team review with corrective engineering, 203/203 automated tests, and
   a complete prompt and message history.
 
-### Still required by the academic assignment (not started; do not treat it as done)
-| Requirement | How the infrastructure supports it | What must still be built |
+### Academic assignment: status after milestone 8
+| Requirement | Status | Where / next |
 |---|---|---|
-| Professional LaTeX preliminary report and final PDF | The deterministic-renderer pattern (records → document by script); UTF-8/RTL experience | A LaTeX toolchain and template, a build script, the visual design, the PDF output |
-| Expert committee | The **review committee** proven on board B002: independent sessions, read-only, then a consolidation task | Committee roles and briefs for the report's subject matter |
-| PRD | Board tasks with dependencies (PRD → outline → sections) | The PRD content and its review |
-| Specialized writing and QC Skills | Project skills are reloaded live and run by the master | The skills themselves (writing, style, citation and quality checks) |
-| Writer, Detector, Fixer | Per-section chains `W-k → D-k → F-k` on the board. Results stay byte-exact with `-ResultStdin`, and failures are retried with `fail`/`recover` | New agent folders and role files, launcher entries, the names added to `$Agents` in `Task-Board.ps1` |
-| Automated Red Team | The B002 pattern, plus `R-k` tasks depending on `F-k`. A rejection becomes a `recover` with a reason | Red-team criteria, and a loop limit (the board's attempt cap) |
-| Original visual design | The existing Israeli-winter design system (palette, typography, RTL rules) can be reused | A LaTeX/PDF design |
+| Requirements analysis and traceability | ✅ v1.2 / RTM v2 | `academic/planning/01`, `02` |
+| Expert committee | ✅ Board B004: E1–E3, X1–X3, C1 | `academic/planning/03`, `04`; `prompts/agent-communication/14` |
+| PRD | ✅ v1.0 (Project Sentinel) | `academic/planning/PRD.md`; it moves to `report/PRD.md` in M9 |
+| Production plan | ✅ M9–M14 | `academic/planning/05-production-plan.md`; it becomes `report/PLAN.md` and `TODO.md` |
+| LaTeX project, custom CLS, build, PDF | ⬜ M9 | PRD §10–§11 |
+| Writer, Detector, Fixer, red team, QA Skills | ⬜ M10 | PRD §13–§14. **The committee decided not to add agent folders**: the roles map onto painter, poem, joker and master, as Skills plus board chains |
+| Chapters, Python graphs, TikZ | ⬜ M11–M12 | PRD §8, §12 |
+| QA, red team, incident investigations | ⬜ M13 | PRD §14–§15 |
+| README evidence, reproducibility, push | ⬜ M14 | PRD §15 (G9, G10) |
 
-**Suggested first steps** for the next phase:
-1. Add the new agent roles (folder, `CLAUDE.md`, launcher entry, `$Agents`).
-2. Re-run `/mesh-check` with the larger team.
-3. Write the PRD as a board with dependencies.
-4. Only then produce report sections.
+**Blockers and notes for milestone 9:**
+1. **Python is not installed on computer 1.** Only the Microsoft Store stub is present, and
+   the graphs must be generated with Python. Install it, or generate the graphs on computer 2.
+2. **Fonts.** MiKTeX LuaLaTeX and latexmk are installed, and Windows David, Arial and
+   Calibri are present. `luaotfload-tool --find` resolved neither "David CLM" nor
+   "Libertinus Serif" by name, so check the fonts at gate G1.
+3. **Students' decisions** (not blockers for M9):
+   - the exact deadline hour;
+   - repository access for the lecturer (deferred, prompt 37);
+   - whether this repository counts as the "new repository";
+   - the group code, report form and self-grade.
+4. **Local permission rules on computer 1** were created per prompt 37 and are git-ignored.
+   They do not exist on computer 2 unless they are recreated there.
 
 ## 8. Rules for whoever continues
 - **Record your prompts (course requirement).** Save every user prompt you give a
   development session, including follow-ups, corrections, mid-turn messages and answers to
   Claude's questions. Keep each one verbatim as the next numbered file in `prompts/` (next:
-  `33-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
+  `39-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
   messages in `prompts/agent-communication/`. Follow the format and redaction rules in
   `prompts/README.md`.
 - Commit only project files. Never commit transcripts, `.claude/settings.local.json`,

@@ -42,3 +42,7 @@ USER_MANUAL_slides.html
 # --- Task board runtime files (milestone 6) ---
 boards/*.lock
 **/.claude/settings.local.json
+
+# --- Course materials extracted for the academic committee (copyrighted, local only) ---
+academic/sources/
+/report.pdf

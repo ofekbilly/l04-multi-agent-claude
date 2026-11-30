@@ -5,14 +5,15 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **32 user inputs:** 14 typed or pasted prompts (one of them typed mid-turn) and 18 answers
+- **38 user inputs:** 20 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
   - 01–16 come from the first computer (milestones 1–4).
   - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
     27–32 milestone 7.
-- **186 inter-agent messages, 56 `Task-Board.ps1`/`Render-Round.ps1` commands run by the
+  - 33–38 come from the first computer again (milestone 8: requirements, expert committee, PRD).
+- **230 inter-agent messages, 94 `Task-Board.ps1`/`Render-Round.ps1` commands run by the
   agents, and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
-  (logs 01–12).
+  (logs 01–14).
 
 All times are UTC on 2026-11-30.
 
@@ -33,9 +34,10 @@ All times are UTC on 2026-11-30.
 - **Agent messages:** the exact `message` argument of every `SendMessage` call, taken from
   the *sending* session's transcript, with its delivery result.
 - **Redaction policy:** user profile paths, local project paths, session pipe addresses,
-  emails, session IDs and credentials would be replaced by `[REDACTED: …]`. **No
-  redactions were needed.** None of the recorded texts contained such data, and the
-  pipe addresses of message recipients were resolved to session names. The raw transcripts
+  emails, session IDs and credentials would be replaced by `[REDACTED: …]`. **One
+  redaction was needed,** in prompt 36: the lecturer's e-mail address in the pasted Moodle text.
+  Prompts 01–35 and 37–38 contained no such data. The local project path in the agent
+  logs is replaced as `[REDACTED: local path]`, and the pipe addresses of message recipients were resolved to session names. The raw transcripts
   are **not** committed.
 
 ## Chronological index
@@ -73,6 +75,12 @@ All times are UTC on 2026-11-30.
 | 30 | [30-answer-agents-restarted.md](30-answer-agents-restarted.md) | 14:10:24 | 7 | Answer | Launcher step: the agents were restarted after the corrections |
 | 31 | [31-answer-approve-round-c004.md](31-answer-approve-round-c004.md) | 14:11:48 | 7 | Answer | Permission decision: approve the master's `rounds/` writes and renderer command for C004 |
 | 32 | [32-answer-approve-painter-heredoc.md](32-answer-approve-painter-heredoc.md) | 14:20:46 | 7 | Answer | Permission decision: approve painter's heredoc submission of its ASCII art on B003 (finding O3) |
+| 33 | [33-milestone8-committee-prd.md](33-milestone8-committee-prd.md) | 15:33:35 | 8 | Prompt | Milestone 8 specification: synchronize on the first computer, analyze the official assignment, convene an expert committee, PRD, planning documents |
+| 34 | [34-answer-need-more-input.md](34-answer-need-more-input.md) | 15:49:19 | 8 | Prompt | Follow-up typed instead of answering a clarification dialog (missing materials, permissions, topic) |
+| 35 | [35-answer-added-course-materials.md](35-answer-added-course-materials.md) | 15:52:19 | 8 | Prompt | Follow-up: the user added the assignment definition, the preliminary-report booklet and the L03 summary |
+| 36 | [36-moodle-assignment-instructions.md](36-moodle-assignment-instructions.md) | 15:56:46 | 8 | Prompt | The lecturer's official Moodle instructions for Assignment 02: update the requirements analysis and RTM; the topic decision follows separately |
+| 37 | [37-decisions-topic-permissions-launch.md](37-decisions-topic-permissions-launch.md) | 16:07:52 | 8 | Prompt | Decisions: topic **Project Sentinel**, local permission rules (option A), the deadline (2026-12-01) is not a blocker, and the launcher is run by the user |
+| 38 | [38-answer-agents-ready-proceed.md](38-answer-agents-ready-proceed.md) | 16:20:51 | 8 | Prompt | Launcher step: the four agents are running; proceed autonomously with mesh check, committee and PRD |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -92,6 +100,8 @@ Each file lists the messages in send order.
 | [10-mesh-check-M7A.md](agent-communication/10-mesh-check-M7A.md) | 7 | Live regression: full-mesh check M7A after the fixes, 12/12 | 32 |
 | [11-creative-round-C004.md](agent-communication/11-creative-round-C004.md) | 7 | Live regression: creative round C004 "נר חנוכה", rendered by the master | 8 + 1 command |
 | [12-task-board-B003.md](agent-communication/12-task-board-B003.md) | 7 | Live regression: board B003 with a planned failure, recovery and re-claim, plus heredoc art | 12 + 24 commands |
+| [13-mesh-check-M8A.md](agent-communication/13-mesh-check-M8A.md) | 8 | Full-mesh check M8A on the first computer after the partner's milestones 5–7 were pulled: 12/12 | 32 |
+| [14-committee-B004.md](agent-communication/14-committee-B004.md) | 8 | **Project Sentinel expert committee** on board B004: operator request, 3 BOARD-OPEN, re-opens, reports and the chair's consolidation, plus all 38 `Task-Board.ps1` commands of the four agents (claims, `show` reads, heredoc submissions) | 12 + 38 commands |
 
 ## Skills (the prompts that agents execute)
 All three skills are tracked by Git. They are the reusable instructions the `master` session
@@ -99,8 +109,8 @@ follows.
 
 | Skill | Location | Created / changed by prompt | Used in |
 |---|---|---|---|
-| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06`, `10` |
-| `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6); 27 changed the worker loop to heredoc submission (`-ResultStdin`) and full commands | `agent-communication/08`, `09`, `12` |
+| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06`, `10`, `13` |
+| `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6); 27 changed the worker loop to heredoc submission (`-ResultStdin`) and full commands | `agent-communication/08`, `09`, `12`, `14` |
 | `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07`, `11` |
 
 The skill calls a deterministic script rather than a prompt:
@@ -136,10 +146,20 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
     harness output, not user text, and were left out.
   - Non-text actions are documented only through answers 18, 20, 21 and 22: folder-trust
     confirmations, running the launcher, and approving prompts in the agent tabs.
+- **First computer, milestone 8:**
+  - Prompts 33–38 come from the single development session on the first computer, exported
+    by a script from its transcript with the same method. Prompt 34 was typed after the user
+    **rejected** a three-question clarification dialog (missing materials, permissions,
+    topic). The rejected dialog has no answer, so it is not recorded as an answer.
+  - The course materials the user added (prompt 35) are copyrighted and are not committed.
+    The Moodle text is kept verbatim in prompt 36, because it was the user's pasted prompt.
+  - Agent logs 13 and 14 were exported from the five sessions' own transcripts: the
+    operator, master, painter, poem and joker. The operator's own read-only `status`/`show`
+    commands are excluded from the command lists.
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number (next: `33-<short-description>.md`) with the same header table
+1. Create the next number (next: `39-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).

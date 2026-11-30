@@ -11,14 +11,41 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: infrastructure complete (milestones 1–7).**
-> - **Verified on two Windows computers.**
-> - **Latest live regression** (after an independent red-team review): mesh 12/12, creative
->   round 3/3, and a task board 5/5 including a real failure and recovery.
-> - **Automated tests: 203 passed, 0 failed.**
->
-> Details: [`docs/infrastructure-review-report.md`](docs/infrastructure-review-report.md).
-> The academic report itself is the next phase (see [HANDOFF.md](HANDOFF.md)).
+> **Status: academic report production has begun (milestone 8 of 14).**
+> - **Infrastructure complete (milestones 1–7):** verified on two Windows computers, with
+>   203/203 automated tests passing.
+> - **Milestone 8, done:**
+>   - the Assignment 02 requirements were analyzed from the official sources;
+>   - mesh **M8A 12/12**;
+>   - a real **expert committee** of the four agents met on board **B004** (7/7) and produced
+>     the **PRD** for the report topic, **Project Sentinel**.
+> - **Next:** milestones 9–14 produce the LuaLaTeX report in Hebrew
+>   (see [`academic/planning/`](academic/planning/README.md)).
+
+## Assignment 02: Project Sentinel preliminary report
+The agent team built here now produces the course's **preliminary report** (דוח מכין):
+*Project Sentinel: a multi-agent AI system for predictive project risk management and
+proactive failure prevention* (in Hebrew: מערכת מבוססת צוות סוכני בינה מלאכותית לחיזוי
+סיכונים ומניעת כשלים בפרויקטים ארגוניים). The report **plans** the proposed system; the
+system itself is not implemented.
+
+| Document | Content |
+|---|---|
+| [Requirements analysis](academic/planning/01-requirements-analysis.md) | Each requirement from the assignment PDF, the Moodle instructions, the preliminary-report booklet and the lesson summaries, with source and class (mandatory / recommended / own decision) |
+| [Traceability matrix v2](academic/planning/02-requirements-traceability-matrix.md) | Requirement → artifact → quality gate → milestone → status |
+| [Committee reports](academic/planning/03-committee-reports.md) · [Consolidation](academic/planning/04-committee-consolidation.md) | Verbatim reports of the expert committee, the cross red team, the chair's decisions and the operator's independent verification |
+| [**PRD**](academic/planning/PRD.md) | Vision, problem, objectives and scope of Sentinel; the report's structure, standards, LaTeX and design specification, agent roles (Writer, Detector, Fixer, red team), quality gates, risks, definition of done |
+| [Production plan](academic/planning/05-production-plan.md) | Milestones 9–14 under the 2026-12-01 deadline |
+
+The expert committee on board B004:
+1. Three agents worked independently: **poem** on the academic requirements, **joker** on
+   project planning, and **painter** on publication and quality.
+2. Each then red-teamed another's report.
+3. The **master** consolidated the results with ACCEPT/MODIFY/REJECT decisions.
+
+There was no human input during the run.
+
+![Board B004: the Project Sentinel expert committee, rendered by the master](docs/screenshots/board-B004-desktop.png)
 
 ![Creative round C004 rendered by the master](docs/screenshots/C004-desktop.png)
 
@@ -221,8 +248,10 @@ transcripts are not committed; the exact messages are in
 | Board B001: four seasons | 2 | 4/4; poem T1, T3 and joker T2, T4; each exactly once |
 | Board B002: red-team review committee | 2 | 4/4; 3 independent reviews and the master's consolidation through a dependency |
 | Board **B003**: failure and recovery (after the fixes) | 2 | **5/5**; joker **failed** T4 at attempt 1, the master **recovered** it, poem completed it at attempt 2; painter's ASCII art stored byte-exact via heredoc |
+| Mesh **M8A** (milestone 8, after the partner's milestones 5–7 were pulled) | 1 | **12/12**, 32 messages, all delivered |
+| Board **B004**: Project Sentinel expert committee | 1 | **7/7**; E1–E3 independent experts, X1–X3 cross red team, C1 chair consolidation through dependencies; every task on attempt 1 |
 
-**Automated: 203 passed, 0 failed.**
+**Automated: 204 passed, 0 failed** (milestone 8 re-run: renderer 107, task board 97; 203 at milestone 7, plus the check for the new board page).
 - Race tests start 12 real processes released together.
 - Negative controls show that the tests catch the defects they target.
 - Tests are separate from live behavior; untested live paths are listed in the
@@ -287,7 +316,8 @@ All of these are explained in the [review report](docs/infrastructure-review-rep
 | [`docs/task-board-report.md`](docs/task-board-report.md) | Milestone 6: task-board design, live demo, tests, the Writer/Detector/Fixer/Red-Team mapping |
 | [`docs/html-presentation-report.md`](docs/html-presentation-report.md) | Milestone 5: renderer, second-computer setup, tests |
 | [`docs/creative-rounds-report.md`](docs/creative-rounds-report.md), [`docs/connectivity-report.md`](docs/connectivity-report.md) | Milestones 4 and 3 |
-| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–32, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–12`). Required by the course |
+| [`academic/planning/`](academic/planning/README.md) | Milestone 8: requirements analysis, traceability matrix, committee reports and consolidation, PRD, production plan |
+| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–38, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–14`). Required by the course |
 
 ## Repository layout
 ```
@@ -299,6 +329,8 @@ html/                                                   generated pages (committ
 tests/                                                  automated tests
 docs/  docs/screenshots/                                reports and genuine screenshots
 prompts/  prompts/agent-communication/                  prompt and message history
+academic/planning/                                      Assignment 02 requirements, committee, PRD, plan
+academic/sources/                                       course-material extracts (git-ignored, copyrighted)
 ```
 
 ## Milestones
@@ -311,6 +343,12 @@ prompts/  prompts/agent-communication/                  prompt and message histo
 | 5 | HTML presentation (`Render-Round.ps1`), cross-machine verification | ✅ |
 | 6 | Shared task board with OS-level concurrency control (`/task-board`) | ✅ |
 | 7 | Independent red-team review, corrections, live regression, final documentation | ✅ |
+| 8 | Assignment 02 requirements, expert committee (B004), Project Sentinel PRD, production plan | ✅ |
+| 9 | Report skeleton: `report/`, custom CLS, LuaLaTeX build, stress page | ⬜ |
+| 10 | Report Skills: Writer, Detector, Fixer, red team, QA | ⬜ |
+| 11–12 | Chapters, Python graphs, TikZ illustrations | ⬜ |
+| 13 | Full QA, red team, incident investigations | ⬜ |
+| 14 | Final PDF, README evidence, reproducibility, submission | ⬜ |
 
 Portability rules: no absolute paths, usernames, credentials or machine settings in tracked
 files. Personal settings go in git-ignored `settings.local.json` / `CLAUDE.local.md`. Raw
