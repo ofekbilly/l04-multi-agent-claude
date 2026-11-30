@@ -1,62 +1,54 @@
 # Handoff
 
-**Current milestone:** 2 of 7 is complete (automated session launch).
+**Current milestone:** 3 of 7 is complete (native cross-session communication verified).
 
 ## Done
 - **Milestone 1:** project structure, a `CLAUDE.md` per agent, the `TASK` / `RESULT`
   protocol, README, `.gitignore`, `.gitattributes`. The repo is the private GitHub repo
-  `ofekbilly/l04-multi-agent-claude`, and the partner is a collaborator with write access.
+  `ofekbilly/l04-multi-agent-claude`, and the partner has write access.
 - **Milestone 2:** `Start-Agents.ps1` launches master, painter, poem and joker as four
-  independent interactive Claude Code CLI sessions. Each one:
-  - runs in its own directory, so it loads that directory's `CLAUDE.md`;
-  - is named with `--name <role>`, which is its messaging address;
-  - uses the same `--permission-mode`, so messages are delivered and not held;
-  - gets a startup prompt, so it announces its role and waits with no manual pasting.
+  independent named interactive sessions in their own directories. It runs preflight
+  checks, blocks duplicate launches, and refuses to start from inside a Claude session.
+- **Milestone 3:** the `/mesh-check` project skill (`.claude/skills/mesh-check/SKILL.md`)
+  runs a full-mesh PING/PONG test over native `ListAgents` / `SendMessage`.
+  - **Result:** 12/12 directed links in two runs (R1407 and R1409), checked against each
+    session's own transcript and not just the agents' self-reports.
+  - **Report:** [`docs/connectivity-report.md`](docs/connectivity-report.md).
+  - **CLAUDE.md change:** each specialist file gained one exception, which lets
+    PING/PONG/MESH-* messages involve any team member. Without it, the
+    "talk to master only" rule would block the mesh. The root CLAUDE.md documents
+    `/mesh-check`.
 
-  The launcher uses Windows Terminal tabs, falling back to PowerShell windows. All paths
-  come from `$PSScriptRoot`, and preflight checks run before anything starts (see the
-  README).
-- CLI behavior was checked against `claude --help` for v2.1.332: `-n/--name`,
-  `--permission-mode` (choices include `manual`), and the positional `[prompt]` that
-  starts an interactive session with a first message.
+## Key facts learned (from the docs and confirmed by the test)
+- An **idle** session starts a new turn by itself when a message arrives, so no polling
+  is needed. The mesh completed in about 18 seconds with no human input.
+- `SendMessage` and `ListAgents` need no permission prompt in `manual` mode.
+- Project skills in `<root>/.claude/skills/` are visible to sessions started in
+  subdirectories and are reloaded live. Live reloading of edited CLAUDE.md files is not
+  documented, so new rules for running agents should go in a skill or a message.
+- Replies go to the sender's `from` attribute (a local pipe address), not to its name.
+  Both work.
+- The specialists kept their own roles in both runs. The root CLAUDE.md they inherit
+  caused no confusion, so no `claudeMdExcludes` setting was needed.
 
-## Test results (2026-11-30, this machine: Windows 11, pwsh 7.7, Claude Code 2.1.332)
-| Test | Result |
-|---|---|
-| Script parses in pwsh 7 and Windows PowerShell 5.1 | ✅ |
-| `-CheckOnly` preflight in pwsh 7 and 5.1 | ✅ all checks pass |
-| Launch from a normal terminal (Windows Terminal path) | ✅ 4 tabs open |
-| `ListAgents` from another session | ✅ `master`, `painter`, `poem`, `joker` listed as interactive and idle |
-| Session registry: name and cwd | ✅ each `nameSource=user`, cwd = root / `painter` / `poem` / `joker` |
-| Startup reply (read from each session's transcript) | ✅ each replied `<role> ready ...` with 0 tool calls |
-| Second launch while the agents run | ✅ refused: "Sessions already running with these names" |
-| Launch from inside a Claude Code session | ✅ refused by preflight (see below) |
-| `-NoWindowsTerminal` fallback | ⚠️ not tested end to end (parses, same code path for the agent itself) |
+## Not done yet
+- Creative task orchestration (milestone 4), HTML output (5), shared task board (6),
+  final review (7).
 
-**Finding:** the first test run launched from inside a Claude session. The new sessions
-inherited `CLAUDECODE` and `CLAUDE_CODE_CHILD_SESSION`, ran as child sessions, and
-**did not register for messaging**. The launcher now detects this and refuses to start.
-Always run it from a normal terminal.
+## Limitations
+- `/mesh-check` relies on the agents' self-reports. Transcript-level verification was done
+  once for the report, but it is not part of the skill.
+- There is no timeout. A silent agent simply leaves its row missing.
+- Same machine only. Remote Control (for cross-machine runs) was not tested.
 
-## Not done yet (do not assume these work)
-- **No message has been sent between the agents yet.** PING/PONG is milestone 3.
-- There is no task orchestration, no HTML output and no task board.
-- It is not yet verified that specialists ignore the inherited root `CLAUDE.md`. Each
-  announced its correct role, but its startup prompt also named that role.
-
-## What the next collaborator needs to know
-1. Start the team with `.\Start-Agents.ps1` from a normal terminal in the project folder.
-   On a new machine, each folder may ask for trust once.
-2. Duplicate detection matches running `claude` processes by `--name`, machine-wide.
-   Close other sessions named master, painter, poem or joker first.
-3. All four sessions must use the same permission mode. The default is `manual`. Bypass
-   modes are intentionally not supported.
-4. On a new machine: accept the GitHub invite, run
-   `gh repo clone ofekbilly/l04-multi-agent-claude`, set your own `git config user.name`
-   and `git config user.email`, and run `gh auth setup-git`.
-5. Course PDFs and slides in the root are git-ignored (copyrighted).
+## How to repeat the test (any computer)
+0. New machine only: accept the GitHub invite, run
+   `gh repo clone ofekbilly/l04-multi-agent-claude`, set `git config user.name` and
+   `git config user.email`, and run `gh auth setup-git`.
+1. From a normal terminal in the project folder, run `.\Start-Agents.ps1`.
+2. Wait until the four tabs show `<role> ready ...`.
+3. In the **master** tab, type `/mesh-check`. Expect a 12/12 matrix within about a minute.
 
 ## Next step
-Milestone 3: from the `master` tab, use `ListAgents`, then PING each specialist with
-`SendMessage` and record the real PONG replies. Also check that each specialist follows
-its own `CLAUDE.md`.
+Milestone 4: the master splits one user request into `TASK` messages for painter, poem
+and joker, collects the three `RESULT` messages asynchronously, and combines them.

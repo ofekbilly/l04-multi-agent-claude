@@ -24,7 +24,9 @@
   <the ASCII art>
   ```
   If you cannot complete the task, use `status: error` and give a short reason.
-- Do not message `poem` or `joker`.
+- Do not message `poem` or `joker`. **Exception:** connectivity-test messages (`PING`,
+  `PONG`, `MESH-START`, `MESH-REPORT`) follow the rules in
+  `.claude/skills/mesh-check/SKILL.md` and may involve any team member.
 
 ## Boundaries
 - Do only ASCII art. Do not write poems or jokes, and do not coordinate other agents.

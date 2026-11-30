@@ -95,13 +95,36 @@ Confirm once in that tab.
 
 To stop the agents, type `/exit` in each tab or close the window.
 
+## Verifying connectivity
+With all four agents running, type this in the **master** tab:
+
+```
+/mesh-check
+```
+
+The optional argument is a run ID; the default is `R<HHMM>`. The skill
+(`.claude/skills/mesh-check/SKILL.md`) has the master:
+- send `MESH-START` and a `PING` to each specialist;
+- end its turn without polling.
+
+Each specialist PINGs the other three, answers every PING with exactly one `PONG`, and then
+sends a `MESH-REPORT` to the master. The master shows a 4×4 matrix; all 12 links ✅ means
+the full mesh works. Loop protection: no one replies to a PONG or a report, and each run ID
+is acted on once.
+
+Last verified result: **12/12** in two runs. See
+[`docs/connectivity-report.md`](docs/connectivity-report.md).
+
+**On another computer:** clone the repo, run `.\Start-Agents.ps1` from a normal terminal,
+wait for the four `ready` lines, then run `/mesh-check` in the master tab.
+
 ## Milestones
 
 | # | Milestone | Status |
 |---|-----------|--------|
 | 1 | Repo structure, agent roles (`CLAUDE.md`), README, `.gitignore`, handoff | ✅ Done |
 | 2 | Terminal launcher `Start-Agents.ps1`: four named, interactive sessions in their own directories, all in the same permission mode, with preflight checks | ✅ Done |
-| 3 | Messaging tests: discovery with `ListAgents`, then PING/PONG between master and each specialist, with real results recorded | ⏳ |
+| 3 | Full-mesh PING/PONG with native `ListAgents`/`SendMessage`, the `/mesh-check` skill, and a verified report (12/12) | ✅ Done |
 | 4 | Task orchestration: master delegates one combined request and collects all three results | ⏳ |
 | 5 | HTML output: master combines the results into an HTML page | ⏳ |
 | 6 | Shared task board for task status | ⏳ |

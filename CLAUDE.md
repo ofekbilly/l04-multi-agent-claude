@@ -64,3 +64,8 @@ RESULT <id> | from: <painter|poem|joker> | status: error
 ```
 
 `<id>` is a short identifier chosen by the master, for example `t1`, `t2`, and so on.
+
+## Connectivity check
+`/mesh-check [run-id]` (`.claude/skills/mesh-check/SKILL.md`) runs the full-mesh PING/PONG
+test. The user may start it, or another local session may request it in a message. It
+only exchanges PING/PONG text, and the master reports the 4×4 result.
