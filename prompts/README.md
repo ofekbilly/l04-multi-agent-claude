@@ -1,0 +1,107 @@
+# Prompt Documentation
+
+This folder holds the original prompts that built this project, recorded as required by the
+course. Every prompt and message here was **extracted programmatically from the local Claude
+Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
+reconstructed.
+
+- **16 user inputs:** 10 typed or pasted prompts and 6 answers to Claude's clarification
+  dialogs, in [chronological order](#chronological-index).
+- **80 inter-agent messages and 4 agent startup prompts,** in
+  [`agent-communication/`](agent-communication/).
+
+All times are UTC on 2026-11-30.
+
+## How the prompts were recovered
+- **Source:** the development session's transcript, the only development session for this
+  project on this machine (milestones 1–4, handoff, and this request). The four agent
+  sessions' transcripts were used for agent communication.
+- **User prompts:** the transcript's user records whose content is a plain string. The CLI
+  wraps pasted text in invisible `<pasted_content id="…">` tags. Those tags were removed,
+  and the text between them is kept byte for byte. A check after export compared every
+  prompt file with its transcript text and found all 10 **identical**.
+- **Answers:** the user's selection or typed note from each `AskUserQuestion` dialog
+  (`toolUseResult.answers`). The question is included for context, marked as written by
+  Claude.
+- **Agent messages:** the exact `message` argument of every `SendMessage` call, taken from
+  the *sending* session's transcript, with its delivery result.
+- **Redaction policy:** user profile paths, local project paths, session pipe addresses,
+  emails, session IDs and credentials would be replaced by `[REDACTED: …]`. **No
+  redactions were needed.** None of the recorded texts contained such data, and the
+  pipe addresses of message recipients were resolved to session names. The raw transcripts
+  are **not** committed.
+
+## Chronological index
+| # | File | Time (UTC) | Milestone | Type | Purpose |
+|---|---|---|---|---|---|
+| 01 | [01-milestone1-initialize-project.md](01-milestone1-initialize-project.md) | 11:42:30 | 1 | Prompt | Milestone 1 specification: environment check, repo, agent roles, docs, first commit |
+| 02 | [02-create-github-repo.md](02-create-github-repo.md) | 11:46:18 | 1 | Prompt | Follow-up: create the private GitHub repo and push |
+| 03 | [03-partner-github-username.md](03-partner-github-username.md) | 11:47:45 | 1 | Prompt | Follow-up: collaborator username for repo access |
+| 04 | [04-fix-handoff-and-push.md](04-fix-handoff-and-push.md) | 11:48:39 | 1 | Prompt | Follow-up: update HANDOFF.md (remote info) and push |
+| 05 | [05-gh-auth-setup-git.md](05-gh-auth-setup-git.md) | 11:49:58 | 1 | Prompt | Follow-up: configure the git credential helper via gh |
+| 06 | [06-milestone2-launcher.md](06-milestone2-launcher.md) | 11:50:43 | 2 | Prompt | Milestone 2 specification: automated launcher for four independent sessions |
+| 07 | [07-answer-trust-prompt-accepted.md](07-answer-trust-prompt-accepted.md) | 11:54:45 | 2 | Answer | Troubleshooting: the tabs showed a folder-trust prompt |
+| 08 | [08-answer-prompt-text-unsent.md](08-answer-prompt-text-unsent.md) | 11:55:24 | 2 | Answer | Troubleshooting: the startup text appeared unsent |
+| 09 | [09-answer-pressed-enter.md](09-answer-pressed-enter.md) | 11:55:35 | 2 | Answer | Troubleshooting: pressed Enter in all tabs |
+| 10 | [10-answer-painter-tab-contents.md](10-answer-painter-tab-contents.md) | 11:58:17 | 2 | Answer | Troubleshooting: pasted the painter tab's contents, which showed it had replied |
+| 11 | [11-answer-launcher-normal-terminal.md](11-answer-launcher-normal-terminal.md) | 12:00:12 | 2 | Answer | Test step: the user ran the launcher from a normal terminal |
+| 12 | [12-milestone3-mesh-connectivity.md](12-milestone3-mesh-connectivity.md) | 12:04:48 | 3 | Prompt | Milestone 3 specification: native messaging and full-mesh verification |
+| 13 | [13-milestone4-creative-rounds.md](13-milestone4-creative-rounds.md) | 12:14:26 | 4 | Prompt | Milestone 4 specification: creative delegation and result collection |
+| 14 | [14-answer-approve-master-writes.md](14-answer-approve-master-writes.md) | 12:17:12 | 4 | Answer | Permission decision: proceed; the user approves the master's file writes |
+| 15 | [15-handoff-preparation.md](15-handoff-preparation.md) | 12:24:08 | Handoff | Prompt | Prepare the complete handoff after milestone 4 |
+| 16 | [16-prompt-documentation.md](16-prompt-documentation.md) | 12:29:55 | Docs | Prompt | This request: document all original prompts |
+
+## Agent communication
+Exact messages between the operator (development) session, `master`, and the specialists.
+Each file lists the messages in send order.
+
+| File | Milestone | Content | Messages |
+|---|---|---|---|
+| [01-startup-prompts.md](agent-communication/01-startup-prompts.md) | 2 | The startup prompt each agent received from `Start-Agents.ps1` | 4 |
+| [02-mesh-check-R1407.md](agent-communication/02-mesh-check-R1407.md) | 3 | Full-mesh check R1407: operator request, MESH-START, 12 PING, 12 PONG, reports, result | 32 |
+| [03-mesh-check-R1409.md](agent-communication/03-mesh-check-R1409.md) | 3 | Full-mesh check R1409, after the reporting rule was fixed | 32 |
+| [04-creative-round-C001.md](agent-communication/04-creative-round-C001.md) | 4 | Creative round C001 "חורף ישראלי": operator request, 3 TASK, 3 RESULT, summary | 8 |
+| [05-creative-round-C002.md](agent-communication/05-creative-round-C002.md) | 4 | Creative round C002 "קפה של בוקר" | 8 |
+
+## Skills (the prompts that agents execute)
+Both skills are tracked by Git. They are the reusable instructions the `master` session
+follows.
+
+| Skill | Location | Created by prompt | Used in |
+|---|---|---|---|
+| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3) | `agent-communication/02`, `03` |
+| `/creative-round <topic> \| status \| resend <role> \| close` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4) | `agent-communication/04`, `05` |
+
+Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
+[`painter/CLAUDE.md`](../painter/CLAUDE.md), [`poem/CLAUDE.md`](../poem/CLAUDE.md) and
+[`joker/CLAUDE.md`](../joker/CLAUDE.md).
+
+## Missing or inaccessible items
+- **First launch attempt (milestone 2, about 11:52 UTC).** Four agent sessions were
+  launched from inside the development session. They ran as child sessions and saved
+  **no transcripts**, so their exchanges (the startup prompt, and the Enter key the user
+  pressed in each tab, recorded in prompt 09) cannot be recovered. Their startup text was
+  the same launcher prompt shown in `agent-communication/01`.
+- **Non-text user actions are not prompts and have no transcript text:** accepting
+  folder-trust prompts, running `.\Start-Agents.ps1` in a terminal, and approving the
+  master's writes to `rounds/` in its tab. They are documented only through the answers
+  above (07, 11, 14).
+- **No prompts were typed directly into the agent tabs.** The agents' transcripts contain
+  only the launcher's startup prompt. Everything else arrived as cross-session messages.
+- **Excluded on purpose:** the development session's research requests to a
+  documentation-lookup helper (questions about the official Claude Code docs). They were
+  not user prompts and not part of the four-agent system. Harness-generated notices
+  ("Tool loaded.", system reminders) were also left out.
+- **Other machines:** sessions the collaborator runs on another computer are not in this
+  machine's history. Add them as described below.
+
+## Rule for future sessions: keep adding prompts
+Every development session that continues this project must append its user prompts here:
+1. Create the next number, e.g. `17-<short-description>.md`, with the same header table
+   (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
+   block. Include follow-ups, corrections and answers to clarification dialogs.
+2. Add a row to the [chronological index](#chronological-index).
+3. Put new inter-agent task messages in `agent-communication/NN-<run>.md`, copied from the
+   sending session's actual `SendMessage` text.
+4. Redact only secrets, emails and personal paths, marked `[REDACTED: <what>]`. Never
+   commit raw transcripts (`%USERPROFILE%\.claude\projects\…\*.jsonl`).

@@ -15,6 +15,8 @@
 >   - To exercise the team, send a request to the `master` session (see
 >     "Operator pattern" in HANDOFF.md).
 >   - Never impersonate an agent.
+>   - Save each user prompt verbatim as the next numbered file in `prompts/` and add it to
+>     `prompts/README.md` (course requirement).
 
 ## Identity
 - Session name: `master`. Working directory: the project root.

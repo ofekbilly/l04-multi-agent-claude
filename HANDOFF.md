@@ -38,6 +38,7 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | `rounds/C001.json`, `rounds/C002.json` | Real round results (UTF-8), the input for milestone 5 |
 | `docs/connectivity-report.md` | Milestone 3 evidence: 12/12 in two runs |
 | `docs/creative-rounds-report.md` | Milestone 4 evidence: outputs, concurrency, authorship |
+| `prompts/` | **Required course documentation:** every user prompt (verbatim, numbered 01–16) and all inter-agent messages. See `prompts/README.md` |
 
 ## 3. Milestones done and their actual results
 | # | Result |
@@ -141,6 +142,12 @@ addresses, session IDs and absolute paths.
 - Run a final secret scan and tag the submission commit.
 
 ## 7. Rules for whoever continues
+- **Record your prompts (course requirement).** Save every user prompt you give a
+  development session, including follow-ups, corrections and answers to Claude's questions.
+  Keep each one verbatim as the next numbered file in `prompts/` (starting at
+  `17-...md`), and add it to the index in `prompts/README.md`. Put new inter-agent task
+  messages in `prompts/agent-communication/`. Follow the format and redaction rules in
+  `prompts/README.md`.
 - Commit only project files. Never commit transcripts, `.claude/settings.local.json`,
   credentials or absolute personal paths (`.gitignore` covers the common cases).
 - Don't fabricate results. Record failures as failures.

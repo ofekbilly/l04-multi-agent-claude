@@ -201,6 +201,13 @@ they would put incoming messages on hold, and they remove the safety prompts.
 
 Details and recommendations for milestones 5–7 are in [HANDOFF.md](HANDOFF.md#remaining-milestones).
 
+## Prompt documentation
+The course requires the original prompts. All of them are recorded verbatim in
+[`prompts/`](prompts/README.md): 16 user prompts and answers in chronological order, plus
+the exact task messages exchanged between the agents (`prompts/agent-communication/`).
+**Every new development session must add its user prompts there.** See the rules at the
+end of `prompts/README.md`.
+
 ## Portability rules
 - No absolute paths, usernames, credentials or machine-specific settings in tracked files.
 - Personal settings go in `.claude/settings.local.json` or `CLAUDE.local.md`, both
