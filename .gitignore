@@ -1,0 +1,40 @@
+# --- Claude Code: personal/local settings and session data (never commit) ---
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/todos/
+.claude/shell-snapshots/
+.claude/statsig/
+*.jsonl
+
+# --- Credentials and secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+*token*.txt
+
+# --- Temporary files and logs ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+tmp/
+temp/
+logs/
+
+# --- OS / editor clutter ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- Course materials (copyrighted, kept locally only) ---
+l04-summary.pdf
+Multi-Agent-With-Claude.pdf
+USER_MANUAL_slides.html

@@ -1,0 +1,5 @@
+# Normalize line endings so the repo behaves the same on every Windows machine.
+* text=auto
+*.md  text eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
