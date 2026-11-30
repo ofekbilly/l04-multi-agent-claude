@@ -3,7 +3,9 @@
 **Current milestone:** 1 of 7 is complete (project structure and agent roles).
 
 ## Done
-- Git repo initialized on branch `main`. There is no remote yet.
+- Git repo initialized on branch `main` and pushed to the private GitHub repo
+  `ofekbilly/l04-multi-agent-claude`. The partner was invited as a collaborator with
+  write access.
 - `painter/`, `poem/` and `joker/` were created. The repo root is the Master's directory.
 - A `CLAUDE.md` for each agent defines its role, its communication rules, and the
   `TASK` / `RESULT` message protocol.
@@ -25,8 +27,9 @@
    for manual approval. See the README section "How messaging works".
 3. **Session names matter.** Start each session with `claude -n master|painter|poem|joker`
    from its own directory, because the name is the address.
-4. **Git identity is not committed.** Each machine sets its own with `git config user.name`
-   and `git config user.email`.
+4. **Getting started on another machine:** accept the GitHub invite, run
+   `gh repo clone ofekbilly/l04-multi-agent-claude`, then set your own Git identity with
+   `git config user.name` and `git config user.email`. Git identity is not committed.
 5. Course PDFs and slides in the root are git-ignored (copyrighted). Get them from the
    course site.
 
