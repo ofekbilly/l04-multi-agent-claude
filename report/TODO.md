@@ -12,14 +12,19 @@ board was used.
 - [x] QA rounds on the typography test: Detector → Red Team → Fixer → Detector verification → Director gate. B005 (G1 FAIL), then B006 (Q2 FAIL on F-030, Q3 **G1 PASS** at 19:05 UTC, CLS v0.4)
 - [x] Board coordination test with all six academic agents (B005 check-ins K1–K6; usage-limit recovery of F1)
 
-## M10 – wave 1
-- [ ] fixer: fill the root-cause and action sections of F-035 and F-036 (fixed before they were recorded, Q3)
-- [ ] fixer: F-037 (sample diagram colours, FIGURE-SRC) and F-038 (code continuation indent, CLS); detector verifies
-- [ ] detector: register rows F-035 to F-038 record local time in the UTC column; correct them through the register
-- [ ] writer: three-step verification of candidate sources for ch1–ch3; record `verified:` notes in `references.bib`
-- [ ] writer: ch1 Introduction (3 pp.), ch2 Problem and objectives (4 pp.)
-- [ ] publisher: `fig_leadtime` (Python, SYNTHETIC), ch1 funnel and ch2 chain (TikZ), ch2 requirements table support
-- [ ] detector/fixer: QA round on ch1–2; redteam: RT on ch1–2; director: gates
+## M10 – wave 1 (board B007, done)
+- [x] Carried M9 items: F-035, F-036 sections; F-037, F-038 fixed and verified; UTC labels in F-035 to F-038 corrected
+- [x] writer: 19 sources considered, 14 verified (`research/sources.md`), IEEE entries in `references.bib`; flagship candidate Du et al. 2024
+- [x] writer: ch1 Introduction (about 3.2 pp.), ch2 Problem and objectives (about 3.7 pp.)
+- [x] publisher: `sentinel_assumptions.py`, Figure 1.1 concept, Figure 2.1 reactive to proactive, Figure 2.2 lead-time gap (Python, SYNTHETIC)
+- [x] QA: D1, R1, T1, F1, V1; gates G2, G3, G4 PASS for ch1–ch2; PRD v1.2 (F-046, F-047)
+
+## M11 – carried from M10
+- [ ] F-055 writer: backfill the supporting-text column of `research/sources.md`
+- [ ] F-056 writer: sources on limitations (automation bias, debate failure modes)
+- [ ] F-057 ONE-PLACE: ch1 line 24 claim beyond the Flyvbjerg 2006 abstract
+- [ ] F-058 CLS: letter-spaced DOI in a bibliography entry
+- [ ] writer: read the Du et al. 2024 full text (open access) before the flagship analysis; find a verified source on predictive analytics in project management
 
 ## M11 – wave 2
 - [ ] writer: ch3 Literature (9 pp.), ch4 Market (6 pp.)

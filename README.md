@@ -11,7 +11,15 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: report production, milestone 9 of 14 done.**
+> **Status: report production, milestone 10 of 14 done.**
+> - **Milestone 10:**
+>   - 14 verified sources (19 considered);
+>   - **chapters 1 and 2 written** (about 7 pages of Hebrew prose, 3 original figures, 2 tables);
+>   - an independent detector and red-team QA round;
+>   - gates G2, G3 and G4 **PASS**.
+>
+>   Intermediate PDF: [`report/intermediate/`](report/intermediate/README.md).
+>   Account: [`docs/chapter-wave-1-report.md`](docs/chapter-wave-1-report.md).
 > - **Infrastructure (milestones 1–7):** complete, verified on two computers.
 > - **Milestone 8:** requirements analysis, expert committee (B004) and the PRD for **Project
 >   Sentinel**.
@@ -22,7 +30,7 @@ deliberately **not** used as a substitute for separate sessions.
 >   - Python 3.12 for the graphs;
 >   - a real Detector → Fixer → verification workflow: **38 findings, 36 verified**;
 >   - **gate G1 PASS** after three QA rounds.
-> - **Automated tests:** 115 + 107 passing.
+> - **Automated tests:** 116 + 107 = 223 passing (milestone 10).
 > - **Next:** chapter production (milestones 10–14), see [`report/PLAN.md`](report/PLAN.md).
 
 ## Academic production team (milestone 9)
@@ -49,6 +57,10 @@ deliberately **not** used as a substitute for separate sessions.
 | Typography test (CLS v0.4): Hebrew with English terms, numbers, currency, a Slate assumption box and lists | Table (caption above, status cue) and a Python graph labelled SYNTHETIC |
 |---|---|
 | ![Mixed Hebrew-English page](docs/screenshots/typography-v04-mixed-text.png) | ![Table and graph page](docs/screenshots/typography-v04-table-graph.png) |
+
+| Report, chapter 1 (milestone 10): concept figure 1.1 with Hebrew prose and IEEE citations | Report, chapter 2: objectives and requirements tables |
+|---|---|
+| ![Chapter 1 with figure 1.1](docs/screenshots/report-M10-fig1-1.png) | ![Requirements table](docs/screenshots/report-M10-requirements-table.png) |
 
 ![Board B006: QA rounds Q2 and Q3 and the G1 decision, run by the academic team](docs/screenshots/board-B006-desktop.png)
 
@@ -282,8 +294,9 @@ transcripts are not committed; the exact messages are in
 | Board **B004**: Project Sentinel expert committee | 1 | **7/7**; E1–E3 independent experts, X1–X3 cross red team, C1 chair consolidation through dependencies; every task on attempt 1 |
 | Board **B005**: academic team check-in and QA round Q1 | 1 | 15/15 (one recovery after the Claude usage limit); 6 check-ins; detector found 20 defects; red team "NOT ACCEPTED"; fixer CLS v0.2; G1 **FAIL** (3 new CLS findings) |
 | Board **B006**: QA rounds Q2 and Q3 | 1 | 8/8; CLS v0.3 then v0.4; **G1 PASS** with 2 carried findings; 36 of 38 findings verified |
+| Board **B007**: research and chapter wave 1 | 1 | 12/12 (one recovery after a usage limit); 14 verified sources; ch1 and ch2; red team caught 2 PRD flaws (now PRD v1.2); 54 findings verified; G2, G3, G4 **PASS** |
 
-**Automated: 222 passed, 0 failed** (milestone 9: task board 115, which adds 16 academic-identity and attribution tests and up-to-date checks for the new board pages; renderer 107).
+**Automated: 223 passed, 0 failed** (milestone 10 re-run: task board 116, renderer 107. Milestone 9: task board 115, which adds 16 academic-identity and attribution tests and up-to-date checks for the new board pages; renderer 107).
 - Race tests start 12 real processes released together.
 - Negative controls show that the tests catch the defects they target.
 - Tests are separate from live behavior; untested live paths are listed in the
@@ -351,7 +364,7 @@ All of these are explained in the [review report](docs/infrastructure-review-rep
 | [`academic/planning/`](academic/planning/README.md) | Milestone 8: requirements analysis, traceability matrix, committee reports and consolidation, PRD, production plan |
 | [`docs/academic-team-report.md`](docs/academic-team-report.md) | Milestone 9: professional team, LaTeX foundation, QA rounds Q1–Q3, gate G1, the usage-limit interruption and recovery |
 | [`report/`](report/README.md) | The LaTeX report project: PRD, PLAN, TODO, SKILLS, `sentinel.cls`, chapters, figures, tools, QA register |
-| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–41, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–16`). Required by the course |
+| [`prompts/`](prompts/README.md) | **Every user prompt, verbatim** (01–42, in chronological order, both computers) and the exact inter-agent messages and board commands (`agent-communication/01–17`). Required by the course |
 
 ## Repository layout
 ```
@@ -380,7 +393,7 @@ team/<role>/  report/                                  academic team (M9) and th
 | 7 | Independent red-team review, corrections, live regression, final documentation | ✅ |
 | 8 | Assignment 02 requirements, expert committee (B004), Project Sentinel PRD, production plan | ✅ |
 | 9 | Professional academic team, 15 Skills, `report/` foundation, `sentinel.cls` v0.4, Python, QA workflow, gate G1 PASS | ✅ |
-| 10 | Chapter wave 1: sources, ch1–ch2 and their figures, QA | ⬜ |
+| 10 | Research foundation (14 verified sources), ch1–ch2, figures 1.1, 2.1, 2.2, QA, gates G2–G4 PASS | ✅ |
 | 11–12 | Chapters, Python graphs, TikZ illustrations | ⬜ |
 | 13 | Full QA, red team, incident investigations | ⬜ |
 | 14 | Final PDF, README evidence, reproducibility, submission | ⬜ |

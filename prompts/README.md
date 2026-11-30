@@ -5,16 +5,17 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **41 user inputs:** 23 typed or pasted prompts (one of them typed mid-turn) and 18 answers
+- **42 user inputs:** 24 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
   - 01–16 come from the first computer (milestones 1–4).
   - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
     27–32 milestone 7.
   - 33–38 come from the first computer again (milestone 8: requirements, expert committee, PRD).
   - 39–41 come from the first computer (milestone 9: professional academic team, LaTeX foundation, recovery after the usage limit).
-- **276 inter-agent messages, 203 commands run by the agents** (`Task-Board.ps1`, `Render-Round.ps1` and, from
+  - 42 comes from the first computer (milestone 10: research foundation, ch1 and ch2).
+- **307 inter-agent messages, 275 commands run by the agents** (`Task-Board.ps1`, `Render-Round.ps1` and, from
   milestone 9, the report tools), **and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
-  (logs 01–16).
+  (logs 01–17).
 
 All times are UTC on 2026-11-30.
 
@@ -85,6 +86,7 @@ All times are UTC on 2026-11-30.
 | 39 | [39-milestone9-academic-team-latex.md](39-milestone9-academic-team-latex.md) | 16:43:49 | 9 | Prompt | Milestone 9 specification: professional academic agent team, Skill-based QA workflow, LaTeX foundation, visual identity, Python, 35–40 page target |
 | 40 | [40-answer-academic-agents-ready.md](40-answer-academic-agents-ready.md) | 17:09:02 | 9 | Prompt | Launcher step: the six academic agents are running; proceed with the coordination test, the QA workflow and gate G1 |
 | 41 | [41-recovery-after-usage-limit.md](41-recovery-after-usage-limit.md) | 18:26:06 | 9 | Prompt | Recovery after the Claude usage limit: inspect sessions, board and tree; resume without duplicate work |
+| 42 | [42-milestone10-research-chapters-1-2.md](42-milestone10-research-chapters-1-2.md) | 19:11:48 | 10 | Prompt | Milestone 10 specification: verified research, ch1 and ch2, figures, independent QA, intermediate PDF |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -108,6 +110,7 @@ Each file lists the messages in send order.
 | [14-committee-B004.md](agent-communication/14-committee-B004.md) | 8 | **Project Sentinel expert committee** on board B004: operator request, 3 BOARD-OPEN, re-opens, reports and the chair's consolidation, plus all 38 `Task-Board.ps1` commands of the four agents (claims, `show` reads, heredoc submissions) | 12 + 38 commands |
 | [15-academic-team-B005.md](agent-communication/15-academic-team-B005.md) | 9 | **Academic team** coordination test and QA round Q1 on board B005: check-ins, detection, red team, fix, verification, the usage-limit interruption and recovery, gate G1 (FAIL), plus all agent board and report-tool commands | 29 + 72 commands |
 | [16-academic-team-B006.md](agent-communication/16-academic-team-B006.md) | 9 | QA rounds Q2 and Q3 on board B006 and the G1 re-decision (final **PASS**), with all agent commands | 17 + 37 commands |
+| [17-academic-team-B007.md](agent-communication/17-academic-team-B007.md) | 10 | Research and chapter wave 1 on board B007: permission probe, research, figures, ch1 and ch2, detection, red team, triage, fixes, verification, gates, and the second usage-limit recovery | 31 + 72 commands |
 
 ## Skills (the prompts that agents execute)
 All three skills are tracked by Git. They are the reusable instructions the `master` session
@@ -172,10 +175,14 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
     `SendMessage` in the window reports delivered.
   - The startup prompts of the six academic agents come from `Start-Agents.ps1 -Team academic`. They
     ask each agent to repeat its Responsibility line, which the transcripts confirm.
+- **First computer, milestone 10:** a second Claude usage limit interrupted the writer during task W2 on
+  board B007 (claimed 19:24 UTC). After the reset, the director recovered W2 at 23:21 UTC, and the writer completed
+  its saved draft at 23:22. There was no user prompt for this recovery. Log 17 shows the gap, and all
+  messages in it were delivered.
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number (next: `42-<short-description>.md`) with the same header table
+1. Create the next number (next: `43-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).

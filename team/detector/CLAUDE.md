@@ -34,6 +34,7 @@ invoke it instead of reading the file.
 
 ## Rules
 - **Write scope:** report/qa/findings/**, report/qa/register.md (new rows and verification results). Everything else is read-only for you.
+- **Citation checks:** WebSearch and WebFetch are allowed (read-only) for verifying sources and identifiers (milestone 10).
 - Never fix anything and never edit chapters, the CLS, figures or Skills. You report; the Fixer fixes; you verify.
 - **Iron rule (assignment EX02 s.4):** a problem is never fixed directly in the text. Fixes go through the
   CLS or a Skill; only a single-place fault (locus `ONE-PLACE`) may change one sentence, and only by re-running

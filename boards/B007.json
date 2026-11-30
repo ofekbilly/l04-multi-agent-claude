@@ -1,0 +1,528 @@
+{
+    "schema":  1,
+    "board":  "B007",
+    "title":  "Sentinel M10 - research and chapter wave 1",
+    "created":  "2026-11-30 19:14:03 UTC",
+    "updated":  "2026-11-30 23:47:44 UTC",
+    "tasks":  [
+                  {
+                      "id":  "C1",
+                      "description":  "CARRIED M9 ITEMS. Fix F-037 by giving the sample diagram the approved colours through its figure source, and fix F-038 by indenting continuation lines of wrapped code through sentinel.cls, as v0.5 with a changelog line. For F-035 and F-036, fill root cause, why previous checks missed it, corrective action and preventive action, using only evidence in the finding files, the CLS changelog and the B006 board history; write unknown where the evidence is missing. Set the register status fixed for F-037 and F-038. Do not rerun the full typography stress process; one build of typography-test and a look at the affected pages is enough.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Carried M9 items done.\nF-037 fixed through the figure source sample_architecture.tex only: Monitor agents node teal with a new monitor style, human-approval node navy, violet kept only on the Forecaster. Register fixed, verification pending.\nF-038 fixed in sentinel.cls v0.5 with a changelog line: every code continuation starts with a fixed 2em space and a Slate arrow through postbreak, and breakindent is 0. Listings\u0027 hanging indent was lost on some wraps under RTL; the exact cause is unknown, stated in the finding. Register fixed, verification pending.\nF-035 and F-036: root cause, why missed, corrective and preventive action filled from the finding evidence, the CLS 0.4 changelog and the B006 F3 result. Unknown parts are marked unknown. Register rows unchanged, already verified.\nRules added to the report-publisher Skill: inline marks as one LTR unit; code wraps via postbreak.\nOne build of typography-test on v0.5: 14 pages, 0 missing glyphs, 0 overfull, 0 undefined, biber clean. Pages 8 and 10 checked.\nAttention: the same build reports 2 errors, G2 fails, in the publisher\u0027s new figures/tikz/ch2_reactive_to_proactive.tex lines 33 and 43. The node style named mark clashes with the TikZ key mark, which requires a value. This is outside my scope and not caused by v0.5 - for the publisher. Observation: in figure 2.2 the red-team node and revise arrow use BreachRed; the director may check this against the colour rule.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:20 UTC",
+                      "claimed":  "2026-11-30 19:14:43 UTC",
+                      "finished":  "2026-11-30 19:19:20 UTC"
+                  },
+                  {
+                      "id":  "Z1",
+                      "description":  "CARRIED VERIFY. Verify F-037 and F-038. In register rows F-035 to F-038, timestamps labelled UTC were written in local time UTC+2: correct each time to UTC and keep the original in the same cell, as for example 19:00 UTC, recorded as 21:00 local. Change nothing else.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "C1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Z1 carried verify done. I built typography-test once on CLS v0.5: 14 pages, 0 errors, 0 missing glyphs, 0 overfull, 0 undefined, biber 0, exit 0. The two errors reported in C1 are gone. I read pages 8 and 10 at 150 dpi.\nF-037 PASS: on page 8, figure 2.2, Monitor agents is teal, human approval is navy, and violet is left only on Forecaster.\nF-038 PASS: on page 10, both continuations of the 141-character line and every step-line wrap start with the same 2em indent and a Slate arrow.\nEach finding file has a Verification section appended.\nRegister rows changed: F-035 to F-038 only. In all four, the Detected time reads 2026-11-30 19:00 UTC, recorded as 21:00 local. In F-035 and F-036, the same correction is in the Verified cell. For F-037 and F-038, status is now verified and the Verified cell reads 19:20 UTC detector PASS. Nothing else was changed.\nNote on the times, from the board history: V4 ran from 19:01 to 19:04 UTC, so 19:00 UTC is right to within minutes. My earlier stamps were estimates, not true UTC, and they are not a uniform plus-2 shift. D1 at 17:20 was correct. The T1 rows F-019 to F-023 say 17:35; the true time is 17:21. The V1 rows and verifications say 18:45; true 18:28 to 18:31. V2 says 19:00; true 18:32 to 18:35. V3 says 19:40; true 18:47 to 18:50. T2 says 20:00; true 18:53 to 18:54. The finding files carry the same times. Per the task I left them unchanged; they can be corrected on request.\nObservation for D1, not yet recorded: in the new figure 2.3 on page 8, the edge labels action and verdict overlap box frames, and the red-team node is teal, against the colour rule.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:20 UTC",
+                      "claimed":  "2026-11-30 19:19:35 UTC",
+                      "finished":  "2026-11-30 19:21:17 UTC"
+                  },
+                  {
+                      "id":  "S1",
+                      "description":  "RESEARCH FOUNDATION with the Research section of the report-writer Skill. Find and verify about 12 to 18 sources covering project risk management, project failure and early-warning indicators, predictive analytics in project management, earned value management, AI-assisted organisational decision-making, LLM-based multi-agent systems, and human oversight with responsible AI governance. Prefer peer-reviewed work, official standards and institutional publications. Record every source in ../../report/research/sources.md with the three verification steps, and add only the verified ones to ../../report/references.bib in IEEE form. Name a flagship paper candidate with the three BOOK 5.2 criteria. Never invent titles, DOIs, numbers or quotations, and never claim full-text reading when only an abstract was available.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "S1 done. Register report/research/sources.md: 19 sources considered, 14 verified, 5 rejected, each with the three steps recorded.\nVerified and added to report/references.bib in IEEE form, note verified 2026-11-30 writer S-xx read abstract: flyvbjerg2014megaprojects, flyvbjerg2006nobel, williams2012earlywarning, vanhoucke2007evm, guo2024llmmas, wu2023autogen [arXiv preprint, labelled], du2024debate, park2023generative, perez2022redteaming, shrestha2019orgdecision, nist2023airmf, iso2023iso42001, parasuraman2000automation, shneiderman2020hcai.\nRejected: S-04 Lipke 2009 and S-06 Wauters-Vanhoucke 2016 - abstract not accessible, Elsevier 403; S-17 EU AI Act - official EUR-Lex text not reachable, mirror only; S-18 PMBOK 7 - no publisher page, so pmi2021pmbok stays TO-VERIFY; S-19 PMI Pulse 2021 - no primary page readable, so the ch1 gap stays qualitative in an assumption box per PRD s.2.\nRead level: abstracts or summary pages only, plus the NIST title pages; no full text claimed.\nCoverage gap: predictive analytics specific to PM has no verified source; S-04 and S-06 need library access.\nFlagship proposal: S-09 Du et al. 2024, ICML multiagent debate - top-tier venue, 2024, and directly tied to H3, the red-team challenge. S-03 Williams et al. 2012 is the problem-side anchor. The full text is open access on PMLR and must be read before ch3 analyses the flagship; the director decides.\nBuild of typography-test is CLEAN, G2 passes with the updated bib.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:21 UTC",
+                      "claimed":  "2026-11-30 19:14:42 UTC",
+                      "finished":  "2026-11-30 19:20:29 UTC"
+                  },
+                  {
+                      "id":  "P1",
+                      "description":  "FIGURES FOR CH1 AND CH2 with the report-publisher Skill. Create ../../report/figures/src/sentinel_assumptions.py holding every synthetic value from PRD sections 2 and 4, labelled SYNTHETIC, and use only those values. Deliver: figures/tikz/ch1_sentinel_concept.tex, an original conceptual diagram from scattered project data to early warning, red-team review and human decision; figures/tikz/ch2_reactive_to_proactive.tex, a timeline contrasting late reactive detection with early proactive intervention; and figures/src/ch2_leadtime_gap.py producing figures/out/ch2_leadtime_gap.pdf, a graph of current versus target warning lead time over the synthetic portfolio, labelled SYNTHETIC. Write a short note ../../report/figures/FIGURES-ch1-ch2.md listing each figure file, its intended label, the numbers it shows and a one-line suggested Hebrew caption, so the writer can reference them. Build typography-test once to check that the new figure files compile in the class.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "DONE. New files under report/figures: src/sentinel_assumptions.py - all PRD s.2 and s.4 SYNTHETIC values, single source; tikz/ch1_sentinel_concept.tex - label fig:ch1-concept, 5 scattered sources to monitor agents to WARNING to red-team agent to human decision, with a loop back for approved action; tikz/ch2_reactive_to_proactive.tex - label fig:ch2-reactive-proactive, timeline 1 week late warning vs at least 4 weeks early warning; src/ch2_leadtime_gap.py to out/ch2_leadtime_gap.pdf - label fig:ch2-leadtime-gap, 120 projects, median 1 wk vs target at least 4 wk, gap 3 wk, SYNTHETIC stamp. Note for writer: figures/FIGURES-ch1-ch2.md with labels, numbers and Hebrew captions. Colours: navy structure, teal intelligence, amber warnings only with a triangle cue, slate neutral; all figures under 12.5 cm. Added section 2.4 to tests/typography-test.tex as the compile check. Build typography-test: exit 0, CLEAN, G2 passes, 14 pages, 0 errors, 0 overfull. Page images 8-9 checked at 130 dpi; label overlaps and swapped graph rows fixed before the final build. sentinel.cls not touched.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:21 UTC",
+                      "claimed":  "2026-11-30 19:14:42 UTC",
+                      "finished":  "2026-11-30 19:21:20 UTC"
+                  },
+                  {
+                      "id":  "W1",
+                      "description":  "CHAPTER 1 INTRODUCTION in ../../report/chapters/ch1-introduction.tex with the report-writer Skill, about 3 pages of Hebrew academic prose: technological and organisational background, why proactive risk management matters, the limits of reactive practice, motivation, the vision and intended contribution of Project Sentinel, and the structure of the report. Include ch1_sentinel_concept with a label and an explaining sentence. Cite only verified sources. Clearly separate verified research, proposed capabilities, design assumptions, synthetic illustration and future validation targets; Sentinel is not implemented. Build main and fix your own compile errors.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "S1",
+                                         "P1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "W1 done: report/chapters/ch1-introduction.tex, about 3.3 pages, main.pdf pages 8 to 11. The skeleton sections are kept, plus subsection 1.2.1 on the vision and intended contribution of Sentinel.\nContent: background on megaproject overruns and forecast inaccuracy, the shift in organisational AI decision structures, LLM multi-agent systems, the PMO context with five signal areas, the EVM limit, and the vision with three evidence-backed design pillars - inter-agent critique, human control, governance. Also: an insight box stating Sentinel is not implemented, the late-detection motivation, an assumption box saying the industry gap is qualitative since S-19 was rejected, predictive analytics framed as a future validation target with no claims, a five-category claim taxonomy, and the report map.\nFigure fig:ch1-concept is included with the P1 caption and referenced and explained before it. No numbers are shown other than the cited Flyvbjerg 2014 abstract values 6 to 9 trillion USD and 8 percent of world GDP.\nCitations, all verified and abstract-level only: flyvbjerg2014megaprojects, flyvbjerg2006nobel, shrestha2019orgdecision, guo2024llmmas, wu2023autogen [labelled preprint], vanhoucke2007evm, du2024debate [abstract only per director], perez2022redteaming, parasuraman2000automation, shneiderman2020hcai, nist2023airmf, iso2023iso42001, williams2012earlywarning. pmi2021pmbok is not cited.\nOpen TO-VERIFY: none in ch1. No figures are needed from the Publisher.\nBuild main is CLEAN, G2 passes, 20 pages.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:22 UTC",
+                      "claimed":  "2026-11-30 19:21:39 UTC",
+                      "finished":  "2026-11-30 19:24:05 UTC"
+                  },
+                  {
+                      "id":  "W2",
+                      "description":  "CHAPTER 2 PROBLEM AND OBJECTIVES in ../../report/chapters/ch2-problem.tex, about 4 pages: a precise problem statement, current versus desired state, stakeholders and users, SMART objectives O1 to O6 from the PRD with values identical to sentinel_assumptions.py, a requirements table with ID, requirement, target and verification method in the CLS table style, scope and exclusions, measurable success and acceptance criteria, and explicit assumptions and limitations in assumption boxes. Include ch2_reactive_to_proactive and ch2_leadtime_gap. Report the page count of ch1 and ch2 from the build in your result.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "W1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "W2 done, continued from the existing draft in report/chapters/ch2-problem.tex. All skeleton sections are kept, with subsections 2.5.1 on scope and limitations and 2.5.2 on success and acceptance criteria.\nContent: a problem statement on late detection, explicitly not a missing AI agent, backed by williams2012earlywarning and vanhoucke2007evm at abstract level; current versus desired state with fig:ch2-reactive-proactive; the quantified gap on the synthetic portfolio with fig:ch2-leadtime-gap; an assumption box saying the gap values are SYNTHETIC; stakeholders and users; the research question in a definition box; tab:ch2-objectives with O1 to O6; tab:ch2-requirements with REQ-01 to REQ-09, each with ID, requirement, target, verification and source objective, in the CLS table style; scope and exclusions per PRD s.5; three measurable acceptance criteria; an assumption box on target limits, naming register S-04 and S-06 and calling O2 and O3 future validation targets.\nEvery number is identical to sentinel_assumptions.py: 120, 1, 4, 3, 80, 60, 10, 50, 100, 100, 6, 2, 12. All are labelled SYNTHETIC in the captions and text. pmi2021pmbok is not cited.\nPage counts in main.pdf: ch1 is pages 8 to 11, about 3.2 pages of content. ch2 is pages 12 to 15, about 3.7 pages.\nBuild main is CLEAN, G2 passes, 23 pages. Along the way I fixed my own overfull box in the requirements table by narrowing a column.\nNote for the Publisher: justified p-columns in tables stretch word spacing on short wrapped lines. A ragged p-column style in the CLS would fix this for every table.\nOpen TO-VERIFY: none in ch1 or ch2.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:22 UTC",
+                      "claimed":  "2026-11-30 23:21:52 UTC",
+                      "finished":  "2026-11-30 23:22:48 UTC"
+                  },
+                  {
+                      "id":  "D1",
+                      "description":  "DETECTION on target main for ch1 and ch2: build, scan, render and inspect the ch1 and ch2 pages and the bibliography. Check BiDi, numbering, captions, tables, figures, citations against sources.md, consistency of the numbers in text, tables, captions and sentinel_assumptions.py, third person, labelling of synthetic data, and any claim presented as a demonstrated result. Record real defects as findings.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "W2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "D1 detection on main done. Build: 23 pages, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber 0, exit 0. qa-scan with all families gave 0 candidates. I read ch1 on pages 8 to 11, ch2 on pages 12 to 15, and the bibliography on pages 22 to 23 at 150 dpi.\nDirector points. 1: figures 1.1, 2.1 and 2.2 in the current build have no label overlaps; the action and verdict labels are gone and the red-team node is dashed navy, so it passes. One colour point remains, F-045. 2: Flyvbjerg 6 to 9 trillion USD and 8 percent of world GDP match the Crossref abstract word for word: US-dollar 6 to 9 trillion annually, or 8 percent of total global GDP. The iron law wording matches too. sources.md records only that the abstract was read, not its text, so I fetched the abstracts from Crossref and OpenAlex. 3: all 13 citations are within abstract level - Williams, Shrestha, Parasuraman, Shneiderman and Flyvbjerg 2006 were checked against the abstract text, du2024debate claims only what its abstract states - except F-044. 4: confirmed as F-040.\nNumbers in text, tables, captions and figures match sentinel_assumptions.py: 120, 1, 4, 3, 80, 60, 10, 50, 100, 100, 6, 2, 12. Synthetic labelling is present in all captions and in two assumption boxes. No claim is presented as a demonstrated result.\nNew findings, all open. Major: F-039, CLS, the bibliography prints the internal verified note in all 13 entries, from the Skill\u0027s note field; F-040, CLS, justified p-columns stretch spacing in tables 2.1 and 2.2; F-041, ONE-PLACE, O1 says at least 4 weeks but REQ-01 says a median of at least 4 weeks, and acceptance criterion 1 tests REQ-01. Minor: F-042, SKILL, a Hebrew prefix is joined to an LTR term with no maqaf in 11 places, while the stress page uses a maqaf; F-043, ONE-PLACE, second person in ch2 line 35; F-044, ONE-PLACE, ch1 calls the Vanhoucke abstract\u0027s premise the simulation\u0027s finding; F-045, FIGURE-SRC, the figure 2.1 intervention window is teal, against the F-032 and F-037 colour rule.\nRegister: rows F-039 to F-045 added; no other row changed.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:22 UTC",
+                      "claimed":  "2026-11-30 23:23:14 UTC",
+                      "finished":  "2026-11-30 23:27:41 UTC"
+                  },
+                  {
+                      "id":  "R1",
+                      "description":  "RED TEAM of ch1, ch2 and research/sources.md with the report-redteam Skill: argument, assumptions, methodology, source quality, and overclaiming. Write qa/redteam/RT-B007-R1.md.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+                                         "W2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "NOT ACCEPTED. Wrote report/qa/redteam/RT-B007-R1.md: 2 blocking, 6 major, 2 minor. Abstracts of S-01, S-03, S-05, S-09 re-read independently. BLOCKING content findings: B1 ch2 L13-14 and ch1 L83 state as fact that signals are often detected only after a threshold is crossed - no source supports this frequency, S-19 rejected, S-03 abstract only says professionals are poor at detecting EWS. B2 ch2 L79 backtests O1-O3 on a synthetic portfolio, which is circular, and contradicts L53-54 and L144 that say client data - choose one. MAJOR: ch1 L58 says design rests on verified research - overclaim, S-09 is same-model debate on benchmark tasks, S-11 is offline test generation; S-03 says formal signals lose value with complexity, against Sentinel formal-signal monitoring, not addressed; S-05 background sentence cited as a finding, its earned-schedule result omitted, non sequitur to multi-domain need; research question embeds the AI-agent solution; quantified gap is assumed, 4-week, O2, O3, O6 targets lack rationale and baseline; megaproject figures used for an ordinary portfolio, 6-9T and 8 pct TO-VERIFY in abstract; register lacks per-claim supporting sentence and any contrary-evidence sources. Strengths: SYNTHETIC labelling, single assumptions file matches ch2, not-implemented stance, REQ table.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:23 UTC",
+                      "claimed":  "2026-11-30 23:23:08 UTC",
+                      "finished":  "2026-11-30 23:32:09 UTC"
+                  },
+                  {
+                      "id":  "T1",
+                      "description":  "TRIAGE of RT-B007-R1. Record confirmed blocking and major points as findings, and give rejection reasons for the rest.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "D1",
+                                         "R1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "T1 triage of RT-B007-R1 done. I checked each point against ch1, ch2, the page images, sources.md, the PRD and the abstracts fetched in D1.\nDirector, two points: both red-team blocking points come from the PRD. PRD s.2 words the problem as detected late, often only after a threshold has already been breached, and PRD s.4 prescribes the O1 verification as a backtest on a synthetic portfolio. The writer followed the PRD, so both fixes need your PRD decision first.\nSeverity: I rate B1 and B2 major, not blocking. No mandatory gate is broken: CS-7 needs only an ID, a target and a verification method. Both are fixable by wording or a choice of data source.\nNew findings, all open:\n- F-046 major ONE-PLACE x2, B1: the frequency claim has no source. S-03 says professionals miss early warning signs, but nothing about thresholds or frequency.\n- F-047 major ONE-PLACE, B2: the synthetic backtest is circular, and ch2 line 79 contradicts lines 53-54 and 144 on the data source.\n- F-048 major ONE-PLACE, RT3: the claim that the components rest on verified research overstates the sources.\n- F-049 major SKILL: the report-writer Skill has no rule that a claim must match the read abstract. This is the shared root of F-044, F-046 and F-048.\n- F-050 major ONE-PLACE, RT4: the S-03 limit on formal assessments is not addressed. Nuance: S-03 is about gateway assessments, not data feeds, so this is an argument gap, not a contradiction.\n- F-051 major ONE-PLACE, RT6: the research question embeds AI agents and a review component. Human control may stay as scope.\n- F-052 major ONE-PLACE, RT7: no rationale for the 4-week target, and no baseline for O2 and O3.\n- F-053 minor FIGURE-SRC, RT7: figure 2.1 labels today and signals unread as fact.\n- F-054 minor ONE-PLACE, RT8: megaproject evidence has no bridge to an ordinary portfolio.\n- F-055 major SKILL, RT9a: the register does not record which abstract sentence supports each citation.\n- F-056 minor SKILL, RT9c: the register has no sources on limits such as automation bias and debate failure modes; this is TO-VERIFY research before ch3.\nMerged: RT5 into F-044. I added the non sequitur in ch1 lines 42-43 and ch2 lines 19-21 and raised F-044 to major.\nRejected:\n- RT8, Flyvbjerg 6 to 9 trillion and 8 percent as TO-VERIFY. The Crossref abstract of DOI 10.1002/pmj.21409 reads: total global megaproject spending is assessed, at US-dollar 6 to 9 trillion annually, or 8 percent of total global GDP. The values are confirmed word for word.\n- RT8, emerging and costly field said to be uncited. The same abstract says an emerging and hugely costly field of study, and the paragraph cites S-01.\n- RT7, section title. PRD s.2 allows the gap as synthetic values with an assumption box.\n- RT7, O6 6 hours now. The table caption labels the values as synthetic.\n- RT9b, mixed abstract sources. The register explains the publisher 403s, and registry abstracts come from the publishers.\n- RT9d, flagship criterion. That is a director decision, and the register keeps it conditional.\nMinor RT10 points were not triaged; the reader line comes from PRD s.3.\nRegister: I added rows F-046 to F-056, and in row F-044 I changed only the severity and the short description. Nothing else was changed.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:23 UTC",
+                      "claimed":  "2026-11-30 23:32:26 UTC",
+                      "finished":  "2026-11-30 23:34:45 UTC"
+                  },
+                  {
+                      "id":  "F1",
+                      "description":  "FIX ROUND on the wave 1 findings through their locus. Content faults in one sentence are ONE-PLACE fixes by re-running the report-writer Skill; a repeated content fault means updating the report-writer Skill first. Rebuild main.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "T1",
+                                         "C1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Wave 1 fix round done. 16 findings fixed, verification pending; F-055 and F-056 left open with a Fixer note per Director decision 5.\nOrder per decision 4: SKILL first. report-writer Skill: a new subsection Claim must match the read evidence for F-049 - the source\u0027s own verb, frequency, causal and transfer claims need a stating source or become assumption or hypothesis, transfer limit, no conclusions from background, visible claim class. Also a prefix maqaf rule for F-042, a Supporting text register column for the F-055 rule part, and the note-order rule for F-039.\nCLS v0.6 with a changelog line: F-039, a biber source map strips verified: and TO-VERIFY: metadata from note - the preprint label stays, 0 metadata in the PDF. F-040, paragraph cells in table floats are ragged, flush right under RTL; stress case table added to typography-test.\nFigure source ch2_reactive_to_proactive.tex: F-045 intervention window navy; F-053 lane labelled assumed and signals label softened.\nONE-PLACE via the report-writer rules:\nF-041 REQ-01 at least 4 weeks;\nF-042 all 11 prefixes, a chapter scan finds 0 left;\nF-043 third-person cross-reference;\nF-044 Vanhoucke premise with מציינים plus a labelled design assumption, ch1 and ch2;\nF-046 per decision 1, no frequency word, late detection as a design problem and assumption, S-03 cited for difficulty detecting EWS;\nF-047 per decision 2, synthetic portfolio is illustration and dry run only, validation future on anonymised historical data, lines 53-54, 79, 144 and acceptance criterion 1 consistent;\nF-048 draws inspiration plus transfer hypothesis, S-09 benchmark clause;\nF-050 paragraph on the S-03 formal-assessment limit, open question for ch3;\nF-051 research question at problem level, human approval kept as scope;\nF-052 O1 rationale and EVM baselines for O2 and O3;\nF-054 megaproject transfer limit.\nBuild main: 23 pages, 0 errors, 0 missing glyphs, 0 overfull, biber clean, exit 0. Read ch1 pages 8-11, ch2 pages 12-15 and the bibliography pages 22-23. typography-test is also clean.\nObservation for the Detector, not fixed because not recorded: ch1 s.1.1 הממצא מלמד ש... after Flyvbjerg 2006 is a conclusion of the F-049 kind.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:24 UTC",
+                      "claimed":  "2026-11-30 23:35:14 UTC",
+                      "finished":  "2026-11-30 23:43:15 UTC"
+                  },
+                  {
+                      "id":  "V1",
+                      "description":  "VERIFY the wave 1 fixes, rebuild main, and record any regression.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V1 verify of wave 1 done on CLS v0.6 and PRD v1.2. main: 23 pages, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber 0, exit 0, so G2 is clean. qa-scan with all families gave 0 candidates for typeset, bidi and img, so the G2, G3 and G4 families have no regression. typography-test: 14 pages, clean. I re-read ch1 and ch2 in source and on the page images at 150 dpi, plus the bibliography on pages 22 to 23 and typography-test page 7.\nPASS for all 16: F-039 to F-054. pdftotext finds 0 verified, read or TO-VERIFY strings in main.pdf, and the preprint label stays. Tables 2.1, 2.2 and the tab:pcol stress case are ragged. REQ-01 now says at least 4 weeks. A prefix scan finds 0 left. The ch2 cross-reference is third person. Vanhoucke is cited as a premise, and the inference is labelled an assumption. In figure 2.1 the window is grey and the lane is labelled assumed. The late-detection problem is now an assumption with no frequency word. Synthetic data is used for illustration and a dry run only, and validation is on anonymised historical data, consistent in four places. ch1 says the components draw inspiration, with the S-09 benchmark clause. The Skill has the claim-match rule. The S-03 limit paragraph is present. The research question is at problem level. O1 has a rationale, and O2 and O3 have EVM baselines. The megaproject transfer limit is stated. The register shows these 16 as verified.\nPoint 2 confirmed as F-057, minor, ONE-PLACE: ch1 line 24 says the finding teaches that the problem is not only execution but also how the organisation forecasts and interprets risk. The Crossref abstract supports only that inaccurate forecasts are a major source of risk. The contrast with execution and the interpretation part go beyond it - the F-049 pattern.\nNew side effect, F-058, minor, CLS: bibliography entry [2] now prints its DOI letter-spaced, 10 . 1177 /, because the shorter justified entry stretches at the URL break.\nPoint 3: no claim presents synthetic values as evidence. Every synthetic value is labelled, and the current-state values in ch2 lines 25-27 are followed at once by all values in the figure are synthetic.\nF-055 and F-056 stay open per the director\u0027s decision.\nRegister: F-039 to F-054 set to verified; F-057 and F-058 added. Nothing else was changed.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:24 UTC",
+                      "claimed":  "2026-11-30 23:43:38 UTC",
+                      "finished":  "2026-11-30 23:46:53 UTC"
+                  },
+                  {
+                      "id":  "G1",
+                      "description":  "GATE decisions for wave 1 with qa-super on target main for ch1 and ch2: G2 build, G3 BiDi, G4 figures, and the BOOK p.34 checklist items that apply to ch1 and ch2. Append the rows to gates.md.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V1",
+                                         "Z1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Wave 1 gate decisions on main, ch1 and ch2, CLS v0.6, rows in gates.md at 23:47 UTC: G2 Build PASS - 23 pages, all counts 0, biber clean. G3 BiDi PASS - 0 candidates, F-042 verified. G4 Figures PASS - caption, reference and explanation for all 3 figures, regenerated from source, palette hex identical in CLS and Python. BOOK p.34 items for ch1 and ch2: items 2, 6 and 7 yes; items 4 and 5 not applicable; items 1 and 3 not assessed, TO-VERIFY. Carried open, none blocking: F-055 major, F-056, F-057, F-058 minor.",
+                      "error":  "",
+                      "created":  "2026-11-30 19:14:25 UTC",
+                      "claimed":  "2026-11-30 23:47:31 UTC",
+                      "finished":  "2026-11-30 23:47:44 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-11-30 19:14:03 UTC",
+                        "agent":  "director",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "Sentinel M10 - research and chapter wave 1"
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:20 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "C1",
+                        "detail":  "CARRIED M9 ITEMS. Fix F-037 by giving the sample diagram the approved colours through its figure source, and fix F-038 by indenting continuation lines of wrapped code through sentinel.cls, as v0.5 with a changelog line. For F-035 and F-036, fill root cause, why previous checks missed it, corrective action and preventive action, using only evidence in the finding files, the CLS changelog and the B006 board history; write unknown where the evidence is missing. Set the register status fixed for F-037 and F-038. Do not rerun the full typography stress process; one build of typography-test and a look at the affected pages is enough."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:20 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "Z1",
+                        "detail":  "CARRIED VERIFY. Verify F-037 and F-038. In register rows F-035 to F-038, timestamps labelled UTC were written in local time UTC+2: correct each time to UTC and keep the original in the same cell, as for example 19:00 UTC, recorded as 21:00 local. Change nothing else."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:21 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "S1",
+                        "detail":  "RESEARCH FOUNDATION with the Research section of the report-writer Skill. Find and verify about 12 to 18 sources covering project risk management, project failure and early-warning indicators, predictive analytics in project management, earned value management, AI-assisted organisational decision-making, LLM-based multi-agent systems, and human oversight with responsible AI governance. Prefer peer-reviewed work, official standards and institutional publications. Record every source in ../../report/research/sources.md with the three verification steps, and add only the verified ones to ../../report/references.bib in IEEE form. Name a flagship paper candidate with the three BOOK 5.2 criteria. Never invent titles, DOIs, numbers or quotations, and never claim full-text reading when only an abstract was available."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:21 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P1",
+                        "detail":  "FIGURES FOR CH1 AND CH2 with the report-publisher Skill. Create ../../report/figures/src/sentinel_assumptions.py holding every synthetic value from PRD sections 2 and 4, labelled SYNTHETIC, and use only those values. Deliver: figures/tikz/ch1_sentinel_concept.tex, an original conceptual diagram from scattered project data to early warning, red-team review and human decision; figures/tikz/ch2_reactive_to_proactive.tex, a timeline contrasting late reactive detection with early proactive intervention; and figures/src/ch2_leadtime_gap.py producing figures/out/ch2_leadtime_gap.pdf, a graph of current versus target warning lead time over the synthetic portfolio, labelled SYNTHETIC. Write a short note ../../report/figures/FIGURES-ch1-ch2.md listing each figure file, its intended label, the numbers it shows and a one-line suggested Hebrew caption, so the writer can reference them. Build typography-test once to check that the new figure files compile in the class."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:22 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W1",
+                        "detail":  "CHAPTER 1 INTRODUCTION in ../../report/chapters/ch1-introduction.tex with the report-writer Skill, about 3 pages of Hebrew academic prose: technological and organisational background, why proactive risk management matters, the limits of reactive practice, motivation, the vision and intended contribution of Project Sentinel, and the structure of the report. Include ch1_sentinel_concept with a label and an explaining sentence. Cite only verified sources. Clearly separate verified research, proposed capabilities, design assumptions, synthetic illustration and future validation targets; Sentinel is not implemented. Build main and fix your own compile errors."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:22 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W2",
+                        "detail":  "CHAPTER 2 PROBLEM AND OBJECTIVES in ../../report/chapters/ch2-problem.tex, about 4 pages: a precise problem statement, current versus desired state, stakeholders and users, SMART objectives O1 to O6 from the PRD with values identical to sentinel_assumptions.py, a requirements table with ID, requirement, target and verification method in the CLS table style, scope and exclusions, measurable success and acceptance criteria, and explicit assumptions and limitations in assumption boxes. Include ch2_reactive_to_proactive and ch2_leadtime_gap. Report the page count of ch1 and ch2 from the build in your result."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:22 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "D1",
+                        "detail":  "DETECTION on target main for ch1 and ch2: build, scan, render and inspect the ch1 and ch2 pages and the bibliography. Check BiDi, numbering, captions, tables, figures, citations against sources.md, consistency of the numbers in text, tables, captions and sentinel_assumptions.py, third person, labelling of synthetic data, and any claim presented as a demonstrated result. Record real defects as findings."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:23 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "R1",
+                        "detail":  "RED TEAM of ch1, ch2 and research/sources.md with the report-redteam Skill: argument, assumptions, methodology, source quality, and overclaiming. Write qa/redteam/RT-B007-R1.md."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:23 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "T1",
+                        "detail":  "TRIAGE of RT-B007-R1. Record confirmed blocking and major points as findings, and give rejection reasons for the rest."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:24 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F1",
+                        "detail":  "FIX ROUND on the wave 1 findings through their locus. Content faults in one sentence are ONE-PLACE fixes by re-running the report-writer Skill; a repeated content fault means updating the report-writer Skill first. Rebuild main."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:24 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V1",
+                        "detail":  "VERIFY the wave 1 fixes, rebuild main, and record any regression."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:25 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G1",
+                        "detail":  "GATE decisions for wave 1 with qa-super on target main for ch1 and ch2: G2 build, G3 BiDi, G4 figures, and the BOOK p.34 checklist items that apply to ch1 and ch2. Append the rows to gates.md."
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:42 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "S1",
+                        "detail":  "attempt 1, lease 25cf700d"
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:42 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P1",
+                        "detail":  "attempt 1, lease 3befe7b5"
+                    },
+                    {
+                        "at":  "2026-11-30 19:14:43 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "C1",
+                        "detail":  "attempt 1, lease 00599046"
+                    },
+                    {
+                        "at":  "2026-11-30 19:19:20 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "C1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:19:35 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "Z1",
+                        "detail":  "attempt 1, lease 3639964b"
+                    },
+                    {
+                        "at":  "2026-11-30 19:20:29 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "S1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:21:17 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "Z1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:21:20 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:21:39 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W1",
+                        "detail":  "attempt 1, lease 5a372475"
+                    },
+                    {
+                        "at":  "2026-11-30 19:24:05 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 19:24:07 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W2",
+                        "detail":  "attempt 1, lease 10aa6598"
+                    },
+                    {
+                        "at":  "2026-11-30 23:21:33 UTC",
+                        "agent":  "director",
+                        "action":  "recover",
+                        "task":  "W2",
+                        "detail":  "abandoned by writer; previous owner writer; writer went idle holding W2, likely usage limit interruption"
+                    },
+                    {
+                        "at":  "2026-11-30 23:21:52 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W2",
+                        "detail":  "attempt 2, lease 721517b3"
+                    },
+                    {
+                        "at":  "2026-11-30 23:22:48 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:23:08 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "R1",
+                        "detail":  "attempt 1, lease 03e17d1d"
+                    },
+                    {
+                        "at":  "2026-11-30 23:23:14 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "D1",
+                        "detail":  "attempt 1, lease 6bbfe6eb"
+                    },
+                    {
+                        "at":  "2026-11-30 23:27:41 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "D1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:32:09 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "R1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:32:26 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "T1",
+                        "detail":  "attempt 1, lease 2287c2e3"
+                    },
+                    {
+                        "at":  "2026-11-30 23:34:45 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "T1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:35:14 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 1, lease 5f38d89a"
+                    },
+                    {
+                        "at":  "2026-11-30 23:43:15 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:43:38 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V1",
+                        "detail":  "attempt 1, lease c2475fbb"
+                    },
+                    {
+                        "at":  "2026-11-30 23:46:53 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 23:47:31 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G1",
+                        "detail":  "attempt 1, lease 122c468b"
+                    },
+                    {
+                        "at":  "2026-11-30 23:47:44 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G1",
+                        "detail":  ""
+                    }
+                ]
+}

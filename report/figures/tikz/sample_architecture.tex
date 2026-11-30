@@ -6,13 +6,16 @@
     node distance=6mm and 9mm,
     box/.style={draw=SentinelNavy, fill=white, line width=0.8pt, minimum width=24mm,
                 minimum height=10mm, align=center, rounded corners=1pt},
+    % Colour rule (F-032, F-037): violet only for AI-forecast output, teal only for
+    % monitoring, navy for structure and the human decision.
     ai/.style={box, draw=ForecastViolet, fill=ForecastViolet!8},
+    monitor/.style={box, draw=ClearTeal, fill=ClearTeal!8},
     red/.style={box, draw=BreachRed, fill=BreachRed!6},
-    human/.style={box, draw=ClearTeal, fill=ClearTeal!10, line width=1.1pt},
+    human/.style={box, draw=SentinelNavy, fill=SentinelNavy!6, line width=1.1pt},
     flow/.style={-{Stealth[length=2.2mm]}, SentinelNavy, line width=0.8pt},
     back/.style={-{Stealth[length=2.2mm]}, BreachRed, line width=0.8pt, dashed}]
   \node[box]   (data)  {Project data\\ \footnotesize budget, schedule, procurement};
-  \node[ai, right=of data]  (mon)   {Monitor agents\\ \footnotesize early signals};
+  \node[monitor, right=of data] (mon)   {Monitor agents\\ \footnotesize early signals};
   \node[ai, right=of mon]   (fc)    {Forecaster\\ \footnotesize overrun \& delay};
   \node[red, below=of fc]   (rt)    {Red-team agent\\ \footnotesize challenges};
   \node[human, below=of mon](pm)    {\texthebrew{מנהל הפרויקט}\\ \footnotesize human approval};

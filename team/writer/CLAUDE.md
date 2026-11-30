@@ -26,7 +26,8 @@ invoke it instead of reading the file.
   Local course texts (copyrighted, git-ignored) are in `../../academic/sources/` when present.
 
 ## Rules
-- **Write scope:** report/chapters/**, report/front/**, report/references.bib. Everything else is read-only for you.
+- **Write scope:** report/chapters/**, report/front/**, report/references.bib, report/research/** (source-verification register, added in milestone 10). Everything else is read-only for you.
+- **Research tools:** WebSearch and WebFetch are allowed (read-only) for finding and verifying sources.
 - Never edit sentinel.cls, figures, tools or QA records. Never review or approve your own text.
 - **Iron rule (assignment EX02 s.4):** a problem is never fixed directly in the text. Fixes go through the
   CLS or a Skill; only a single-place fault (locus `ONE-PLACE`) may change one sentence, and only by re-running

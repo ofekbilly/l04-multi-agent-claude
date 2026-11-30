@@ -1,6 +1,6 @@
 # PRD – Project Sentinel preliminary report
 
-**Product Requirements Document for Assignment 02.** Version **1.1** (milestone 9, 2026-11-30). v1.0 was approved in milestone 8. v1.1 revises the page target (§8) and the agent team (§13).
+**Product Requirements Document for Assignment 02.** Version **1.2** (milestone 10). v1.0 was approved in milestone 8; v1.1 (M9) revised the page target (§8) and the team (§13); v1.2 (M10) applies red-team findings F-046 and F-047 to §2 and §4.
 
 | Field | Value |
 |---|---|
@@ -28,14 +28,17 @@ designs it and plans it. It does not build it.
 
 ## 2. Problem definition [E2, C1 X1-F1, X1-F6]
 - **Problem:** project failure signals in budget, schedule, procurement, resources and
-  milestones are **detected late**, often only after a threshold has already been breached.
+  milestones are **detected late**, after a threshold has already been breached. This is the
+  **design premise**: no verified source supports how often it happens, so the report hedges it or
+  states it in an assumption box (v1.2, director decision on F-046, board B007).
   The problem is late detection. It is *not* "the organization has no AI agent"; the BOOK
   forbids a solution dressed up as a problem (BOOK p.11).
 - **Quantified gap (BOOK §4.1 p.9):** current state versus target state.
   - Industry overrun statistics (for example PMI *Pulse of the Profession* or the Standish
     *CHAOS* report) may be quoted **only after the source is opened and verified**. Until then
     the gap is stated qualitatively in an **assumption box** [C1 X1-F1].
-  - SYNTHETIC figures are used **only** for the objectives and the illustrative backtest, and
+  - SYNTHETIC figures are used **only** for the objectives, illustration and a method dry run,
+    never as evidence or validation (v1.2, F-047). They
     are labelled SYNTHETIC in every caption. Example values from E2: a portfolio of 120
     projects, a 1-week median detection lead time today, and a target of at least 4 weeks.
 - **Opening claim of the introduction:** carries a verified source or an assumption box
@@ -53,9 +56,9 @@ and a verification method (BOOK §4.3).
 
 | ID | Objective | Target | Verification (proposed) |
 |---|---|---|---|
-| O1 | Early warning | Lead time ≥ 4 weeks before a threshold breach | Backtest on a synthetic portfolio, implementation week 12 |
-| O2 | Detection quality | Overrun recall ≥ 80%, precision ≥ 60% | Same backtest |
-| O3 | Budget forecast | MAPE ≤ 10% at 50% completion | Same backtest |
+| O1 | Early warning | Lead time ≥ 4 weeks before a threshold breach | Backtest on **anonymised historical project data** in implementation (v1.2, F-047; the synthetic portfolio is only a method dry run, because validating on the data that defined the target would be circular) |
+| O2 | Detection quality | Overrun recall ≥ 80%, precision ≥ 60% | Same historical backtest |
+| O3 | Budget forecast | MAPE ≤ 10% at 50% completion | Same historical backtest |
 | O4 | Challenge | 100% of recommendations carry a red-team verdict and a logged rationale | Audit log |
 | O5 | Human control | 100% of interventions require human approval | Workflow audit |
 | O6 | Efficiency | Weekly portfolio review time reduced from 6 h to 2 h | Pilot time study |

@@ -49,6 +49,9 @@ RTL rules learned from fix round Q1 [CLS 0.2, F-006 to F-023]; every new feature
   status, Sentinel series in figures]. SignalAmber only for risks and warnings [warning status]. Never
   decorative teal or amber: headings, rules, numerals, labels, syntax colouring, objectives and target
   lines use navy, Slate or Rule. Neutral boxes [assumption] are Slate.
+- **Inline marks:** an icon or marker drawn next to a value in running text is built with its value as
+  ONE LTR unit [`\babelsublr`], never as separate tokens [F-036].
+- **Code wraps:** continuation indent comes from `postbreak` [2em plus arrow], not `breakindent` [F-038].
 - **Glyphs:** never rely on a symbol character in David CLM [bullets, arrows]; draw it with TikZ or set it
   in the English font [F-030].
 - **Python figures:** legends outside the plot area [`fig.legend(loc="outside lower center")`] when an

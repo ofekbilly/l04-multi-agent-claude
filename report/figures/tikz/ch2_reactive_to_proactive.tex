@@ -1,0 +1,51 @@
+% Chapter 2 figure: late reactive detection versus early proactive intervention, on one timeline.
+% Intended label: fig:ch2-reactive-proactive.
+% DATA: SYNTHETIC. The only numbers are PRD s.2 / s.4 values, mirrored in
+% figures/src/sentinel_assumptions.py: median lead time today 1 week [CURRENT_MEDIAN_LEAD_WEEKS],
+% target at least 4 weeks [TARGET_MIN_LEAD_WEEKS]. Keep the two in step if the PRD changes.
+% Colour rule [prompt 39, F-032]: navy = structure and axis; teal = system intelligence
+% [the Sentinel lane]; amber = warning markers only, with a second cue [triangle + word];
+% slate = neutral [the reactive lane]; BreachRed = the threshold breach [critical].
+% The intervention window is navy: human-approved action is not monitoring [F-045, as F-037].
+% The reactive lane is a design ASSUMPTION [ch1 assumption box], not an observed fact [F-053].
+% Scale 1.45 cm per week, 6 weeks + lane labels: about 12.2 cm, inside the 12.5 cm cap.
+\begin{sentineldiagram}
+\begin{tikzpicture}[x=1.45cm, y=1cm, font=\sffamily\footnotesize,
+    lane/.style={font=\sffamily\footnotesize\bfseries, anchor=east, align=right},
+    win/.style={line width=0pt, rounded corners=1pt},
+    wmark/.style={fill=SignalAmber, draw=SentinelNavy, line width=0.4pt, regular polygon,
+                 regular polygon sides=3, shape border rotate=180, inner sep=0pt, minimum size=3.2mm}]
+  \def\now{1}\def\target{4}
+  % Axis: weeks before the threshold breach.
+  \draw[SentinelNavy, line width=0.7pt, -{Stealth[length=2mm]}] (-6,0) -- (0.6,0)
+        node[right, font=\sffamily\scriptsize]{time};
+  \foreach \w in {6,...,0} {
+    \draw[SentinelNavy] (-\w,0.08) -- (-\w,-0.08);
+    \node[below, font=\sffamily\scriptsize, text=Slate] at (-\w,-0.08) {\w};
+  }
+  \node[font=\sffamily\scriptsize, text=Slate] at (-3,-0.62) {weeks before threshold breach};
+  % Threshold breach.
+  \draw[BreachRed, line width=1.3pt] (0,-0.15) -- (0,3.25);
+  \node[BreachRed, font=\sffamily\scriptsize\bfseries, align=center] at (0,3.55) {threshold breach};
+
+  % Lane 1: reactive, today.
+  \node[lane, text=Slate] at (-6.05,2.35) {Reactive\\[-1pt]\scriptsize\mdseries assumed};
+  \draw[Rule, line width=0.5pt] (-6,2.35) -- (0,2.35);
+  \fill[win, Slate!35] (-\now,2.1) rectangle (0,2.6);
+  \node[wmark] at (-\now,2.85) {};
+  \node[font=\sffamily\scriptsize, anchor=east] at (-\now-0.12,2.85) {WARNING: late, median \now\ week};
+  \node[font=\sffamily\scriptsize, text=Slate, anchor=east, fill=white, inner sep=1.5pt] at (-\now-0.12,2.35) {assumed: signals spread across separate systems};
+  \node[font=\sffamily\scriptsize, text=Slate, anchor=north] at (-0.5,2.05) {react};
+
+  % Lane 2: proactive, Sentinel target.
+  \node[lane, text=ClearTeal] at (-6.05,1.05) {Proactive\\[-1pt]\scriptsize\mdseries Sentinel};
+  \draw[Rule, line width=0.5pt] (-6,1.05) -- (0,1.05);
+  \fill[win, SentinelNavy!12] (-\target,0.7) rectangle (0,1.4);
+  \draw[ClearTeal, line width=0.8pt] (-6,1.05) -- (-\target,1.05);
+  \node[wmark] at (-\target,1.65) {};
+  \node[font=\sffamily\scriptsize, anchor=west] at (-\target+0.15,1.65) {WARNING: early, $\geq$ \target\ weeks};
+  \node[font=\sffamily\scriptsize, text=ClearTeal, anchor=south] at (-5,1.08) {continuous monitoring};
+  \node[font=\sffamily\scriptsize, text=SentinelNavy, align=center] at (-\target/2,1.05)
+        {evaluate options, red-team review,\\ human-approved intervention};
+\end{tikzpicture}
+\end{sentineldiagram}

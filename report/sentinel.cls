@@ -60,10 +60,20 @@
 %                   F-031 stress cases added to tests/typography-test.tex; pythonbox may break
 %                     across pages and code comments are upright Slate;
 %                     status value and icon form one LTR unit.
+%  0.5  2026-11-30  Milestone 10 carried item, board B007 task C1, fixer:
+%                   F-038 wrapped code lines: every continuation is indented by a
+%                     fixed 2em and starts with a Slate break arrow.
+%  0.6  2026-12-01  Milestone 10 wave 1 fix round, board B007 task F1, fixer:
+%                   F-039 the bibliography never prints the register metadata: a
+%                     biber source map removes everything from 'verified:' or
+%                     'TO-VERIFY:' on in the note field; reader labels before it stay;
+%                   F-040 paragraph cells [p, m, b, X] inside table floats are set
+%                     ragged at the end [flush to the RTL start], so narrow
+%                     columns no longer stretch the word spacing.
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sentinel}[2026/11/30 v0.4 Project Sentinel report class]
-\newcommand*\SentinelClassVersion{0.4}
+\ProvidesClass{sentinel}[2026/12/01 v0.6 Project Sentinel report class]
+\newcommand*\SentinelClassVersion{0.6}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -235,6 +245,13 @@
 \newcommand*\SentinelTableHead{\rowcolor{SentinelNavy}}
 \newcommand*\colhead[1]{\textcolor{white}{\bfseries\sffamily #1}}
 \newcommand*\SentinelZebra{\rowcolors{2}{Paper}{white}}
+% Paragraph cells in tables are ragged at the end [F-040]: justified narrow cells
+% stretched the word spacing. Under the RTL body \raggedright is flush to the
+% start [right] side, measured on the page. Local to table floats; \arraybackslash
+% keeps \\ as the row end.
+\AddToHook{env/table/begin}{%
+  \let\Sentinel@arrayparboxrestore\@arrayparboxrestore
+  \def\@arrayparboxrestore{\Sentinel@arrayparboxrestore\raggedright\arraybackslash}}
 
 % --- Status marks: colour PLUS a shape icon, never colour alone [PRD s.11, F-022]
 % critical = red triangle, warning = amber diamond, on track = teal circle.
@@ -276,6 +293,11 @@
 \RequirePackage{listings}
 \lstdefinestyle{sentinel}{basicstyle=\ttfamily\small,columns=fullflexible,
   keepspaces=true,breaklines=true,breakatwhitespace=false,showstringspaces=false,
+  % Every continuation: fixed 2em indent plus a break arrow, so it never reads as a
+  % new statement [F-038]. The indent is part of postbreak: listings' breakindent
+  % [a hanging indent] was lost on some wraps inside the RTL document.
+  breakindent=0pt,breakautoindent=false,
+  postbreak=\mbox{\hspace*{2em}\textcolor{Slate}{$\hookrightarrow$}\space},
   keywordstyle=\color{SentinelNavy}\bfseries,commentstyle=\color{Slate},% DejaVu Sans Mono has no italic [F-031]
   stringstyle=\color{Slate},numbers=none,frame=none}% no teal syntax colouring [F-032]
 \newtcblisting{pythonbox}[1][]{listing only,listing engine=listings,
@@ -294,6 +316,13 @@
 
 % --- Bibliography: IEEE through biber (EX02 Table 1, BOOK s.17) ------------
 \RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
+% The note field carries the source-register metadata [verified: date, who, S-xx,
+% read: ...]. It is QA data, not part of an IEEE reference, so biber removes it at
+% print time; a reader label written before it [Preprint, not peer-reviewed.] stays,
+% and a note left empty is dropped [F-039].
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{\step[fieldsource=note, match=\regexp{\s*(verified|TO-VERIFY):.*}, replace={}]}%
+  \map{\step[fieldsource=note, match=\regexp{\A\s*\Z}, final]\step[fieldset=note, null]}}}
 \newcommand*\SentinelBibliography{%
   \chapter*{מקורות}\addcontentsline{toc}{chapter}{מקורות}\markboth{מקורות}{}%
   \begin{english}\printbibliography[heading=none]\end{english}}

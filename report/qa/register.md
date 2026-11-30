@@ -39,7 +39,27 @@ Status values: `open` → `fixed` → `verified` (or `rejected`, with a reason i
 | F-032 | 2026-11-30 20:00 | major | content | CLS | decorative teal and amber against approved colour rule; list of uses in finding | verified | fixer, `sentinel.cls` v0.4 + Skill rule | 2026-11-30 21:00 detector PASS |
 | F-033 | 2026-11-30 20:00 | minor | qa-img | FIGURE-SRC | `sample_leadtime.py`: amber used for a design objective | verified | fixer, figure source + Skill rule | 2026-11-30 21:00 detector PASS |
 | F-034 | 2026-11-30 20:00 | minor | qa-BiDi | CLS | watch strip runs left to right, repeats after chapter 5 | verified | fixer, `sentinel.cls` v0.4 + Skill rule | 2026-11-30 21:00 detector PASS |
-| F-035 | 2026-11-30 21:00 | minor | qa-typeset | CLS | italic DejaVu Mono not loaded; comments fell back upright [latent, v0.3] | verified | fixer, `sentinel.cls` v0.4 [F3] | 2026-11-30 21:00 detector PASS |
-| F-036 | 2026-11-30 21:00 | major | qa-BiDi | CLS | status icon detached from value in running text [latent, v0.3] | verified | fixer, `sentinel.cls` v0.4 [F3] | 2026-11-30 21:00 detector PASS |
-| F-037 | 2026-11-30 21:00 | major | qa-img | FIGURE-SRC | `sample_architecture.tex`: monitor node violet, human node teal [colour rule] | open |  |  |
-| F-038 | 2026-11-30 21:00 | minor | qa-code | CLS | wrapped code: first continuation not indented | open |  |  |
+| F-035 | 2026-11-30 19:00 UTC, recorded as 21:00 local | minor | qa-typeset | CLS | italic DejaVu Mono not loaded; comments fell back upright [latent, v0.3] | verified | fixer, `sentinel.cls` v0.4 [F3] | 2026-11-30 19:00 UTC, recorded as 21:00 local; detector PASS |
+| F-036 | 2026-11-30 19:00 UTC, recorded as 21:00 local | major | qa-BiDi | CLS | status icon detached from value in running text [latent, v0.3] | verified | fixer, `sentinel.cls` v0.4 [F3] | 2026-11-30 19:00 UTC, recorded as 21:00 local; detector PASS |
+| F-037 | 2026-11-30 19:00 UTC, recorded as 21:00 local | major | qa-img | FIGURE-SRC | `sample_architecture.tex`: monitor node violet, human node teal [colour rule] | verified | fixer, figure source `sample_architecture.tex` | 2026-11-30 19:20 UTC detector PASS |
+| F-038 | 2026-11-30 19:00 UTC, recorded as 21:00 local | minor | qa-code | CLS | wrapped code: first continuation not indented | verified | fixer, `sentinel.cls` v0.5 | 2026-11-30 19:20 UTC detector PASS |
+| F-039 | 2026-11-30 23:26 UTC | major | qa-typeset | CLS | bibliography prints verification notes in every entry | verified | fixer, `sentinel.cls` v0.6 + Skill rule | 2026-11-30 23:46 UTC detector PASS |
+| F-040 | 2026-11-30 23:26 UTC | major | qa-table | CLS | justified p-columns stretch word spacing in tables | verified | fixer, `sentinel.cls` v0.6 + stress case | 2026-11-30 23:46 UTC detector PASS |
+| F-041 | 2026-11-30 23:26 UTC | major | content | ONE-PLACE | O1 at least 4 weeks vs REQ-01 median 4 weeks | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-042 | 2026-11-30 23:26 UTC | minor | qa-BiDi | SKILL | prefix letter glued to LTR term without maqaf [11 places] | verified | fixer, report-writer Skill + 11 places | 2026-11-30 23:46 UTC detector PASS |
+| F-043 | 2026-11-30 23:26 UTC | minor | content | ONE-PLACE | second-person `ראו` in ch2 | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-044 | 2026-11-30 23:26 UTC | major | content | ONE-PLACE | ch1 states Vanhoucke background as finding; non sequitur in ch1 and ch2 [RT5] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-045 | 2026-11-30 23:26 UTC | minor | qa-img | FIGURE-SRC | fig 2.1 intervention window teal [colour rule] | verified | fixer, figure source | 2026-11-30 23:46 UTC detector PASS |
+| F-046 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | problem stated as frequent fact without source [RT1] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-047 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | synthetic backtest circular; ch2 contradicts on data [RT2] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-048 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | `נשענים על מחקר מאומת` overstates sources [RT3] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-049 | 2026-11-30 23:35 UTC | major | content | SKILL | Skill lacks rule against claims beyond abstract evidence [RT1, RT3, RT5] | verified | fixer, report-writer Skill + F-044/046/048 | 2026-11-30 23:46 UTC detector PASS |
+| F-050 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | S-03 formal-assessment limit not addressed [RT4] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-051 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | research question embeds the solution [RT6] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-052 | 2026-11-30 23:35 UTC | major | content | ONE-PLACE | targets lack rationale; O2, O3 no baseline [RT7] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-053 | 2026-11-30 23:35 UTC | minor | qa-img | FIGURE-SRC | fig 2.1 labels current state as fact [RT7] | verified | fixer, figure source | 2026-11-30 23:46 UTC detector PASS |
+| F-054 | 2026-11-30 23:35 UTC | minor | content | ONE-PLACE | megaproject evidence without bridge to portfolio [RT8] | verified | fixer, ONE-PLACE via report-writer | 2026-11-30 23:46 UTC detector PASS |
+| F-055 | 2026-11-30 23:35 UTC | major | content | SKILL | register lacks supporting abstract sentence [RT9] | open | | |
+| F-056 | 2026-11-30 23:35 UTC | minor | content | SKILL | register has no limit or contrary sources [RT9] | open | | |
+| F-057 | 2026-11-30 23:46 UTC | minor | content | ONE-PLACE | ch1 Flyvbjerg 2006 conclusion beyond abstract [F-049 pattern] | open | | |
+| F-058 | 2026-11-30 23:46 UTC | minor | qa-typeset | CLS | bibliography [2] DOI letter-spaced by justification | open | | |

@@ -87,6 +87,22 @@
   \end{tabular}
 \end{table}
 
+% Stress case F-040 [M10 wave 1]: a narrow paragraph column must be ragged at the end
+% [flush right under RTL], never justified with stretched word gaps.
+טבלה~\ref{tab:pcol} בודקת עמודת פסקה צרה: השורות מיושרות לימין ואינן נמתחות.
+
+\begin{table}[htbp]
+  \caption{עמודת פסקה צרה בטבלה (ערכים סינתטיים)}
+  \label{tab:pcol}
+  \centering\SentinelZebra
+  \begin{tabular}{l p{4.2cm} l}
+    \SentinelTableHead
+    \colhead{מזהה} & \colhead{ערך מטרה} & \colhead{אימות} \\
+    \en{O2} & רגישות (\en{recall}) של לפחות \pct{80} ודיוק (\en{precision}) של לפחות \pct{60} & ניסוי לאחור \\
+    \en{O4} & \pct{100} מההמלצות עם הכרעת הצוות האדום ונימוק מתועד & יומן ביקורת \\
+  \end{tabular}
+\end{table}
+
 \section{גרף שנוצר ב-\en{Python}}
 איור~\ref{fig:leadtime} מראה התפלגות של זמן ההתרעה בתיק הסינתטי: רוב הפרויקטים מקבלים היום התרעה של פחות משבועיים, בעוד שיעד התכן הוא ארבעה שבועות לפחות. הגרף נוצר בקוד \en{Python} מנתונים סינתטיים.
 
@@ -104,6 +120,29 @@
   \input{figures/tikz/sample_architecture.tex}
   \caption{לולאת הסוכנים המוצעת של \en{Sentinel} (המחשה)}
   \label{fig:arch}
+\end{figure}
+
+% Compile check for the chapter 1 and 2 figures [board B007, task P1]; see figures/FIGURES-ch1-ch2.md.
+\section{איורי הפרקים הראשון והשני}
+איור~\ref{fig:ch1-concept} מציג את רעיון המערכת, איור~\ref{fig:ch2-reactive-proactive} מציג את המעבר מזיהוי מאוחר להתערבות מוקדמת, ואיור~\ref{fig:ch2-leadtime-gap} מציג את הפער בזמן ההתרעה. כל הערכים סינתטיים.
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch1_sentinel_concept.tex}
+  \caption{רעיון \en{Sentinel}: מנתוני פרויקט מפוזרים, דרך התרעה מוקדמת וביקורת הצוות האדום, להחלטה של אדם}
+  \label{fig:ch1-concept}
+\end{figure}
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch2_reactive_to_proactive.tex}
+  \caption{זיהוי תגובתי מאוחר מול התערבות יזומה מוקדמת (ערכים סינתטיים)}
+  \label{fig:ch2-reactive-proactive}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch2_leadtime_gap.pdf}
+  \caption{זמן ההתרעה הנוכחי מול זמן היעד בתיק של \num{120} פרויקטים (נתונים סינתטיים)}
+  \label{fig:ch2-leadtime-gap}
 \end{figure}
 
 \section{תיבות וקוד}

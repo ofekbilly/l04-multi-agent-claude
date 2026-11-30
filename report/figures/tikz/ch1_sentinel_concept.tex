@@ -1,0 +1,47 @@
+% Chapter 1 figure: the Sentinel concept, from scattered project data to a human decision.
+% Original conceptual diagram, no data values. Intended label: fig:ch1-concept.
+% Colour rule [prompt 39, F-032]: navy = structure, the red-team challenge [dashed] and the
+% human decision [solid, heavier]; teal = system intelligence and monitoring only
+% [monitor agents]; amber = the warning only,
+% with a second cue [the word WARNING and a triangle]; slate = neutral data sources.
+% Width: 5 columns, about 11.6 cm, inside the 12.5 cm cap.
+\begin{sentineldiagram}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    src/.style={draw=Slate, fill=Paper, line width=0.6pt, minimum width=17mm,
+                minimum height=5.5mm, align=center, rounded corners=1pt, text=Slate},
+    stage/.style={draw=SentinelNavy, fill=white, line width=0.8pt, text width=18mm,
+                 minimum height=15mm, align=center, rounded corners=1pt},
+    intel/.style={stage, draw=ClearTeal, fill=ClearTeal!8},
+    warn/.style={stage, draw=SignalAmber, fill=SignalAmber!10, line width=1.0pt},
+    human/.style={stage, draw=SentinelNavy, fill=SentinelNavy!6, line width=1.2pt},
+    flow/.style={-{Stealth[length=2mm]}, SentinelNavy, line width=0.7pt},
+    feed/.style={-{Stealth[length=1.6mm]}, Slate, line width=0.5pt},
+    back/.style={-{Stealth[length=2mm]}, Slate, line width=0.6pt, dashed}]
+  % Scattered sources: staggered horizontally so they read as separate silos.
+  \node[src] (s1) at (0.00, 2.0)  {Budget};
+  \node[src] (s2) at (0.35, 1.0)  {Schedule};
+  \node[src] (s3) at (-0.15, 0.0) {Procurement};
+  \node[src] (s4) at (0.30,-1.0)  {Resources};
+  \node[src] (s5) at (0.05,-2.0)  {Milestones};
+  \node[font=\sffamily\scriptsize\itshape, text=Slate] at (0.1, 2.75) {scattered project data};
+
+  \node[intel] (mon) at (3.15, 0) {Monitor agents\\[1pt]\scriptsize continuous watch\\ of all signals};
+  \node[warn]  (wrn) at (5.75, 0) {\textbf{WARNING}\\[1pt]\scriptsize early warning\\ before breach};
+  \node[fill=SignalAmber, draw=SentinelNavy, line width=0.4pt, regular polygon, regular polygon sides=3,
+        inner sep=0pt, minimum size=3.4mm] at ([yshift=2.6mm]wrn.north) {};
+  % Red team is a challenge, not monitoring: navy, dashed, on white [director note on P1].
+  \node[stage, dashed, line width=1.0pt] (rt) at (8.35, 0)
+        {Red-team agent\\[1pt]\scriptsize challenges\\ each warning\\ and action};
+  \node[human] (hum) at (10.95, 0) {\textbf{Human}\\ \textbf{decision}\\[1pt]\scriptsize\texthebrew{מנהל הפרויקט}\\ approve or reject};
+
+  \foreach \s in {s1,s2,s3,s4,s5} \draw[feed] (\s.east) -- (mon.west);
+  \draw[flow] (mon) -- (wrn);
+  % No edge labels: the 6 mm gaps are too narrow for text without touching a node border.
+  \draw[flow] (wrn) -- (rt);
+  \draw[flow] (rt)  -- (hum);
+  % Approved preventive action returns to the projects; routed under every node.
+  \draw[back] (hum.south) -- ++(0,-1.85) -| node[pos=0.25, below=1pt, font=\sffamily\scriptsize]
+        {approved preventive action changes the projects} (s5.south);
+\end{tikzpicture}
+\end{sentineldiagram}
