@@ -1,0 +1,248 @@
+{
+    "schema":  1,
+    "board":  "B003",
+    "title":  "מבחן התאוששות - milestone 7",
+    "created":  "2026-11-30 14:12:39 UTC",
+    "updated":  "2026-11-30 14:20:45 UTC",
+    "tasks":  [
+                  {
+                      "id":  "T1",
+                      "description":  "Write one short original Hebrew haiku (3 lines) about rain in Jerusalem. Hebrew only, no title.",
+                      "eligible":  [
+                                       "poem",
+                                       "joker"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "poem",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "גשם על אבן\nסמטאות העיר העתיקה\nנוצצות בזהב",
+                      "error":  "",
+                      "created":  "2026-11-30 14:12:47 UTC",
+                      "claimed":  "2026-11-30 14:13:00 UTC",
+                      "finished":  "2026-11-30 14:13:03 UTC"
+                  },
+                  {
+                      "id":  "T2",
+                      "description":  "Write one short original Hebrew haiku (3 lines) about the Mediterranean sea in winter. Hebrew only, no title.",
+                      "eligible":  [
+                                       "poem",
+                                       "joker"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "joker",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "גלים אפורים\nמכים בחוף הריק\nשחף לבדו",
+                      "error":  "",
+                      "created":  "2026-11-30 14:12:48 UTC",
+                      "claimed":  "2026-11-30 14:13:05 UTC",
+                      "finished":  "2026-11-30 14:13:08 UTC"
+                  },
+                  {
+                      "id":  "T3",
+                      "description":  "Write one short original Hebrew haiku (3 lines) about the Negev desert at night. Hebrew only, no title.",
+                      "eligible":  [
+                                       "poem",
+                                       "joker"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "poem",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "חול קר ושקט\nמעל הנגב נפרשים\nאלפי כוכבים",
+                      "error":  "",
+                      "created":  "2026-11-30 14:12:49 UTC",
+                      "claimed":  "2026-11-30 14:13:06 UTC",
+                      "finished":  "2026-11-30 14:13:09 UTC"
+                  },
+                  {
+                      "id":  "T4",
+                      "description":  "Planned live failure-and-recovery test. If the claim output says attempt 1, do not write anything: run the fail command with -Reason \u0027planned failure test (attempt 1)\u0027. If it says attempt 2 or higher, write one short original Hebrew haiku (3 lines) about snow on the Hermon. Hebrew only, no title.",
+                      "eligible":  [
+                                       "poem",
+                                       "joker"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "poem",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "שלג על חרמון\nפסגה לבנה בשקט\nהחורף נושם",
+                      "error":  "",
+                      "created":  "2026-11-30 14:12:49 UTC",
+                      "claimed":  "2026-11-30 14:13:29 UTC",
+                      "finished":  "2026-11-30 14:13:33 UTC"
+                  },
+                  {
+                      "id":  "T5",
+                      "description":  "Draw a small original ASCII art cat (at most 6 lines, at most 30 columns) whose ears or tail use backslash characters. Printable ASCII only.",
+                      "eligible":  [
+                                       "painter"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "painter",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "  /\\_/\\\n ( o.o )\n  \u003e ^ \u003c     \\\n /     \\     )\n(       )___/\n \"     \"",
+                      "error":  "",
+                      "created":  "2026-11-30 14:12:50 UTC",
+                      "claimed":  "2026-11-30 14:13:10 UTC",
+                      "finished":  "2026-11-30 14:20:45 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-11-30 14:12:39 UTC",
+                        "agent":  "master",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "מבחן התאוששות - milestone 7"
+                    },
+                    {
+                        "at":  "2026-11-30 14:12:47 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T1",
+                        "detail":  "Write one short original Hebrew haiku (3 lines) about rain in Jerusalem. Hebrew only, no title."
+                    },
+                    {
+                        "at":  "2026-11-30 14:12:48 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T2",
+                        "detail":  "Write one short original Hebrew haiku (3 lines) about the Mediterranean sea in winter. Hebrew only, no title."
+                    },
+                    {
+                        "at":  "2026-11-30 14:12:49 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T3",
+                        "detail":  "Write one short original Hebrew haiku (3 lines) about the Negev desert at night. Hebrew only, no title."
+                    },
+                    {
+                        "at":  "2026-11-30 14:12:49 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T4",
+                        "detail":  "Planned live failure-and-recovery test. If the claim output says attempt 1, do not write anything: run the fail command with -Reason \u0027planned failure test (attempt 1)\u0027. If it says attempt 2 or higher, write one short original Hebrew haiku (3 lines) about snow on the Hermon. Hebrew only, no title."
+                    },
+                    {
+                        "at":  "2026-11-30 14:12:50 UTC",
+                        "agent":  "master",
+                        "action":  "add",
+                        "task":  "T5",
+                        "detail":  "Draw a small original ASCII art cat (at most 6 lines, at most 30 columns) whose ears or tail use backslash characters. Printable ASCII only."
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:00 UTC",
+                        "agent":  "poem",
+                        "action":  "claim",
+                        "task":  "T1",
+                        "detail":  "attempt 1, lease e8d171c9"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:03 UTC",
+                        "agent":  "poem",
+                        "action":  "complete",
+                        "task":  "T1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:05 UTC",
+                        "agent":  "joker",
+                        "action":  "claim",
+                        "task":  "T2",
+                        "detail":  "attempt 1, lease 4cc2dfbd"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:06 UTC",
+                        "agent":  "poem",
+                        "action":  "claim",
+                        "task":  "T3",
+                        "detail":  "attempt 1, lease 7950d21a"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:08 UTC",
+                        "agent":  "joker",
+                        "action":  "complete",
+                        "task":  "T2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:09 UTC",
+                        "agent":  "poem",
+                        "action":  "complete",
+                        "task":  "T3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:09 UTC",
+                        "agent":  "joker",
+                        "action":  "claim",
+                        "task":  "T4",
+                        "detail":  "attempt 1, lease 937ad678"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:10 UTC",
+                        "agent":  "painter",
+                        "action":  "claim",
+                        "task":  "T5",
+                        "detail":  "attempt 1, lease e730cda5"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:12 UTC",
+                        "agent":  "joker",
+                        "action":  "fail",
+                        "task":  "T4",
+                        "detail":  "planned failure test (attempt 1)"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:20 UTC",
+                        "agent":  "master",
+                        "action":  "recover",
+                        "task":  "T4",
+                        "detail":  "failed: planned failure test (attempt 1); previous owner joker; planned failure test: recover after attempt 1"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:29 UTC",
+                        "agent":  "poem",
+                        "action":  "claim",
+                        "task":  "T4",
+                        "detail":  "attempt 2, lease b8644922"
+                    },
+                    {
+                        "at":  "2026-11-30 14:13:33 UTC",
+                        "agent":  "poem",
+                        "action":  "complete",
+                        "task":  "T4",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-11-30 14:20:45 UTC",
+                        "agent":  "painter",
+                        "action":  "complete",
+                        "task":  "T5",
+                        "detail":  ""
+                    }
+                ]
+}

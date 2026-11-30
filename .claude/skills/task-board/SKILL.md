@@ -18,6 +18,11 @@ Never edit a board file by hand, and never claim, complete or fail a task for a 
 tool, exactly as shown. (A native call from the PowerShell tool drops embedded `"`
 characters in Windows PowerShell 5.1.)
 
+Write each command in full, starting with `powershell -NoProfile -File Task-Board.ps1`.
+Don't use shell variables or other prefixes: a pre-approved permission rule matches only the
+plain command. When you complete a task yourself, submit the text with `-ResultStdin` and a
+heredoc, as in the worker loop below.
+
 ## status [<board>]
 `powershell -NoProfile -File Task-Board.ps1 status` lists all boards. Add `-Board <board>`
 for one board with every task and its result. Show the output as it is.
@@ -53,8 +58,12 @@ Work loop. Use the Bash tool, run it from your own folder, and do not cd:
    - "CLAIMED <id> ... lease: <lease>" and "TASK: <text>": do that task yourself, now.
    - "NO-TASK" (exit code 3): go to step 4.
    - "REFUSED ...": do not repeat the same command; include the line in your report.
-2. Submit:  powershell -NoProfile -File ../Task-Board.ps1 complete -Board <board> -Id <id> -Lease <lease> -Result '<your text>'
-   Put \n between lines. Inside the single quotes, write a ' as '\''.
+2. Submit with this heredoc form, always. The text between the two EOF lines is stored exactly, whatever characters it contains:
+   powershell -NoProfile -File ../Task-Board.ps1 complete -Board <board> -Id <id> -Lease <lease> -ResultStdin <<'EOF'
+   <your text, as many lines as needed>
+   EOF
+   The closing EOF must stand alone at the very start of its line, with no indentation.
+   Do not use -Result: its backslash escaping can corrupt ASCII art.
    If you cannot do the task:  powershell -NoProfile -File ../Task-Board.ps1 fail -Board <board> -Id <id> -Lease <lease> -Reason '<short reason>'
 3. Go back to step 1 at once. Hold one task at a time. Keep going until claim says NO-TASK.
 4. Send master exactly one message, then stop:

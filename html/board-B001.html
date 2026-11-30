@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Shared task board B001: 4 of 4 tasks completed.">
 <title>B001 · ארבע עונות - הייקו · לוח משימות L04</title>
 <style>
 :root{--paper:#e8ecee;--sheet:#f8f9f9;--ink:#1c2630;--ink-2:#4a5964;--rule:#c9d2d8;--rain:#8a9daa;--slate:#33485b;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c;
@@ -34,16 +35,22 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 .facts{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-2)}
 .agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink)}
 .result{margin:.8rem 0 0;padding-inline-start:1rem;border-inline-start:3px solid var(--citrus);font-family:var(--serif);font-size:1.3rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.result.mono{font-family:var(--mono);font-size:.9rem;line-height:1.3;white-space:pre;overflow-x:auto;direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-ligatures:none}
 .err{color:var(--anemone);font-size:.9rem;margin:.6rem 0 0}
 .log{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--sheet)}
 .log th,.log td{border-bottom:1px solid var(--rule);padding:.35rem .6rem;text-align:start;vertical-align:top}
 .log td.t{font-family:var(--mono);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .scroll{overflow-x:auto}
 .foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
-@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333}.rain{display:none}.task{break-inside:avoid}}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--sheet);padding:.4rem .8rem;z-index:1}
+.sub{font-size:.8rem;font-family:var(--sans);color:var(--ink-2);font-weight:400}
+.log caption{text-align:start;font-size:.8rem;color:var(--ink-2);padding:.3rem 0}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--rain:#8a9daa;--slate:#000;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c}.rain,.skip{display:none}.task{break-inside:avoid}.scroll{overflow:visible}}
 </style>
 </head>
 <body data-board="B001">
+<a class="skip" href="#tasks">דלגו למשימות</a>
 <div class="rain" aria-hidden="true"></div>
 <div class="wrap">
 <header class="masthead">
@@ -54,12 +61,12 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 <p class="banner done" role="status"><strong>הלוח הושלם.</strong> כל משימה בוצעה פעם אחת בדיוק. <span lang="en" dir="ltr">Every task was completed exactly once.</span></p>
 <main>
 <h2>משימות</h2>
-<div class="tasks">
+<div class="tasks" id="tasks">
 <article class="task completed" id="T1" data-task="T1" data-status="completed">
 <div class="task-head"><span class="id" lang="en" dir="ltr">T1</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
 <p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about winter (חורף). Hebrew only, no title.</p>
 <ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:30 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:38 UTC</span></li></ul>
-<p class="result" dir="rtl" lang="he" data-result="T1">גשם בחלון
+<p class="result" dir="auto" data-result="T1">גשם בחלון
 ענן כבד שוקע
 תה חם בידיים</p>
 </article>
@@ -67,7 +74,7 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 <div class="task-head"><span class="id" lang="en" dir="ltr">T2</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
 <p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about spring (אביב). Hebrew only, no title.</p>
 <ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:34 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:40 UTC</span></li></ul>
-<p class="result" dir="rtl" lang="he" data-result="T2">פריחת שקדים
+<p class="result" dir="auto" data-result="T2">פריחת שקדים
 רוח חמה נושבת
 ציפור שרה שוב</p>
 </article>
@@ -75,7 +82,7 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 <div class="task-head"><span class="id" lang="en" dir="ltr">T3</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
 <p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about summer (קיץ). Hebrew only, no title.</p>
 <ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:41 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:48 UTC</span></li></ul>
-<p class="result" dir="rtl" lang="he" data-result="T3">שמש מעל ים
+<p class="result" dir="auto" data-result="T3">שמש מעל ים
 חול חם בין האצבעות
 גלידה נמסה</p>
 </article>
@@ -83,13 +90,13 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 <div class="task-head"><span class="id" lang="en" dir="ltr">T4</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
 <p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about autumn (סתיו). Hebrew only, no title.</p>
 <ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:35:43 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:35:50 UTC</span></li></ul>
-<p class="result" dir="rtl" lang="he" data-result="T4">עלים נושרים
+<p class="result" dir="auto" data-result="T4">עלים נושרים
 רוח לוחשת לעץ
 גשם ראשון בא</p>
 </article>
 </div>
-<h2>יומן אירועים <span lang="en" dir="ltr" style="font-size:.8rem;font-family:var(--sans);color:var(--ink-2)">event log</span></h2>
-<div class="scroll"><table class="log"><thead><tr><th>זמן</th><th>סוכן</th><th>פעולה</th><th>משימה</th><th>פרטים</th></tr></thead><tbody>
+<h2 id="log-title">יומן אירועים <span class="sub" lang="en" dir="ltr">event log</span></h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="log-title"><table class="log"><caption>כל שינוי מצב בלוח, לפי סדר הזמן</caption><thead><tr><th scope="col">זמן</th><th scope="col">סוכן</th><th scope="col">פעולה</th><th scope="col">משימה</th><th scope="col">פרטים</th></tr></thead><tbody>
 <tr><td class="t">2026-11-30 13:35:08 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">create</td><td lang="en" dir="ltr"></td><td dir="auto">ארבע עונות - הייקו</td></tr>
 <tr><td class="t">2026-11-30 13:35:14 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T1</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about winter (חורף). Hebrew only, no title.</td></tr>
 <tr><td class="t">2026-11-30 13:35:16 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T2</td><td dir="auto">Write one short original Hebrew haiku (3 lines, about 5-7-5 syllables) about spring (אביב). Hebrew only, no title.</td></tr>

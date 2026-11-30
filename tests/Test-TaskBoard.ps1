@@ -51,6 +51,17 @@ function TB([string] $As, [string[]] $A) {
     } finally { Pop-Location }
 }
 
+# Same, with $Text on standard input (as a Bash heredoc would send it).
+function TB-Stdin([string] $As, [string[]] $A, [string] $Text) {
+    Push-Location (Get-Dir $As)
+    $prev = $OutputEncoding
+    try {
+        $script:OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+        $out = $Text | & $Ps -NoProfile -File $Script @A -BoardDir $BD 2>&1 | Out-String
+        @{ Code = $LASTEXITCODE; Out = $out.Trim() }
+    } finally { $script:OutputEncoding = $prev; Pop-Location }
+}
+
 function Get-Board([string] $B = 'B001') {
     [IO.File]::ReadAllText((Join-Path $BD "$B.json"), $Strict) | ConvertFrom-Json
 }
@@ -215,6 +226,30 @@ try {
         $null = TB 'joker' @('claim', '-Board', 'B001', '-Id', 'T6');
         $null = TB 'joker' @('complete', '-Board', 'B001', '-Id', 'T6', '-Lease', (Get-Task 'T6').lease, '-Result', 'a\\nb\nc'); (Get-Task 'T6').result }) -ceq "a\nb`nc")
 
+    # Milestone 7 regression (red-team C1): with -Result a line ending in a backslash lost
+    # its backslash. -ResultStdin stores text byte-exact, whatever it contains.
+    $art = " /\_/\`n( o.o ) ""q"" 'a' \n stays literal \\`n > ^ <  גשם"
+    $null = TB 'master' @('add', '-Board', 'B001', '-Id', 'T10', '-Description', 'stdin art', '-Eligible', 'painter')
+    $null = TB 'painter' @('claim', '-Board', 'B001', '-Id', 'T10')
+    $r = TB-Stdin 'painter' @('complete', '-Board', 'B001', '-Id', 'T10', '-Lease', (Get-Task 'T10').lease, '-ResultStdin') $art
+    Check '-ResultStdin stores art byte-exact (trailing backslashes, quotes, literal \n, Hebrew)' ($r.Code -eq 0 -and (Get-Task 'T10').result -ceq $art)
+    $null = TB 'master' @('add', '-Board', 'B001', '-Id', 'T11', '-Description', 'x', '-Eligible', 'painter')
+    $null = TB 'painter' @('claim', '-Board', 'B001', '-Id', 'T11')
+    $r = TB-Stdin 'painter' @('complete', '-Board', 'B001', '-Id', 'T11', '-Lease', (Get-Task 'T11').lease, '-ResultStdin') ''
+    Check 'an empty -ResultStdin is refused' ($r.Code -eq 1 -and (Get-Task 'T11').status -eq 'in_progress')
+    $r = TB-Stdin 'painter' @('complete', '-Board', 'B001', '-Id', 'T11', '-Lease', (Get-Task 'T11').lease, '-ResultStdin', '-Result', 'x') 'y'
+    Check 'two result sources at once are refused' ($r.Code -eq 1 -and $r.Out -match 'only one of')
+    $null = TB-Stdin 'painter' @('complete', '-Board', 'B001', '-Id', 'T11', '-Lease', (Get-Task 'T11').lease, '-ResultStdin') 'done'
+
+    # Milestone 7 regression (red-team C3): recovering an abandoned task ignored the attempt limit.
+    $null = TB 'master' @('add', '-Board', 'B001', '-Id', 'T12', '-Description', 'one attempt', '-Eligible', 'painter', '-MaxAttempts', '1')
+    $r = TB 'painter' @('claim', '-Board', 'B001', '-Id', 'T12')
+    Check 'claim prints the -ResultStdin heredoc hint' ($r.Code -eq 0 -and $r.Out -match "-ResultStdin <<'EOF'")
+    $r = TB 'master' @('recover', '-Board', 'B001', '-Id', 'T12', '-StaleMinutes', '0')
+    Check 'abandoned recovery is refused at the attempt limit' ($r.Code -eq 1 -and $r.Out -match 'attempts' -and (Get-Task 'T12').status -eq 'in_progress')
+    $r = TB 'master' @('recover', '-Board', 'B001', '-Id', 'T12', '-StaleMinutes', '0', '-Force')
+    Check '-Force allows one more attempt for an abandoned task' ($r.Code -eq 0 -and (Get-Task 'T12').status -eq 'pending')
+
     # --- 7. Malformed or missing records -----------------------------------------------
     Write-Host 'Malformed and missing boards'
     Check 'missing board is refused' ((TB 'poem' @('claim', '-Board', 'B050')).Code -eq 1)
@@ -224,6 +259,7 @@ try {
         'board id mismatch'          = '{"schema":1,"board":"B061","title":"x","tasks":[]}'
         'invalid status'             = '{"schema":1,"board":"B060","title":"x","tasks":[{"id":"T1","description":"d","eligible":["poem"],"depends_on":[],"status":"done","owner":null,"lease":null,"attempts":0,"max_attempts":3,"result":null,"error":""}]}'
         'in progress without owner'  = '{"schema":1,"board":"B060","title":"x","tasks":[{"id":"T1","description":"d","eligible":["poem"],"depends_on":[],"status":"in_progress","owner":null,"lease":null,"attempts":1,"max_attempts":3,"result":null,"error":""}]}'
+        'in progress, no claim time' = '{"schema":1,"board":"B060","title":"x","tasks":[{"id":"T1","description":"d","eligible":["poem"],"depends_on":[],"status":"in_progress","owner":"poem","lease":"abcd1234","attempts":1,"max_attempts":3,"result":null,"error":"","claimed":null}]}'
         'unknown eligible agent'     = '{"schema":1,"board":"B060","title":"x","tasks":[{"id":"T1","description":"d","eligible":["ghost"],"depends_on":[],"status":"pending","owner":null,"lease":null,"attempts":0,"max_attempts":3,"result":null,"error":""}]}'
         'duplicate task ids'         = '{"schema":1,"board":"B060","title":"x","tasks":[{"id":"T1","description":"d","eligible":["poem"],"depends_on":[],"status":"pending","owner":null,"lease":null,"attempts":0,"max_attempts":3,"result":null,"error":""},{"id":"T1","description":"d","eligible":["poem"],"depends_on":[],"status":"pending","owner":null,"lease":null,"attempts":0,"max_attempts":3,"result":null,"error":""}]}'
         'not an object'              = '[]'
@@ -252,6 +288,27 @@ try {
     $r = TB 'master' @('add', '-Board', 'B001', '-Id', 'T7', '-Description', 'x', '-Eligible', 'poem', '-LockTimeoutSeconds', '2')
     Check 'a killed lock holder releases the lock (no stale lock)' ($r.Code -eq 0)
     Check 'an existing but unheld lock file does not block' ((Test-Path -LiteralPath $lockFile) -and $r.Code -eq 0)
+
+    # Milestone 7 regression: another program holding the BOARD file itself (not the lock)
+    # used to make File.Replace fail, reporting ERROR and leaving an orphan .tmp file.
+    $boardFile = Join-Path $BD 'B001.json'
+    function Start-Reader([int] $Seconds) {
+        Start-Process -FilePath $Ps -PassThru -WindowStyle Hidden -ArgumentList @('-NoProfile', '-Command',
+            "`$h=[IO.File]::Open('$boardFile','Open','Read','Read'); Start-Sleep -Seconds $Seconds")
+    }
+    $reader = Start-Reader 3
+    Start-Sleep -Seconds 1
+    $r = TB 'master' @('add', '-Board', 'B001', '-Id', 'T8', '-Description', 'written while a reader holds the file', '-Eligible', 'poem', '-LockTimeoutSeconds', '10')
+    $reader.WaitForExit()
+    Check 'a short-lived reader of the board file: the write waits and succeeds' ($r.Code -eq 0 -and $null -ne (Get-Task 'T8'))
+    Check 'no orphan temporary file after a delayed write' (@(Get-ChildItem -LiteralPath $BD -Filter '*.tmp').Count -eq 0)
+    $reader = Start-Reader 60
+    Start-Sleep -Seconds 1
+    $before = Get-Hash $boardFile
+    $r = TB 'master' @('add', '-Board', 'B001', '-Id', 'T9', '-Description', 'x', '-Eligible', 'poem', '-LockTimeoutSeconds', '1')
+    Stop-Process -Id $reader.Id -Force; $reader.WaitForExit()
+    Check 'a reader that never lets go: refused cleanly, board unchanged' ($r.Code -eq 1 -and $r.Out -match '^REFUSED' -and (Get-Hash $boardFile) -eq $before)
+    Check 'no orphan temporary file after a refused write' (@(Get-ChildItem -LiteralPath $BD -Filter '*.tmp').Count -eq 0)
 
     # --- 9. Real concurrency ---------------------------------------------------------------
     Write-Host 'Concurrency (real processes released together)'
@@ -305,6 +362,29 @@ try {
     Check 'board HTML shows the result exactly (decoded)' ([Net.WebUtility]::HtmlDecode(([regex]::Match($html, '(?s)data-result="T1">(.*?)</p>')).Groups[1].Value) -ceq "<b>bold</b>`nשורה")
     Check 'board HTML is offline and LF-only' (-not ($html -match '(?i)https?://|<link|<[a-z]+[^>]*\ssrc=') -and -not $html.Contains("`r"))
     Check 'only master can render' ((TB 'poem' @('render', '-Board', 'B004')).Code -eq 1)
+    # Milestone 7 regression (red-team C4): results were always marked as Hebrew RTL serif.
+    Check 'a Hebrew result uses the RTL serif style with dir=auto' ($html -match '<p class="result" dir="auto" data-result="T1">')
+    $null = TB 'master' @('add', '-Board', 'B004', '-Id', 'T2', '-Description', 'art', '-Eligible', 'painter')
+    $null = TB 'painter' @('claim', '-Board', 'B004', '-Id', 'T2')
+    $null = TB-Stdin 'painter' @('complete', '-Board', 'B004', '-Id', 'T2', '-Lease', (Get-Task 'T2' 'B004').lease, '-ResultStdin') " /\_/\`n( o.o )"
+    Push-Location $Root
+    try { $null = & $Ps -NoProfile -File $Script render -Board B004 -BoardDir $BD -OutDir $od 2>&1 } finally { Pop-Location }
+    $html = [IO.File]::ReadAllText((Join-Path $od 'board-B004.html'), $Strict)
+    Check 'a non-Hebrew result (ASCII art) uses the monospace LTR style' ($html -match '<p class="result mono" dir="auto" data-result="T2">')
+    Check 'the event log is a labelled, focusable region with column headers' ($html -match 'role="region"' -and $html -match '<th scope="col">' -and $html -match '<caption>')
+
+    # The committed board pages must match a fresh render of the committed boards.
+    foreach ($bf in @(Get-ChildItem -LiteralPath (Join-Path $Root 'boards') -Filter 'B*.json')) {
+        $committed = Join-Path $Root ("html\board-{0}.html" -f $bf.BaseName)
+        if (-not (Test-Path -LiteralPath $committed)) { continue }
+        $fresh = Join-Path $Tmp 'fresh-html'
+        $copy = Join-Path $Tmp 'board-copy'; New-Item -ItemType Directory -Path $copy -Force | Out-Null
+        Copy-Item -LiteralPath $bf.FullName -Destination $copy
+        Push-Location $Root
+        try { $null = & $Ps -NoProfile -File $Script render -Board $bf.BaseName -BoardDir $copy -OutDir $fresh 2>&1 } finally { Pop-Location }
+        Check ("committed html/board-{0}.html is up to date" -f $bf.BaseName) (
+            [IO.File]::ReadAllText($committed, $Strict) -ceq [IO.File]::ReadAllText((Join-Path $fresh ("board-{0}.html" -f $bf.BaseName)), $Strict))
+    }
 
     $sb = [IO.File]::ReadAllBytes($Script)
     Check 'Task-Board.ps1 is saved as UTF-8 with BOM' ($sb[0] -eq 0xEF -and $sb[1] -eq 0xBB -and $sb[2] -eq 0xBF)

@@ -15,7 +15,9 @@
 
     Identity: the acting agent is derived from the caller's working directory: the
     project root is "master", painter/ poem/ joker/ are the specialists. -Agent is only
-    a cross-check: a different name is refused, so no agent can act for another one.
+    a cross-check: a different name is refused. This prevents accidental cross-agent
+    actions; it is not a security boundary (a process started in another agent's folder
+    acts as that agent). Development/operator sessions should only use status and show.
 
     Statuses: pending -> in_progress (claim) -> completed (complete) | failed (fail).
     failed or abandoned in_progress -> pending (recover, master only). completed is final.
@@ -23,6 +25,11 @@
     Each claim issues a lease. complete/fail need the owner AND the current lease, so a
     result from an older claim (before a recovery) is refused. A lease is a guard
     against stale or confused completions, not a secret.
+
+    Results: -ResultStdin reads the result byte-exact from standard input (use a Bash
+    heredoc: <<'EOF' ... EOF). This is the recommended form for multi-line text, ASCII art,
+    quotes and backslashes. -Result is for short text; there "\n" means a line break and
+    "\\" a backslash, and shells may add their own escaping. -ResultFile reads a UTF-8 file.
 
     This file is saved as UTF-8 with BOM so Windows PowerShell 5.1 reads its Hebrew labels.
 
@@ -54,6 +61,7 @@ param(
     [string] $Lease,
     [string] $Result,
     [string] $ResultFile,
+    [switch] $ResultStdin,
     [string] $Reason,
     [string] $Agent,
     [ValidateRange(1, 10)] [int] $MaxAttempts = 3,
@@ -203,6 +211,13 @@ function Read-Board([string] $File, [string] $BoardId) {
         if (-not ($att -is [int] -or $att -is [long]) -or $att -lt 0) { Stop-Refused "task $tid has invalid attempts." }
         if (-not ($max -is [int] -or $max -is [long]) -or $max -lt 1) { Stop-Refused "task $tid has invalid max_attempts." }
         if ($status -eq 'in_progress' -and (-not $owner -or -not $lease)) { Stop-Refused "task $tid is in progress without an owner or lease." }
+        if ($status -eq 'in_progress') {
+            $claimedAt = As-Time (Get-Prop $t 'claimed') "task $tid claimed"
+            $parsed = [DateTime]::MinValue
+            if (-not $claimedAt -or -not [DateTime]::TryParseExact($claimedAt, $TimeFmt, [Globalization.CultureInfo]::InvariantCulture,
+                    [Globalization.DateTimeStyles]::AssumeUniversal, [ref] $parsed)) {
+                Stop-Refused "task $tid is in progress without a valid claim time." }
+        }
         if ($status -eq 'completed' -and $null -eq $res) { Stop-Refused "task $tid is completed without a result." }
         $tasks.Add([ordered]@{
             id = $tid; description = $desc; eligible = $elig; depends_on = $deps; status = $status
@@ -237,9 +252,31 @@ function Save-Board([string] $File, $B) {
     }
     $json = ($doc | ConvertTo-Json -Depth 10) -replace "`r`n", "`n"
     $tmp = "$File.$PID.tmp"
-    [IO.File]::WriteAllText($tmp, $json + "`n", $Utf8)
-    if (Test-Path -LiteralPath $File) { [IO.File]::Replace($tmp, $File, [NullString]::Value) }
-    else { [IO.File]::Move($tmp, $File) }
+    try {
+        [IO.File]::WriteAllText($tmp, $json + "`n", $Utf8)
+        # Another program (an editor, a sync client, a virus scanner, an agent reading the file)
+        # may hold the board file open for a moment, which makes File.Replace fail. Retry
+        # briefly; the original file stays intact until the replace succeeds.
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        while ($true) {
+            try {
+                if (Test-Path -LiteralPath $File) { [IO.File]::Replace($tmp, $File, [NullString]::Value) }
+                else { [IO.File]::Move($tmp, $File) }
+                break
+            }
+            catch {
+                $inner = $_.Exception
+                while ($inner.InnerException) { $inner = $inner.InnerException }
+                if (-not ($inner -is [IO.IOException] -or $inner -is [UnauthorizedAccessException])) { throw }
+                if ($sw.Elapsed.TotalSeconds -ge $LockTimeoutSeconds) {
+                    Stop-Refused "another program kept the board file open for more than $LockTimeoutSeconds s, so the change could not be saved. Nothing was changed; close it and try again." }
+                Start-Sleep -Milliseconds 50
+            }
+        }
+    }
+    finally {
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    }
 }
 
 function Add-History($B, [string] $Who, [string] $What, [string] $TaskId, [string] $Detail = '') {
@@ -325,13 +362,18 @@ h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
 .facts{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-2)}
 .agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink)}
 .result{margin:.8rem 0 0;padding-inline-start:1rem;border-inline-start:3px solid var(--citrus);font-family:var(--serif);font-size:1.3rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.result.mono{font-family:var(--mono);font-size:.9rem;line-height:1.3;white-space:pre;overflow-x:auto;direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-ligatures:none}
 .err{color:var(--anemone);font-size:.9rem;margin:.6rem 0 0}
 .log{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--sheet)}
 .log th,.log td{border-bottom:1px solid var(--rule);padding:.35rem .6rem;text-align:start;vertical-align:top}
 .log td.t{font-family:var(--mono);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .scroll{overflow-x:auto}
 .foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
-@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333}.rain{display:none}.task{break-inside:avoid}}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--sheet);padding:.4rem .8rem;z-index:1}
+.sub{font-size:.8rem;font-family:var(--sans);color:var(--ink-2);font-weight:400}
+.log caption{text-align:start;font-size:.8rem;color:var(--ink-2);padding:.3rem 0}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--rain:#8a9daa;--slate:#000;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c}.rain,.skip{display:none}.task{break-inside:avoid}.scroll{overflow:visible}}
 '@ -replace "`r`n", "`n"
 
 $StatusHe = @{ pending = 'ממתינה'; in_progress = 'בביצוע'; completed = 'הושלמה'; failed = 'נכשלה' }
@@ -343,9 +385,10 @@ function New-BoardPage($B, [string] $SourceName) {
     $p.Add('<!DOCTYPE html>'); $p.Add('<html lang="he" dir="rtl">'); $p.Add('<head>')
     $p.Add('<meta charset="utf-8">'); $p.Add('<meta name="viewport" content="width=device-width, initial-scale=1">')
     $p.Add('<meta name="color-scheme" content="light dark">')
+    $p.Add('<meta name="description" content="' + (& $H ('Shared task board ' + $B.board + ': ' + $c.completed + ' of ' + $c.total + ' tasks completed.')) + '">')
     $p.Add('<title>' + (& $H ($B.board + ' · ' + $B.title + ' · לוח משימות L04')) + '</title>')
     $p.Add('<style>'); $p.Add($Css.TrimEnd()); $p.Add('</style>'); $p.Add('</head>')
-    $p.Add('<body data-board="' + $B.board + '">'); $p.Add('<div class="rain" aria-hidden="true"></div>'); $p.Add('<div class="wrap">')
+    $p.Add('<body data-board="' + $B.board + '">'); $p.Add('<a class="skip" href="#tasks">דלגו למשימות</a>'); $p.Add('<div class="rain" aria-hidden="true"></div>'); $p.Add('<div class="wrap">')
     $p.Add('<header class="masthead">')
     $p.Add('<p class="kicker"><span class="sun" aria-hidden="true"></span><span>לוח משימות משותף · <span lang="en" dir="ltr">L04 shared task board</span></span><span class="id" lang="en" dir="ltr">' + $B.board + '</span></p>')
     $p.Add('<h1 dir="auto">' + (& $H $B.title) + '</h1>')
@@ -357,7 +400,7 @@ function New-BoardPage($B, [string] $SourceName) {
     } else {
         $p.Add('<p class="banner" role="status"><strong>הלוח עדיין פתוח.</strong> <span lang="en" dir="ltr">The board is not complete yet.</span></p>')
     }
-    $p.Add('<main>'); $p.Add('<h2>משימות</h2>'); $p.Add('<div class="tasks">')
+    $p.Add('<main>'); $p.Add('<h2>משימות</h2>'); $p.Add('<div class="tasks" id="tasks">')
     foreach ($t in $B.tasks) {
         $p.Add('<article class="task ' + $t.status + '" id="' + (& $H $t.id) + '" data-task="' + (& $H $t.id) + '" data-status="' + $t.status + '">')
         $p.Add('<div class="task-head"><span class="id" lang="en" dir="ltr">' + (& $H $t.id) + '</span><span class="chip ' + $t.status + '">' +
@@ -371,14 +414,17 @@ function New-BoardPage($B, [string] $SourceName) {
         if ($t.finished) { $facts += '<li>הסתיימה: <span class="mono" dir="ltr">' + (& $H $t.finished) + '</span></li>' }
         $p.Add('<ul class="facts">' + $facts + '</ul>')
         if ($t.status -eq 'completed') {
-            $p.Add('<p class="result" dir="rtl" lang="he" data-result="' + (& $H $t.id) + '">' + (& $H $t.result) + '</p>')
+            # Hebrew text: right-aligned serif; anything else (English, ASCII art): monospace, LTR.
+            $cls = if ($t.result -match '[\u0590-\u05FF]') { 'result' } else { 'result mono' }
+            $p.Add('<p class="' + $cls + '" dir="auto" data-result="' + (& $H $t.id) + '">' + (& $H $t.result) + '</p>')
         }
         if ($t.error) { $p.Add('<p class="err">שגיאה: <span dir="auto">' + (& $H $t.error) + '</span></p>') }
         $p.Add('</article>')
     }
     $p.Add('</div>')
-    $p.Add('<h2>יומן אירועים <span lang="en" dir="ltr" style="font-size:.8rem;font-family:var(--sans);color:var(--ink-2)">event log</span></h2>')
-    $p.Add('<div class="scroll"><table class="log"><thead><tr><th>זמן</th><th>סוכן</th><th>פעולה</th><th>משימה</th><th>פרטים</th></tr></thead><tbody>')
+    $p.Add('<h2 id="log-title">יומן אירועים <span class="sub" lang="en" dir="ltr">event log</span></h2>')
+    $p.Add('<div class="scroll" tabindex="0" role="region" aria-labelledby="log-title"><table class="log"><caption>כל שינוי מצב בלוח, לפי סדר הזמן</caption>' +
+        '<thead><tr><th scope="col">זמן</th><th scope="col">סוכן</th><th scope="col">פעולה</th><th scope="col">משימה</th><th scope="col">פרטים</th></tr></thead><tbody>')
     foreach ($ev in $B.history) {
         $p.Add('<tr><td class="t">' + (& $H $ev.at) + '</td><td><span class="agent" lang="en" dir="ltr">' + (& $H $ev.agent) + '</span></td><td lang="en" dir="ltr">' +
             (& $H $ev.action) + '</td><td lang="en" dir="ltr">' + (& $H $ev.task) + '</td><td dir="auto">' + (& $H $ev.detail) + '</td></tr>')
@@ -474,7 +520,9 @@ function Invoke-Claim {
         Save-Board $file $b
         Write-Line ("CLAIMED {0} | board: {1} | agent: {2} | lease: {3} | attempt: {4}/{5}" -f $pick.id, $Board, $me, $pick.lease, $pick.attempts, $pick.max_attempts)
         Write-Line ("TASK: " + $pick.description)
-        Write-Line ("NEXT: {0} complete -Board {1} -Id {2} -Lease {3} -Result '<your text; \n between lines>'" -f (Get-ScriptRef $me), $Board, $pick.id, $pick.lease)
+        Write-Line ("NEXT: {0} complete -Board {1} -Id {2} -Lease {3} -ResultStdin <<'EOF'" -f (Get-ScriptRef $me), $Board, $pick.id, $pick.lease)
+        Write-Line '<your text, exactly as it should be stored>'
+        Write-Line 'EOF'
         return 0
     }
 }
@@ -491,14 +539,25 @@ function Get-OwnedTask($b, [string] $Me, [string] $Verb) {
 
 function Invoke-Complete {
     $me = Get-Me ''
-    if ($ResultGiven -and $ResultFile) { Stop-Refused 'use -Result or -ResultFile, not both.' }
+    if (@(@($ResultGiven, [bool]$ResultFile, [bool]$ResultStdin) | Where-Object { $_ }).Count -gt 1) {
+        Stop-Refused 'use only one of -Result, -ResultFile and -ResultStdin.' }
     $text = $null
-    if ($ResultFile) {
+    if ($ResultStdin) {
+        if (-not [Console]::IsInputRedirected) { Stop-Refused '-ResultStdin needs the result on standard input (for example a Bash heredoc).' }
+        try {
+            $ms = New-Object IO.MemoryStream
+            [Console]::OpenStandardInput().CopyTo($ms)
+            $text = $Strict.GetString($ms.ToArray())
+        } catch { Stop-Refused 'cannot read the result from standard input as UTF-8 text.' }
+        if ($text.Length -gt 0 -and $text[0] -eq [char]0xFEFF) { $text = $text.Substring(1) }
+        $text = $text -replace "`r`n", "`n"
+        if ($text.EndsWith("`n")) { $text = $text.Substring(0, $text.Length - 1) }   # the heredoc's final newline
+    } elseif ($ResultFile) {
         try { $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $ResultFile).ProviderPath, $Strict) }
         catch { Stop-Refused "cannot read -ResultFile as UTF-8 text." }
         $text = $text -replace "`r`n", "`n"
     } elseif ($null -ne $Result) { $text = ConvertFrom-ResultArg $Result }
-    if ($null -eq $text -or -not $text.Trim()) { Stop-Refused 'complete needs a non-empty -Result (or -ResultFile).' }
+    if ($null -eq $text -or -not $text.Trim()) { Stop-Refused 'complete needs a non-empty result (-ResultStdin, -Result or -ResultFile).' }
     Invoke-Locked $Board {
         param($b, $file)
         $t = Get-OwnedTask $b $me 'complete'
@@ -541,6 +600,8 @@ function Invoke-Recover {
                 $age = ([DateTime]::UtcNow - $since).TotalMinutes
                 if ($age -lt $StaleMinutes -and -not $Force) {
                     Stop-Refused ("{0} was claimed by {1} {2:N1} min ago; it is not abandoned yet (threshold {3} min, or use -Force)." -f $Id, $t.owner, $age, $StaleMinutes) }
+                if ($t.attempts -ge $t.max_attempts -and -not $Force) {
+                    Stop-Refused "$Id has used $($t.attempts)/$($t.max_attempts) attempts; use -Force to allow one more." }
                 $why = "abandoned by $($t.owner)"
             }
             default { Stop-Refused "$Id is $($t.status); only failed or abandoned tasks can be recovered." }

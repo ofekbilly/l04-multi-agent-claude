@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Shared task board B002: 4 of 4 tasks completed.">
+<title>B002 · Red team review - milestone 7 · לוח משימות L04</title>
+<style>
+:root{--paper:#e8ecee;--sheet:#f8f9f9;--ink:#1c2630;--ink-2:#4a5964;--rule:#c9d2d8;--rain:#8a9daa;--slate:#33485b;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c;
+--serif:"Frank Ruehl CLM","FrankRuehl","David CLM","David","Times New Roman",serif;--sans:"Segoe UI","Rubik","Assistant","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;--mono:"Cascadia Mono","Consolas","DejaVu Sans Mono","Menlo","Courier New",monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#141b21;--sheet:#1b242c;--ink:#e3e8eb;--ink-2:#a9b6bf;--rule:#33414c;--rain:#5d7180;--slate:#9fb6c9;--citrus:#e9974a;--citrus-ink:#f0ad6b;--anemone:#ec6b74;--olive:#7fbf93}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+.rain{height:.8rem;background:repeating-linear-gradient(100deg,transparent 0 9px,var(--rain) 9px 10px);opacity:.55}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 3rem}
+.masthead{border-bottom:3px double var(--rule);padding-bottom:1.25rem;margin-bottom:1.75rem}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;color:var(--ink-2);font-size:.92rem;margin:0}
+.sun{width:.8rem;height:.8rem;border-radius:50%;background:var(--citrus);flex:none}
+.mono{font-family:var(--mono)}
+.id{font-family:var(--mono);font-size:.85rem;color:var(--slate);border:1px solid var(--rule);background:var(--sheet);padding:0 .5rem;border-radius:2px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.5rem 0;overflow-wrap:anywhere}
+h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2)}
+.meta b{color:var(--ink)}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;padding:0 .6rem;border-radius:999px;border:1.5px solid currentColor;line-height:1.6;white-space:nowrap}
+.chip.completed{color:var(--olive)}.chip.in_progress{color:var(--citrus-ink)}.chip.pending{color:var(--slate)}.chip.failed{color:var(--anemone)}
+.banner{margin:0 0 1.5rem;padding:.9rem 1.2rem;border:1.5px solid var(--slate);border-inline-start-width:.55rem;background:var(--sheet)}
+.banner.done{border-color:var(--olive)}
+.tasks{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.task{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--slate);padding:1rem 1.25rem}
+.task.completed{border-top-color:var(--olive)}.task.failed{border-top-color:var(--anemone)}.task.in_progress{border-top-color:var(--citrus)}
+.task-head{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.desc{margin:.6rem 0;font-weight:600}
+.facts{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-2)}
+.agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink)}
+.result{margin:.8rem 0 0;padding-inline-start:1rem;border-inline-start:3px solid var(--citrus);font-family:var(--serif);font-size:1.3rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.result.mono{font-family:var(--mono);font-size:.9rem;line-height:1.3;white-space:pre;overflow-x:auto;direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-ligatures:none}
+.err{color:var(--anemone);font-size:.9rem;margin:.6rem 0 0}
+.log{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--sheet)}
+.log th,.log td{border-bottom:1px solid var(--rule);padding:.35rem .6rem;text-align:start;vertical-align:top}
+.log td.t{font-family:var(--mono);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.scroll{overflow-x:auto}
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--sheet);padding:.4rem .8rem;z-index:1}
+.sub{font-size:.8rem;font-family:var(--sans);color:var(--ink-2);font-weight:400}
+.log caption{text-align:start;font-size:.8rem;color:var(--ink-2);padding:.3rem 0}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--rain:#8a9daa;--slate:#000;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c}.rain,.skip{display:none}.task{break-inside:avoid}.scroll{overflow:visible}}
+</style>
+</head>
+<body data-board="B002">
+<a class="skip" href="#tasks">דלגו למשימות</a>
+<div class="rain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="masthead">
+<p class="kicker"><span class="sun" aria-hidden="true"></span><span>לוח משימות משותף · <span lang="en" dir="ltr">L04 shared task board</span></span><span class="id" lang="en" dir="ltr">B002</span></p>
+<h1 dir="auto">Red team review - milestone 7</h1>
+<ul class="meta"><li>הושלמו: <b>4 מתוך 4</b></li><li>בביצוע: <b>0</b></li><li>ממתינות: <b>0</b></li><li>נכשלו: <b>0</b></li><li>עודכן: <span class="mono" dir="ltr">2026-11-30 14:01:40 UTC</span></li></ul>
+</header>
+<p class="banner done" role="status"><strong>הלוח הושלם.</strong> כל משימה בוצעה פעם אחת בדיוק. <span lang="en" dir="ltr">Every task was completed exactly once.</span></p>
+<main>
+<h2>משימות</h2>
+<div class="tasks" id="tasks">
+<article class="task completed" id="R1" data-task="R1" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">R1</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Scope for painter: HTML rendering, visual quality, accessibility, Hebrew typography and presentation. Files: Render-Round.ps1, the render part of Task-Board.ps1 (New-BoardPage and its CSS), html/*.html, docs/screenshots/*.png, tests/Test-RenderRound.ps1, docs/html-presentation-report.md. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">painter</span></li><li>זכאים: <span lang="en" dir="ltr">painter</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:57:15 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:58:44 UTC</span></li></ul>
+<p class="result mono" dir="auto" data-result="R1">FINDING 1 | severity: medium | board result rendering | evidence: Task-Board.ps1:374 every completed result is emitted as p class=result dir=rtl lang=he; CSS at :327 gives it the serif font with pre-wrap | impact: board tasks are not always Hebrew. This R1 result is English, and a painter board task could be ASCII art. Art loses its alignment in a proportional serif font, and English text tagged lang=he is read with a Hebrew voice. unicode-bidi:plaintext fixes only the alignment | suggested fix: use dir=auto without a fixed lang, and add a monospace pre variant, for example a per-task format field or a rule that detects multi-column art
+FINDING 2 | severity: low | board banner overclaims | evidence: Task-Board.ps1:356 prints Every task was completed exactly once whenever completed == total | impact: the render never checks history or attempts, so a task that was recovered and claimed again is still shown as done exactly once. The sentence states something that was not verified | suggested fix: say All N tasks completed, or derive the claim from the count of complete events in the history
+FINDING 3 | severity: low | board banner states | evidence: Task-Board.ps1:355-358 has only two states, done or The board is not complete yet | impact: a board where every task is completed or permanently failed (attempts == max) still says the board is open, which implies work is pending | suggested fix: add a third state, closed with failures, that lists the failed IDs with an anemone border
+FINDING 4 | severity: low | board page tests | evidence: tests/Test-TaskBoard.ps1:291-307 covers injection in the title, description and result, the result round-trip, offline output and LF-only output. It does not cover the error and history-detail fields, the banner states, or whether the committed html/board-B001.html is up to date. ConvertTo-HtmlText is duplicated in Render-Round.ps1:104 and Task-Board.ps1:293 | impact: regressions in the board page could go unnoticed, and the two escapers can drift apart | suggested fix: add fixtures for the err and log escaping, all three banner states, and a check of the committed page. Test both escapers with the same vectors
+FINDING 5 | severity: low | print in dark mode | evidence: the print override in Render-Round.ps1:261 resets paper, sheet, ink, ink-2, rule, art and slate but not olive, anemone, citrus or citrus-ink. Task-Board.ps1:334 resets only four tokens | impact: if the browser prints with prefers-color-scheme dark, chips, banners and agent names print in pale dark-theme colors (#7fbf93, #ec6b74, #f0ad6b) on white. The report verified print in light mode only. Plausible, not observed | suggested fix: reset every color token in @media print
+FINDING 6 | severity: low | art scaling on phones | evidence: Render-Round.ps1:240 sets font-size:min(1rem,calc((100vw - 7rem)/(var(--cols)*.6))) | impact: at 390px a 60-column art is about 7.7px tall, and at the 160-column clamp about 3px. It fits but cannot be read | suggested fix: set a floor, for example max(9px,...), and let the existing overflow-x scroll handle wider art
+FINDING 7 | severity: low | board log table accessibility | evidence: Task-Board.ps1:381 puts the table in div class=scroll with no tabindex, role or label. docs/screenshots/board-B001-mobile.png shows the details column cut off at 390px, with tall rows | impact: keyboard users cannot scroll the log horizontally. Compare the art pre, which correctly has tabindex=0. The table also has no caption, and th has no scope | suggested fix: give .scroll tabindex=0, role=region and an aria-label. Add a caption and scope=col, or stack the rows on narrow screens
+FINDING 8 | severity: low | board page parity | evidence: Task-Board.ps1:343-388 has no skip link and no meta description, and :380 uses an inline style on the h2 span. p.desc is dir=auto with no lang, and the descriptions are English in practice | impact: small inconsistencies with the round pages, and screen readers switch languages incorrectly | suggested fix: reuse the round-page head and skip link, and move the inline style into the CSS
+FINDING 9 | severity: note | decorative contrast | evidence: .num color #d97f26 on #f8f9f9 has a contrast ratio of about 2.8:1, below 3:1 for large text (Render-Round.ps1:232) | impact: none for assistive technology, because it is aria-hidden and decorative. Its visual legibility is only marginal | suggested fix: optional, use citrus-ink
+FINDING 10 | severity: note | dead code and report scope | evidence: Render-Round.ps1:443 declares $rendered but never uses it. docs/html-presentation-report.md covers milestone 5 only, while the board-B001 screenshots exist but are not described anywhere | impact: minor clean-up and traceability | suggested fix: remove the variable, and document the board-page visual check
+CORRECT: HTML escaping in both scripts, including attributes and control characters as U+FFFD. The leading-newline pre rule is handled. The art is an LTR pre that is isolated, has ligatures off, has tabindex for scrolling, and uses role=img with an escaped aria-label. lang and dir markup and bidi isolation of English spans. unicode-bidi:plaintext on the RTL poem and joke. The round status model never shows a false completed (inconsistent, missing and invalid are detected). Malformed records are refused, and the ^C\d{3}$ check guards against path traversal. Output is deterministic and LF-only, and the scripts have a BOM. Pages are offline and CSS-only, with dark-mode tokens, a print layout without split cards, and a responsive pair grid. The mobile screenshots show no page-level overflow. Test-RenderRound covers all of these.</p>
+</article>
+<article class="task completed" id="R2" data-task="R2" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">R2</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Scope for poem: documentation accuracy, agent instructions (all CLAUDE.md files, including what specialists inherit from the root CLAUDE.md), messaging protocols, usability and alignment with the course requirements. Files: README.md, HANDOFF.md, CLAUDE.md, painter/CLAUDE.md, poem/CLAUDE.md, joker/CLAUDE.md, .claude/skills/*/SKILL.md, prompts/README.md, docs/*.md. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:57:19 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:58:23 UTC</span></li></ul>
+<p class="result mono" dir="auto" data-result="R2">FINDING 1 | severity: medium | identity/instructions | evidence: CLAUDE.md &quot;Development/operator session: any other session in the project root ... You are not the master&quot;; docs/task-board-report.md &quot;the project root is master&quot; | Task-Board.ps1 takes identity from cwd, so an operator/dev session in the root is treated as master by the script and can create/add/recover/render; HANDOFF limitation 16 only mentions specialist folders | Document it in HANDOFF section 5 and add to the root CLAUDE.md operator bullets: never run Task-Board.ps1 mutating commands (create/add/recover/render); use status only, or ask master.
+FINDING 2 | severity: medium | stale guidance | evidence: HANDOFF.md Remaining milestones, section 6 (done): &quot;Recommendation: derive it from the existing round JSON ... Keep the master as the only writer&quot; | Contradicts the implemented design (workers write via the script under a lock) and confuses the next session | Delete the recommendation and the Original goal bullets, or mark them as superseded.
+FINDING 3 | severity: medium | usability/permissions | evidence: poem/CLAUDE.md &quot;Do not edit files outside poem/&quot;; HANDOFF issue 12 (an out-of-folder Read stalled joker about 4 min); this B002 review task requires reading root files | Read-only review tasks on the board make every specialist request out-of-folder reads; in manual mode each tab stalls until a human answers. The README permissions table calls it a one-off | Say in README/HANDOFF that review-type board tasks need read approval (or an additional directory / Read allow rule for the project root), and that reading outside the folder is allowed while editing is not.
+FINDING 4 | severity: low | instruction conflict | evidence: CLAUDE.md Creative rounds: &quot;Render-Round.ps1 ... That script alone writes html/&quot;; task-board SKILL.md render writes html/board-B###.html | Two scripts write html/, so the root rule is literally false and could make master refuse /task-board render | Change to: only Render-Round.ps1 and Task-Board.ps1 render write html/; never write HTML by hand.
+FINDING 5 | severity: low | doc accuracy | evidence: HANDOFF.md section 1 numbering runs 5, 6, 8, 7 | Step 8 (task board) precedes step 7 (restart an agent) | Renumber.
+FINDING 6 | severity: low | doc accuracy | evidence: prompts/README.md &quot;found all 10 identical&quot; while the same file lists 13 typed prompts; &quot;Prompts 17-26 come from ... the second computer (milestone 5)&quot; while 24-26 are milestone 6 | Counts and milestone labels disagree with the index | Fix to 13 (or state which subset was checked) and say milestones 5-6.
+FINDING 7 | severity: low | doc accuracy | evidence: prompts/README.md &quot;Both skills are tracked by Git&quot; above a table of three skills; rule example &quot;e.g. 17-&lt;short-description&gt;.md&quot; while next is 27 | Stale text after milestone 6 | Say &quot;All three skills&quot;; change the example to 27.
+FINDING 8 | severity: low | completeness | evidence: README Complete workflow lists 4 steps ending at HTML; HANDOFF section 7 dry run includes /task-board; HANDOFF section 2 describes specialist CLAUDE.md as &quot;roles, RESULT format, PING/PONG exception, REVISE&quot; | The task board (milestone 6) is missing from the end-to-end workflow and the role-file description | Add a step 5 /task-board create ... and mention the Shared task board section.
+FINDING 9 | severity: note | protocol | evidence: CLAUDE.md protocol &quot;TASK &lt;id&gt; | to: &lt;role&gt;&quot; vs creative-round SKILL.md &quot;TASK &lt;round&gt;.&lt;role&gt; | to: &lt;role&gt; | round: &lt;round&gt; | topic: &lt;topic&gt;&quot; | Compatible (the skill header is a superset) but the root says the first line is the full header | Add &quot;skills may append fields after to:&quot; to the protocol section; also list BOARD-OPEN/BOARD-REPORT there, since they are protocol messages too.
+FINDING 10 | severity: note | inheritance | evidence: CLAUDE.md top &quot;Specialist ... must ignore this file&quot;; poem/CLAUDE.md &quot;This file overrides the parent&quot; | Verified correct: specialists inherit the root text but both files disambiguate. Residual risk is only that the root operator rules (save prompts to prompts/) are also visible to specialists | Optional: prefix that bullet with &quot;Operator only&quot;.
+CORRECT: role limits consistent across poem/painter/joker CLAUDE.md, creative-round SKILL.md and README (4-line AABB/ABAB Hebrew poem; ASCII max 40x60, English words; joke max 4 lines); RESULT/REVISE formats and 3-attempt limit match; mesh-check exception is referenced identically in all specialist files and the skill; BOARD-OPEN template in task-board SKILL.md matches the message actually received and the specialist board sections (Bash tool, ../Task-Board.ps1, one BOARD-REPORT); B001 results in README, HANDOFF and task-board-report match my own submitted T1/T3 text; test counts (91, 79) consistent across README, HANDOFF and docs; 26 prompts = 13 prompts + 13 answers and 126 = 130 minus 4 startup prompts check out; native-messaging-only and no-subagent rule stated consistently.</p>
+</article>
+<article class="task completed" id="R3" data-task="R3" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">R3</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Scope for joker: concurrency, state management, failure recovery, security and edge cases. Files: Task-Board.ps1, tests/Test-TaskBoard.ps1, .claude/skills/task-board/SKILL.md, .claude/skills/creative-round/SKILL.md (round state and message validation), the input validation in Render-Round.ps1, Start-Agents.ps1, .gitignore. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:57:23 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 13:59:18 UTC</span></li></ul>
+<p class="result mono" dir="auto" data-result="R3">FINDING 1 | severity: high | result encoding | evidence: Task-Board.ps1:268-271 ConvertFrom-ResultArg decodes a double backslash as one literal backslash; BOARD-OPEN template (task-board SKILL.md:57) only says to put [backslash-n] between lines | A line that ends with a backslash, followed by the [backslash-n] separator, becomes backslash+backslash+n: decoded as one backslash plus the letter n, and the line break is lost. ASCII art often ends lines with a backslash (roofs, slopes), so painter results are silently corrupted yet stored as completed | In BOARD-OPEN tell agents to double every backslash, or to submit art/multi-line results with -ResultFile from their own folder; add a test with a line ending in a backslash.
+FINDING 2 | severity: medium | identity claim | evidence: Task-Board.ps1:16-18 no agent can act for another one; Get-CallerAgent (99-107) uses only the process working directory; show (573-581) has no Get-Me and prints the lease to anyone | Any session can run the script with its working directory set to ../painter or the root and act as that agent or as master, read the lease with show, then complete or recover. The check stops honest mistakes, not a misbehaving agent; script header and SKILL.md:12 overstate it | Reword to prevents accidental cross-agent actions; real enforcement must come from Claude Code permission rules per folder; optionally hide the lease from show.
+FINDING 3 | severity: medium | recovery attempt cap | evidence: Invoke-Recover in_progress branch (538-545) has no attempts check; Invoke-Claim (470) increments attempts without comparing to max_attempts | An abandoned task can be recovered and reclaimed without limit (attempt 4/3, 5/3...), while a failed task is capped. With the SKILL rule idle notice while owning in_progress -&gt; recover -Force, a session that keeps ending its turn loops forever | Apply the same attempts &gt;= max_attempts check (with -Force override) to abandoned recovery, or refuse claims past max_attempts.
+FINDING 4 | severity: low | malformed state | evidence: Read-Board requires owner and lease for in_progress (205) but not claimed; As-Time accepts any string (156); recover calls ParseExact on claimed (539) | in_progress with claimed null or a foreign time format makes recover throw a .NET exception (ERROR, not REFUSED); the only fix is a hand edit, which the rules forbid | Validate time strings with ParseExact in Read-Board and require claimed for in_progress.
+FINDING 5 | severity: low | dependency deadlock | evidence: Test-DepsDone (255-258) needs completed; no cancel transition; SKILL.md:80-81 re-opens once | If a dependency fails and exhausts its attempts, dependents stay pending forever; agents get NO-TASK and the board never finishes or explains why | Flag blocked tasks in status, or add a master-only cancel.
+FINDING 6 | severity: low | atomic write edge | evidence: Save-Board (239-242) File.Replace | If another process (editor, antivirus, a Read) holds the board open, Replace throws: caller gets ERROR exit 1 and a leftover .tmp. State stays consistent (good), but BOARD-OPEN does not cover ERROR lines | Retry briefly inside the lock, delete the tmp in finally, report REFUSED busy.
+FINDING 7 | severity: medium | creative-round state | evidence: creative-round SKILL.md:49 rewrite the whole file after every state change; 84-97 validation by the model; no script, lock or schema check on write | Unlike the board, round state is hand-written by the LLM; a wrong rewrite can drop rejected entries or attempts. Render-Round.ps1 only catches some inconsistencies (completed without content -&gt; missing, completed round with unfinished roles -&gt; inconsistent) | Move round transitions into a script like Task-Board.ps1; keep the model only for the content judgment.
+FINDING 8 | severity: low | sender check | evidence: creative-round SKILL.md:85-86 from-name must equal role; Start-Agents.ps1:137-140 checks duplicate names only at launch | from-name is the self-chosen --name of any local session; one started later as poem passes the check | Also compare the from pipe address with the one seen in ListAgents at round start and store it in the round JSON.
+FINDING 9 | severity: note | test gaps | evidence: tests/Test-TaskBoard.ps1 | Not tested: trailing-backslash lines (F1), abandoned recovery past max_attempts (F3), in_progress without claimed (F4), File.Replace failure. Well covered: 12-process claim and complete races, stale lease, malformed boards left unchanged, HTML escaping | Add these cases.
+FINDING 10 | severity: note | Render-Round validation | evidence: Render-Round.ps1:53 ValidatePattern on Round, 138 id regex, 449-450 file name vs record id, 104-109 escaping | Correct. The File parameter set (-Path, -OutFile) can write anywhere, acceptable for a local tool; SKILL.md keeps master on -Round only.
+FINDING 11 | severity: note | .gitignore | evidence: lines 22, 43, 44 | Covers *.tmp board temp files, boards/*.lock including .create.lock, and per-agent settings.local.json. Line 2 is redundant with line 44 (harmless). Tracked boards/*.json and html/ fit the board-is-authority design.
+CORRECT: FileShare.None OS lock released by handle (no stale lock after crash); read-validate-write inside the lock for every action; temp file + File.Replace atomic write; lease check refusing stale results after recovery; duplicate claim/complete refusal; one task per agent; dependencies only on existing tasks (no cycles); strict UTF-8 read and no rewrite of malformed boards; board id regex blocks path traversal; HTML escaping in both renderers; exit codes 0/1/3; Start-Agents duplicate-name and nested-session preflight.</p>
+</article>
+<article class="task completed" id="T4" data-task="T4" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T4</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Consolidation by master: read the three results with status -Board, check each finding against the cited file yourself, merge duplicates, mark each finding confirmed, doubtful or rejected with a short reason, and order by severity. Submit the consolidated list with complete. Do not change any file.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">master</span></li><li>זכאים: <span lang="en" dir="ltr">master</span></li><li>ניסיון: 1 / 3</li><li>תלויה ב: <span lang="en" dir="ltr">R1, R2, R3</span></li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 13:59:29 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:01:40 UTC</span></li></ul>
+<p class="result mono" dir="auto" data-result="T4">CONSOLIDATED RED-TEAM REVIEW B002 (master)
+Sources: R1 painter (10), R2 poem (10), R3 joker (11) = 31 findings, merged into 25 items. Every item was checked against the cited file and line.
+Verdicts: 24 confirmed (3 of them partly), 0 doubtful, 1 rejected.
+
+== HIGH ==
+C1 | high | CONFIRMED | result encoding (joker F1)
+- Task-Board.ps1:268-271 turns a double backslash into one backslash.
+- tests/Test-TaskBoard.ps1:214-216 even asserts that a double backslash before n gives a backslash plus the letter n.
+- So a line that ends in a backslash, followed by the newline separator, loses its line break, and the result is still stored as completed.
+- The BOARD-OPEN template (task-board SKILL.md) never says to double backslashes. ASCII art often has trailing backslashes, so this is silent corruption.
+- Fix: tell agents to use -ResultFile for multi-line or art results, or to double every backslash. Add a test.
+
+== MEDIUM ==
+C2 | medium | CONFIRMED | identity by working directory (joker F2 + poem F1, merged)
+- Get-CallerAgent (99-107) uses only the working directory.
+- Invoke-Show (573-581) has no identity check and prints the lease.
+- The header (line 18) and README:243 claim that no agent can act for another one.
+- An operator or development session in the root is master to the script, while CLAUDE.md says it is not the master.
+- HANDOFF issue 16 already admits that identity is not cryptographic, but it covers only the specialist folders.
+- Fix: reword the claim to &quot;prevents accidental cross-agent actions&quot;. Tell operator sessions to use status only. Optionally hide the lease in show.
+
+C3 | medium | CONFIRMED | abandoned recovery has no attempt cap (joker F3)
+- The in_progress branch of Invoke-Recover (538-545) has no attempts check.
+- Invoke-Claim (470) increments attempts with no maximum check, so attempt 4/3 is possible.
+- Failed tasks are capped (534).
+- Fix: apply the same cap, with a -Force override, to abandoned recovery, or refuse claims at the maximum.
+
+C4 | medium | CONFIRMED | board result markup (painter F1)
+- Task-Board.ps1:374 hard-codes dir=rtl lang=he on every result.
+- The .result CSS (327) uses a serif font with pre-wrap.
+- This very board (B002) has English results, and ASCII art would lose its alignment.
+- Fix: use dir=auto without a fixed lang, and add a monospace variant.
+
+C5 | medium | CONFIRMED, design trade-off | creative-round state written by the model (joker F7)
+- creative-round SKILL.md:49 says to rewrite the whole file after every state change, with no script and no lock.
+- Render-Round only detects some inconsistencies (167-168, 175).
+- This design was accepted in milestone 4, but it is the weakest state path.
+- Fix: a small script for round transitions, like Task-Board.ps1.
+
+C6 | medium | CONFIRMED | stale HANDOFF guidance (poem F2)
+- HANDOFF.md:194-202 still recommends deriving the board from the round JSON, with the master as the only writer.
+- That contradicts the implemented design.
+- Fix: delete it or mark it as superseded.
+
+C7 | medium | CONFIRMED (documentation gap) | reads outside the agent folder stall review tasks (poem F3)
+- Review tasks require reading files in the project root.
+- README:334 calls such reads &quot;seen once&quot;. HANDOFF issue 12 recorded a 4-minute stall.
+- Fix: state that review-type board tasks need read approval or a Read allow rule.
+
+== LOW ==
+C8 | low | CONFIRMED | boards that can never finish (joker F5 + painter F3, merged)
+- Test-DepsDone (255-258) requires completed, and there is no cancel transition.
+- Dependents of a task that failed with no attempts left stay pending forever.
+- The banner (355-358) only says &quot;not complete yet&quot;.
+- Fix: a &quot;blocked&quot; or &quot;closed with failures&quot; state in status and HTML, or a master-only cancel.
+
+C9 | low | CONFIRMED | in_progress without a claimed time (joker F4)
+- Read-Board (205) does not require claimed, and As-Time (156) accepts any string.
+- recover then calls ParseExact (539), which throws, so the output is ERROR instead of REFUSED.
+- Fix: validate the time fields in Read-Board.
+
+C10 | low | CONFIRMED | leftover temporary file (joker F6)
+- Save-Board (239-242) has no try/finally around File.Replace, so a failure leaves the .tmp file behind.
+- The board state stays consistent.
+- Fix: delete the temporary file in finally, and retry briefly.
+
+C11 | low | CONFIRMED | root CLAUDE.md says Render-Round.ps1 alone writes html/ (poem F4)
+- Task-Board.ps1 render also writes html/board-B###.html.
+- Fix: name both scripts.
+
+C12 | low | CONFIRMED | HANDOFF section 1 steps are numbered 5, 6, 8, 7 (poem F5)
+- Lines 26-33.
+- Fix: renumber.
+
+C13 | low | CONFIRMED, partly | stale text in prompts/README.md (poem F6 + F7, merged)
+- Line 21 says milestone 5 for prompts 17-26, but 24-26 belong to milestone 6.
+- Line 84 says &quot;Both skills&quot; above a table of three.
+- Line 129 gives the example &quot;17-&quot;, but the next number is 27.
+- &quot;All 10 identical&quot; (line 26) probably refers to the 10 prompts from the first computer. It is not wrong, only unexplained.
+- Fix: update the text.
+
+C14 | low | CONFIRMED | task board missing from the workflow (poem F8)
+- The README &quot;Complete workflow&quot; (319-325) has 4 steps and no /task-board.
+- The role-file row at HANDOFF:43 leaves out the board section.
+- Fix: add a workflow step and mention the board section.
+
+C15 | low | CONFIRMED | sender is checked by name only (joker F8)
+- creative-round SKILL.md:85-86 checks from-name, which each session chooses for itself.
+- Start-Agents.ps1:137-140 checks for duplicate names only at launch.
+- Fix: record the sender address seen at round start and compare against it.
+
+C16 | low | CONFIRMED, partly | board test gaps (painter F4 + joker F9, merged)
+- Not tested: a line ending in a backslash, abandoned recovery past the maximum, in_progress without claimed, a File.Replace failure, the banner states, the error field, and whether the committed html/board-B001.html is up to date.
+- ConvertTo-HtmlText is duplicated (Render-Round.ps1:104, Task-Board.ps1:293).
+- Correction: escaping of history details is covered implicitly. The add event&#39;s detail carries the injected description, and the test checks the whole page body (304).
+- Fix: add these cases, and test both escapers with the same vectors.
+
+C17 | low | CONFIRMED (code), impact not verified | printing with a dark color scheme (painter F5)
+- The print block in Render-Round.ps1:261 leaves out olive, anemone, citrus and citrus-ink.
+- Task-Board.ps1:334 resets only 4 tokens.
+- Fix: reset every color token in @media print.
+
+C18 | low | CONFIRMED | ASCII art too small on phones (painter F6)
+- The font-size formula at Render-Round.ps1:240 gives about 7.7px for 60 columns at 390px.
+- Fix: add a minimum font size and rely on the existing horizontal scroll.
+
+C19 | low | CONFIRMED | event-log table accessibility (painter F7)
+- At Task-Board.ps1:381 the .scroll div has no tabindex, role or label. The table has no caption, and th has no scope.
+- The art pre does this correctly (Render-Round.ps1:330).
+- Fix: tabindex=0, role=region, an aria-label, a caption and scope=col.
+
+C20 | low | CONFIRMED | board page differs from the round pages (painter F8)
+- No skip link and no meta description (343-347).
+- An inline style at line 380.
+- p.desc has dir=auto but no lang.
+- Fix: reuse the round-page head and CSS.
+
+== NOTE ==
+C21 | note | CONFIRMED | the .num contrast is about 2.8:1 (Render-Round.ps1:232). It is aria-hidden and decorative (308).
+
+C22 | note | CONFIRMED, partly (painter F10)
+- The variable $rendered (Render-Round.ps1:443) is never used: confirmed.
+- Rejected half: the board screenshots ARE documented, in docs/task-board-report.md:128 and README:302-304.
+
+C23 | note | CONFIRMED | protocol headers (poem F9)
+- The header in the root CLAUDE.md is a subset of the creative-round header (SKILL.md:66).
+- BOARD-OPEN and BOARD-REPORT are not listed in the protocol section.
+
+C24 | note | CONFIRMED correct
+- Inheritance of the root CLAUDE.md is disambiguated in both files (poem F10).
+- Render-Round input validation (53, 138, 449-450) is correct (joker F10).
+- .gitignore covers *.tmp, boards/*.lock (including .create.lock) and settings.local.json. Line 2 is redundant with line 44 (joker F11).
+
+== REJECTED ==
+X1 | painter F2: the banner claims &quot;completed exactly once&quot;
+- Rejected. completed is final, and complete requires in_progress, the owner and the current lease (484-488).
+- A recovered task is still completed only once, and the 8-way race test (283-289) checks this.
+- The sentence is guaranteed by the state machine.
+
+CORRECT (agreed by the reviewers and re-checked by master): FileShare.None lock with read-validate-write inside it; atomic temp-file write plus File.Replace; leases that refuse stale results; refusal of duplicate claims and completions; one task per agent; unknown dependencies refused; malformed boards refused and never rewritten; board and round ID regexes block path traversal; HTML escaping in both renderers; exit codes 0/1/3; honest round status in Render-Round; Start-Agents duplicate-name and nested-session preflight; role limits and the RESULT, REVISE and BOARD-OPEN formats consistent across the files.
+</p>
+</article>
+</div>
+<h2 id="log-title">יומן אירועים <span class="sub" lang="en" dir="ltr">event log</span></h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="log-title"><table class="log"><caption>כל שינוי מצב בלוח, לפי סדר הזמן</caption><thead><tr><th scope="col">זמן</th><th scope="col">סוכן</th><th scope="col">פעולה</th><th scope="col">משימה</th><th scope="col">פרטים</th></tr></thead><tbody>
+<tr><td class="t">2026-11-30 13:53:34 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">create</td><td lang="en" dir="ltr"></td><td dir="auto">Red team review - milestone 7</td></tr>
+<tr><td class="t">2026-11-30 13:57:03 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">R1</td><td dir="auto">Scope for painter: HTML rendering, visual quality, accessibility, Hebrew typography and presentation. Files: Render-Round.ps1, the render part of Task-Board.ps1 (New-BoardPage and its CSS), html/*.html, docs/screenshots/*.png, tests/Test-RenderRound.ps1, docs/html-presentation-report.md. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</td></tr>
+<tr><td class="t">2026-11-30 13:57:04 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">R2</td><td dir="auto">Scope for poem: documentation accuracy, agent instructions (all CLAUDE.md files, including what specialists inherit from the root CLAUDE.md), messaging protocols, usability and alignment with the course requirements. Files: README.md, HANDOFF.md, CLAUDE.md, painter/CLAUDE.md, poem/CLAUDE.md, joker/CLAUDE.md, .claude/skills/*/SKILL.md, prompts/README.md, docs/*.md. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</td></tr>
+<tr><td class="t">2026-11-30 13:57:05 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">R3</td><td dir="auto">Scope for joker: concurrency, state management, failure recovery, security and edge cases. Files: Task-Board.ps1, tests/Test-TaskBoard.ps1, .claude/skills/task-board/SKILL.md, .claude/skills/creative-round/SKILL.md (round state and message validation), the input validation in Render-Round.ps1, Start-Agents.ps1, .gitignore. Red-team review, read-only. Inspect the actual files in the project root, one level above your folder. Read them; do not edit any file and do not run any command other than the Task-Board claim and complete commands. Challenge assumptions, do not manufacture criticism, and state explicitly which parts are correct. Submit with complete -Result: at most 12 findings, under 6000 characters, one finding per block, blocks separated by \n, in this form: FINDING n | severity: high, medium, low or note | area | evidence: file and line or quoted text | impact | suggested fix. End with one line: CORRECT: the components you verified as correct.</td></tr>
+<tr><td class="t">2026-11-30 13:57:05 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T4</td><td dir="auto">Consolidation by master: read the three results with status -Board, check each finding against the cited file yourself, merge duplicates, mark each finding confirmed, doubtful or rejected with a short reason, and order by severity. Submit the consolidated list with complete. Do not change any file.</td></tr>
+<tr><td class="t">2026-11-30 13:57:15 UTC</td><td><span class="agent" lang="en" dir="ltr">painter</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">R1</td><td dir="auto">attempt 1, lease 1691360a</td></tr>
+<tr><td class="t">2026-11-30 13:57:19 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">R2</td><td dir="auto">attempt 1, lease 705f7190</td></tr>
+<tr><td class="t">2026-11-30 13:57:23 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">R3</td><td dir="auto">attempt 1, lease f246cab5</td></tr>
+<tr><td class="t">2026-11-30 13:58:23 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">R2</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:58:44 UTC</td><td><span class="agent" lang="en" dir="ltr">painter</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">R1</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:59:18 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">R3</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 13:59:29 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T4</td><td dir="auto">attempt 1, lease 3bbbabbb</td></tr>
+<tr><td class="t">2026-11-30 14:01:40 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T4</td><td dir="auto"></td></tr>
+</tbody></table></div>
+</main>
+<footer class="foot"><p>מקור: <code lang="en" dir="ltr">boards/B002.json</code> · נוצר על ידי <code lang="en" dir="ltr">Task-Board.ps1 render</code>. כל טקסט עבר קידוד HTML ומוצג כפי שנשמר.</p></footer>
+</div>
+</body>
+</html>

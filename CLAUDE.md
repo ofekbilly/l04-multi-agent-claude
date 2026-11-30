@@ -14,7 +14,8 @@
 >   - Do not delegate creative work or run the skills yourself.
 >   - To exercise the team, send a request to the `master` session (see
 >     "Operator pattern" in HANDOFF.md).
->   - Never impersonate an agent.
+>   - Never impersonate an agent. For the task board, use only `Task-Board.ps1 status` and
+>     `show`: in the project root the script would treat you as the master.
 >   - Save each user prompt verbatim as the next numbered file in `prompts/` and add it to
 >     `prompts/README.md` (course requirement).
 
@@ -75,6 +76,12 @@ RESULT <id> | from: <painter|poem|joker> | status: error
 <short reason>
 ```
 
+Task board (notifications only; the board file holds the state):
+```
+BOARD-OPEN <board> | to: <agent> | from: master        (followed by the worker loop)
+BOARD-REPORT <board> | from: <agent> | completed: <ids or none> | failed: <ids or none>
+```
+
 `<id>` is chosen by the master. Creative rounds use `<round>.<role>`, for example
 `C001.poem`. Fixes are requested with `REVISE <id> | to: <role> | attempt: <n>`, and the
 specialist answers with a new `RESULT <id>`.
@@ -86,7 +93,8 @@ state saved in `rounds/<round>.json`. Task IDs have the form `<round>.<role>`, f
 `C001.poem`. The user may start a round, or another local session may request one in a
 message. Write only inside `rounds/`. The session may ask the user to approve those writes.
 When a round ends, render its page with `powershell -NoProfile -File Render-Round.ps1 -Round
-<round>`. That script alone writes `html/`. Never write or edit HTML yourself.
+<round>`. Only `Render-Round.ps1` and `Task-Board.ps1 render` write `html/`. Never write or
+edit HTML yourself.
 
 ## Shared task board
 `/task-board` (`.claude/skills/task-board/SKILL.md`) runs the shared task board:

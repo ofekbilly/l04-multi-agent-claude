@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Shared task board B003: 5 of 5 tasks completed.">
+<title>B003 · מבחן התאוששות - milestone 7 · לוח משימות L04</title>
+<style>
+:root{--paper:#e8ecee;--sheet:#f8f9f9;--ink:#1c2630;--ink-2:#4a5964;--rule:#c9d2d8;--rain:#8a9daa;--slate:#33485b;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c;
+--serif:"Frank Ruehl CLM","FrankRuehl","David CLM","David","Times New Roman",serif;--sans:"Segoe UI","Rubik","Assistant","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;--mono:"Cascadia Mono","Consolas","DejaVu Sans Mono","Menlo","Courier New",monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#141b21;--sheet:#1b242c;--ink:#e3e8eb;--ink-2:#a9b6bf;--rule:#33414c;--rain:#5d7180;--slate:#9fb6c9;--citrus:#e9974a;--citrus-ink:#f0ad6b;--anemone:#ec6b74;--olive:#7fbf93}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+.rain{height:.8rem;background:repeating-linear-gradient(100deg,transparent 0 9px,var(--rain) 9px 10px);opacity:.55}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 3rem}
+.masthead{border-bottom:3px double var(--rule);padding-bottom:1.25rem;margin-bottom:1.75rem}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;color:var(--ink-2);font-size:.92rem;margin:0}
+.sun{width:.8rem;height:.8rem;border-radius:50%;background:var(--citrus);flex:none}
+.mono{font-family:var(--mono)}
+.id{font-family:var(--mono);font-size:.85rem;color:var(--slate);border:1px solid var(--rule);background:var(--sheet);padding:0 .5rem;border-radius:2px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.5rem 0;overflow-wrap:anywhere}
+h2{font-family:var(--serif);font-size:1.5rem;margin:2rem 0 .8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--ink-2)}
+.meta b{color:var(--ink)}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;padding:0 .6rem;border-radius:999px;border:1.5px solid currentColor;line-height:1.6;white-space:nowrap}
+.chip.completed{color:var(--olive)}.chip.in_progress{color:var(--citrus-ink)}.chip.pending{color:var(--slate)}.chip.failed{color:var(--anemone)}
+.banner{margin:0 0 1.5rem;padding:.9rem 1.2rem;border:1.5px solid var(--slate);border-inline-start-width:.55rem;background:var(--sheet)}
+.banner.done{border-color:var(--olive)}
+.tasks{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.task{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--slate);padding:1rem 1.25rem}
+.task.completed{border-top-color:var(--olive)}.task.failed{border-top-color:var(--anemone)}.task.in_progress{border-top-color:var(--citrus)}
+.task-head{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.desc{margin:.6rem 0;font-weight:600}
+.facts{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--ink-2)}
+.agent{font-family:var(--mono);font-weight:700;color:var(--citrus-ink)}
+.result{margin:.8rem 0 0;padding-inline-start:1rem;border-inline-start:3px solid var(--citrus);font-family:var(--serif);font-size:1.3rem;line-height:1.9;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.result.mono{font-family:var(--mono);font-size:.9rem;line-height:1.3;white-space:pre;overflow-x:auto;direction:ltr;text-align:left;unicode-bidi:isolate;font-variant-ligatures:none}
+.err{color:var(--anemone);font-size:.9rem;margin:.6rem 0 0}
+.log{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--sheet)}
+.log th,.log td{border-bottom:1px solid var(--rule);padding:.35rem .6rem;text-align:start;vertical-align:top}
+.log td.t{font-family:var(--mono);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.scroll{overflow-x:auto}
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2)}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--sheet);padding:.4rem .8rem;z-index:1}
+.sub{font-size:.8rem;font-family:var(--sans);color:var(--ink-2);font-weight:400}
+.log caption{text-align:start;font-size:.8rem;color:var(--ink-2);padding:.3rem 0}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+@media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--rain:#8a9daa;--slate:#000;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c}.rain,.skip{display:none}.task{break-inside:avoid}.scroll{overflow:visible}}
+</style>
+</head>
+<body data-board="B003">
+<a class="skip" href="#tasks">דלגו למשימות</a>
+<div class="rain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="masthead">
+<p class="kicker"><span class="sun" aria-hidden="true"></span><span>לוח משימות משותף · <span lang="en" dir="ltr">L04 shared task board</span></span><span class="id" lang="en" dir="ltr">B003</span></p>
+<h1 dir="auto">מבחן התאוששות - milestone 7</h1>
+<ul class="meta"><li>הושלמו: <b>5 מתוך 5</b></li><li>בביצוע: <b>0</b></li><li>ממתינות: <b>0</b></li><li>נכשלו: <b>0</b></li><li>עודכן: <span class="mono" dir="ltr">2026-11-30 14:20:45 UTC</span></li></ul>
+</header>
+<p class="banner done" role="status"><strong>הלוח הושלם.</strong> כל משימה בוצעה פעם אחת בדיוק. <span lang="en" dir="ltr">Every task was completed exactly once.</span></p>
+<main>
+<h2>משימות</h2>
+<div class="tasks" id="tasks">
+<article class="task completed" id="T1" data-task="T1" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T1</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines) about rain in Jerusalem. Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 14:13:00 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:13:03 UTC</span></li></ul>
+<p class="result" dir="auto" data-result="T1">גשם על אבן
+סמטאות העיר העתיקה
+נוצצות בזהב</p>
+</article>
+<article class="task completed" id="T2" data-task="T2" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T2</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines) about the Mediterranean sea in winter. Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">joker</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 14:13:05 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:13:08 UTC</span></li></ul>
+<p class="result" dir="auto" data-result="T2">גלים אפורים
+מכים בחוף הריק
+שחף לבדו</p>
+</article>
+<article class="task completed" id="T3" data-task="T3" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T3</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Write one short original Hebrew haiku (3 lines) about the Negev desert at night. Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 14:13:06 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:13:09 UTC</span></li></ul>
+<p class="result" dir="auto" data-result="T3">חול קר ושקט
+מעל הנגב נפרשים
+אלפי כוכבים</p>
+</article>
+<article class="task completed" id="T4" data-task="T4" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T4</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Planned live failure-and-recovery test. If the claim output says attempt 1, do not write anything: run the fail command with -Reason &#39;planned failure test (attempt 1)&#39;. If it says attempt 2 or higher, write one short original Hebrew haiku (3 lines) about snow on the Hermon. Hebrew only, no title.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">poem</span></li><li>זכאים: <span lang="en" dir="ltr">poem, joker</span></li><li>ניסיון: 2 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 14:13:29 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:13:33 UTC</span></li></ul>
+<p class="result" dir="auto" data-result="T4">שלג על חרמון
+פסגה לבנה בשקט
+החורף נושם</p>
+</article>
+<article class="task completed" id="T5" data-task="T5" data-status="completed">
+<div class="task-head"><span class="id" lang="en" dir="ltr">T5</span><span class="chip completed">הושלמה · <span lang="en">completed</span></span></div>
+<p class="desc" dir="auto">Draw a small original ASCII art cat (at most 6 lines, at most 30 columns) whose ears or tail use backslash characters. Printable ASCII only.</p>
+<ul class="facts"><li>בעלים: <span class="agent" lang="en" dir="ltr">painter</span></li><li>זכאים: <span lang="en" dir="ltr">painter</span></li><li>ניסיון: 1 / 3</li><li>נלקחה: <span class="mono" dir="ltr">2026-11-30 14:13:10 UTC</span></li><li>הסתיימה: <span class="mono" dir="ltr">2026-11-30 14:20:45 UTC</span></li></ul>
+<p class="result mono" dir="auto" data-result="T5">  /\_/\
+ ( o.o )
+  &gt; ^ &lt;     \
+ /     \     )
+(       )___/
+ &quot;     &quot;</p>
+</article>
+</div>
+<h2 id="log-title">יומן אירועים <span class="sub" lang="en" dir="ltr">event log</span></h2>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="log-title"><table class="log"><caption>כל שינוי מצב בלוח, לפי סדר הזמן</caption><thead><tr><th scope="col">זמן</th><th scope="col">סוכן</th><th scope="col">פעולה</th><th scope="col">משימה</th><th scope="col">פרטים</th></tr></thead><tbody>
+<tr><td class="t">2026-11-30 14:12:39 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">create</td><td lang="en" dir="ltr"></td><td dir="auto">מבחן התאוששות - milestone 7</td></tr>
+<tr><td class="t">2026-11-30 14:12:47 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T1</td><td dir="auto">Write one short original Hebrew haiku (3 lines) about rain in Jerusalem. Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 14:12:48 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T2</td><td dir="auto">Write one short original Hebrew haiku (3 lines) about the Mediterranean sea in winter. Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 14:12:49 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T3</td><td dir="auto">Write one short original Hebrew haiku (3 lines) about the Negev desert at night. Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 14:12:49 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T4</td><td dir="auto">Planned live failure-and-recovery test. If the claim output says attempt 1, do not write anything: run the fail command with -Reason &#39;planned failure test (attempt 1)&#39;. If it says attempt 2 or higher, write one short original Hebrew haiku (3 lines) about snow on the Hermon. Hebrew only, no title.</td></tr>
+<tr><td class="t">2026-11-30 14:12:50 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">add</td><td lang="en" dir="ltr">T5</td><td dir="auto">Draw a small original ASCII art cat (at most 6 lines, at most 30 columns) whose ears or tail use backslash characters. Printable ASCII only.</td></tr>
+<tr><td class="t">2026-11-30 14:13:00 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T1</td><td dir="auto">attempt 1, lease e8d171c9</td></tr>
+<tr><td class="t">2026-11-30 14:13:03 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T1</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 14:13:05 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T2</td><td dir="auto">attempt 1, lease 4cc2dfbd</td></tr>
+<tr><td class="t">2026-11-30 14:13:06 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T3</td><td dir="auto">attempt 1, lease 7950d21a</td></tr>
+<tr><td class="t">2026-11-30 14:13:08 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T2</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 14:13:09 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T3</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 14:13:09 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T4</td><td dir="auto">attempt 1, lease 937ad678</td></tr>
+<tr><td class="t">2026-11-30 14:13:10 UTC</td><td><span class="agent" lang="en" dir="ltr">painter</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T5</td><td dir="auto">attempt 1, lease e730cda5</td></tr>
+<tr><td class="t">2026-11-30 14:13:12 UTC</td><td><span class="agent" lang="en" dir="ltr">joker</span></td><td lang="en" dir="ltr">fail</td><td lang="en" dir="ltr">T4</td><td dir="auto">planned failure test (attempt 1)</td></tr>
+<tr><td class="t">2026-11-30 14:13:20 UTC</td><td><span class="agent" lang="en" dir="ltr">master</span></td><td lang="en" dir="ltr">recover</td><td lang="en" dir="ltr">T4</td><td dir="auto">failed: planned failure test (attempt 1); previous owner joker; planned failure test: recover after attempt 1</td></tr>
+<tr><td class="t">2026-11-30 14:13:29 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">claim</td><td lang="en" dir="ltr">T4</td><td dir="auto">attempt 2, lease b8644922</td></tr>
+<tr><td class="t">2026-11-30 14:13:33 UTC</td><td><span class="agent" lang="en" dir="ltr">poem</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T4</td><td dir="auto"></td></tr>
+<tr><td class="t">2026-11-30 14:20:45 UTC</td><td><span class="agent" lang="en" dir="ltr">painter</span></td><td lang="en" dir="ltr">complete</td><td lang="en" dir="ltr">T5</td><td dir="auto"></td></tr>
+</tbody></table></div>
+</main>
+<footer class="foot"><p>מקור: <code lang="en" dir="ltr">boards/B003.json</code> · נוצר על ידי <code lang="en" dir="ltr">Task-Board.ps1 render</code>. כל טקסט עבר קידוד HTML ומוצג כפי שנשמר.</p></footer>
+</div>
+</body>
+</html>

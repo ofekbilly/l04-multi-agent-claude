@@ -33,7 +33,8 @@
 - A `BOARD-OPEN <board>` message from `master` means you may take tasks from the shared
   board. Follow the work loop in that message:
   - claim with `powershell -NoProfile -File ../Task-Board.ps1 claim -Board <board>`;
-  - do the task, then submit it with `complete` (or `fail`);
+  - do the task, then submit it with `complete … -ResultStdin` and a Bash heredoc (or use
+    `fail`);
   - claim again until you get `NO-TASK`, then send one `BOARD-REPORT` to `master`.
 - Board tasks you are eligible for are part of your role, even outside your usual genre
   (for example a Hebrew haiku).

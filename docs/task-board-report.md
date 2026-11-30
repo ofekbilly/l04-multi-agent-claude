@@ -1,5 +1,16 @@
 # Shared Task Board Report — Milestone 6
 
+> **Updated in milestone 7.** The red-team review found that `-Result` could silently drop
+> backslashes, for example in ASCII art.
+> - **Workers now submit results with a Bash heredoc** (`-ResultStdin`), which stores them
+>   byte-exact.
+> - **Writes retry** while another program holds the board file.
+> - **Abandoned recovery respects the attempt limit.**
+> - **Results render by direction:** RTL serif for Hebrew, monospace LTR otherwise.
+>
+> The milestone 6 evidence below is unchanged. See
+> [`infrastructure-review-report.md`](infrastructure-review-report.md).
+
 **Verdict: ✅ Done.**
 - **The board:** a persistent shared task board (`boards/B###.json`) with OS-level locking.
 - **Real agents:** two independent specialist sessions, `poem` and `joker`, ran the

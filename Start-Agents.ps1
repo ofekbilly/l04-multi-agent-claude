@@ -151,6 +151,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Agent') {
     if ($env:CLAUDECODE -or $env:CLAUDE_CODE_CHILD_SESSION) {
         Write-Warning 'This shell inherited a Claude session environment, so this agent will run as a child session that cannot be reached for messaging.'
     }
+    # Restarting a single agent with -Role skips the launcher preflight, so check here that
+    # the name is free: two sessions with one name make SendMessage addressing ambiguous.
+    $claudeCmd = Get-Command claude -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($claudeCmd -and (@(Get-RunningAgentNames $claudeCmd.Source) -contains $Role)) {
+        Write-Host "A session named '$Role' is already running. Close it first. Nothing was started." -ForegroundColor Red
+        return
+    }
     & claude --name $Role --permission-mode $PermissionMode (Get-StartupPrompt $Role)
     Write-Host "Claude session '$Role' ended. You can close this tab." -ForegroundColor Yellow
     return

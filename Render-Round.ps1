@@ -258,7 +258,7 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--citrus);outline
 .foot p{margin:.25rem 0}
 .foot code{font-family:var(--mono);font-size:.78rem;overflow-wrap:anywhere}
 @media print{
-  :root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--art-bg:#fff;--art-ink:#000;--slate:#000}
+  :root{--paper:#fff;--sheet:#fff;--ink:#000;--ink-2:#333;--rule:#999;--art-bg:#fff;--art-ink:#000;--slate:#000;--rain:#8a9daa;--citrus:#d97f26;--citrus-ink:#99500f;--anemone:#b12f39;--olive:#3c6a4c}
   @page{margin:15mm}
   body{font-size:11pt}
   .rain,.skip,.backlink{display:none}
@@ -440,7 +440,6 @@ function Resolve-Out([string] $P) { $ExecutionContext.SessionState.Path.GetUnres
 
 # --- Main -------------------------------------------------------------------------------
 $failed = 0
-$rendered = New-Object System.Collections.Generic.List[object]
 
 function Invoke-Render([string] $File, [string] $Target, [string] $ExpectedId, [bool] $IndexLink) {
     try {

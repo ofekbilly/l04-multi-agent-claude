@@ -5,25 +5,28 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **26 user inputs:** 13 typed or pasted prompts (one of them typed mid-turn) and 13 answers
+- **32 user inputs:** 14 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
-  01–16 come from the first computer (milestones 1–4), 17–26 from the second computer
-  (milestones 5–6).
-- **126 inter-agent messages, 14 task-board commands run by the agents, and 4 agent startup
-  prompts,** in [`agent-communication/`](agent-communication/).
+  - 01–16 come from the first computer (milestones 1–4).
+  - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
+    27–32 milestone 7.
+- **186 inter-agent messages, 56 `Task-Board.ps1`/`Render-Round.ps1` commands run by the
+  agents, and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
+  (logs 01–12).
 
 All times are UTC on 2026-11-30.
 
 ## How the prompts were recovered
 - **Source:** the development session's transcript, the only development session for this
-  project on the first computer (milestones 1–4, handoff, and prompt 16). Prompts 17–26 come
-  from the single development session on the second computer (milestone 5), exported the same
-  way by a script. The four agent sessions' transcripts on each computer were used for agent
+  project on the first computer (milestones 1–4, handoff, and prompt 16). Prompts 17–32 come
+  from the single development session on the second computer (milestones 5–7), exported the
+  same way by a script. The four agent sessions' transcripts on each computer were used for agent
   communication.
 - **User prompts:** the transcript's user records whose content is a plain string. The CLI
   wraps pasted text in invisible `<pasted_content id="…">` tags. Those tags were removed,
-  and the text between them is kept byte for byte. A check after export compared every
-  prompt file with its transcript text and found all 10 **identical**.
+  and the text between them is kept byte for byte. A check after export compared each
+  prompt file with its transcript text. All 10 typed prompts from the first computer, and the
+  milestone prompts 17, 24 and 27 from the second, are **identical** to the transcript.
 - **Answers:** the user's selection or typed note from each `AskUserQuestion` dialog
   (`toolUseResult.answers`). The question is included for context, marked as written by
   Claude.
@@ -64,6 +67,12 @@ All times are UTC on 2026-11-30.
 | 24 | [24-milestone6-task-board.md](24-milestone6-task-board.md) | 13:07:57 | 6 | Prompt | Milestone 6 specification: shared task board, autonomous coordination, duplicate prevention, four-season demo, documentation and push |
 | 25 | [25-answer-permission-allow-rule.md](25-answer-permission-allow-rule.md) | 13:33:45 | 6 | Answer | Permission decision: a narrow, git-ignored local allow rule for `Task-Board.ps1` only |
 | 26 | [26-answer-agents-relaunched.md](26-answer-agents-relaunched.md) | 13:34:47 | 6 | Answer | Launcher step: the four agents were restarted to load the new role instructions and rule |
+| 27 | [27-milestone7-red-team-final.md](27-milestone7-red-team-final.md) | 13:50:54 | 7 | Prompt | Milestone 7 specification: independent red-team review, corrective engineering, live regression, final documentation and push |
+| 28 | [28-answer-review-read-access.md](28-answer-review-read-access.md) | 13:52:42 | 7 | Answer | Permission decision: read-only local access (`additionalDirectories`) for the three reviewers |
+| 29 | [29-answer-approve-master-add-command.md](29-answer-approve-master-add-command.md) | 13:57:03 | 7 | Answer | Permission decision: approve the master's review-task command (a shell variable bypassed the allow rule, finding O2) |
+| 30 | [30-answer-agents-restarted.md](30-answer-agents-restarted.md) | 14:10:24 | 7 | Answer | Launcher step: the agents were restarted after the corrections |
+| 31 | [31-answer-approve-round-c004.md](31-answer-approve-round-c004.md) | 14:11:48 | 7 | Answer | Permission decision: approve the master's `rounds/` writes and renderer command for C004 |
+| 32 | [32-answer-approve-painter-heredoc.md](32-answer-approve-painter-heredoc.md) | 14:20:46 | 7 | Answer | Permission decision: approve painter's heredoc submission of its ASCII art on B003 (finding O3) |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -79,16 +88,20 @@ Each file lists the messages in send order.
 | [06-mesh-check-R1452.md](agent-communication/06-mesh-check-R1452.md) | 5 | Full-mesh check R1452 on the second computer: operator request, MESH-START, 12 PING, 12 PONG, reports, result | 32 |
 | [07-creative-round-C003.md](agent-communication/07-creative-round-C003.md) | 5 | Creative round C003 "גשם ראשון": operator request, 3 TASK, 3 RESULT, summary with the renderer output | 8 |
 | [08-task-board-B001.md](agent-communication/08-task-board-B001.md) | 6 | Shared task board B001 (four-season haiku):<ul><li>Messages: operator request, 2 BOARD-OPEN, 2 BOARD-REPORT, summary.</li><li>All 14 `Task-Board.ps1` commands the agents ran (master 4, poem 5, joker 5), with their outputs.</li></ul> | 6 + 14 commands |
+| [09-red-team-review-B002.md](agent-communication/09-red-team-review-B002.md) | 7 | Red-team review committee on board B002: 3 read-only reviews and the master's consolidation (task T4, depending on R1–R3) | 8 + 17 commands |
+| [10-mesh-check-M7A.md](agent-communication/10-mesh-check-M7A.md) | 7 | Live regression: full-mesh check M7A after the fixes, 12/12 | 32 |
+| [11-creative-round-C004.md](agent-communication/11-creative-round-C004.md) | 7 | Live regression: creative round C004 "נר חנוכה", rendered by the master | 8 + 1 command |
+| [12-task-board-B003.md](agent-communication/12-task-board-B003.md) | 7 | Live regression: board B003 with a planned failure, recovery and re-claim, plus heredoc art | 12 + 24 commands |
 
 ## Skills (the prompts that agents execute)
-Both skills are tracked by Git. They are the reusable instructions the `master` session
+All three skills are tracked by Git. They are the reusable instructions the `master` session
 follows.
 
 | Skill | Location | Created / changed by prompt | Used in |
 |---|---|---|---|
-| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06` |
-| `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6) | `agent-communication/08` |
-| `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07` |
+| `/mesh-check [run-id]` | [`.claude/skills/mesh-check/SKILL.md`](../.claude/skills/mesh-check/SKILL.md) | 12 (milestone 3); unchanged since | `agent-communication/02`, `03`, `06`, `10` |
+| `/task-board status \| create \| start \| recover \| render` | [`.claude/skills/task-board/SKILL.md`](../.claude/skills/task-board/SKILL.md) | 24 (milestone 6); 27 changed the worker loop to heredoc submission (`-ResultStdin`) and full commands | `agent-communication/08`, `09`, `12` |
+| `/creative-round <topic> \| status \| resend <role> \| close \| render [<round>]` | [`.claude/skills/creative-round/SKILL.md`](../.claude/skills/creative-round/SKILL.md) | 13 (milestone 4); 17 added the "HTML page" section and `render` | `agent-communication/04`, `05`, `07`, `11` |
 
 The skill calls a deterministic script rather than a prompt:
 [`Render-Round.ps1`](../Render-Round.ps1) (created by prompt 17) turns `rounds/<id>.json` into
@@ -126,7 +139,7 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number, e.g. `17-<short-description>.md`, with the same header table
+1. Create the next number (next: `33-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).
