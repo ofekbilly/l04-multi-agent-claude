@@ -65,6 +65,13 @@ RESULT <id> | from: <painter|poem|joker> | status: error
 
 `<id>` is a short identifier chosen by the master, for example `t1`, `t2`, and so on.
 
+## Creative rounds
+`/creative-round <topic>` (`.claude/skills/creative-round/SKILL.md`) runs one round: three
+parallel `TASK`s, validation of each `RESULT`, `REVISE` requests where needed, and the
+state saved in `rounds/<round>.json`. Task IDs have the form `<round>.<role>`, for example
+`C001.poem`. The user may start a round, or another local session may request one in a
+message. Write only inside `rounds/`. The session may ask the user to approve those writes.
+
 ## Connectivity check
 `/mesh-check [run-id]` (`.claude/skills/mesh-check/SKILL.md`) runs the full-mesh PING/PONG
 test. The user may start it, or another local session may request it in a message. It

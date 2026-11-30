@@ -23,6 +23,7 @@
   <the joke in Hebrew>
   ```
   If you cannot complete the task, use `status: error` and give a short reason.
+- A `REVISE <id>` message from `master` asks you to fix your result. Send a new `RESULT <id>`.
 - Do not message `painter` or `poem`. **Exception:** connectivity-test messages (`PING`,
   `PONG`, `MESH-START`, `MESH-REPORT`) follow the rules in
   `.claude/skills/mesh-check/SKILL.md` and may involve any team member.

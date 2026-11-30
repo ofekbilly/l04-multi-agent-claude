@@ -118,6 +118,49 @@ Last verified result: **12/12** in two runs. See
 **On another computer:** clone the repo, run `.\Start-Agents.ps1` from a normal terminal,
 wait for the four `ready` lines, then run `/mesh-check` in the master tab.
 
+## Creative rounds
+In the **master** tab:
+
+```
+/creative-round חורף ישראלי
+```
+
+| Command | Effect |
+|---|---|
+| `/creative-round <topic>` | Start a round: check that all agents are listed, send 3 TASKs in one turn, collect the results |
+| `/creative-round status` | Show the open round's state |
+| `/creative-round resend <role>` | Send a silent specialist its TASK again |
+| `/creative-round close` | End the open round; roles still `pending` become `incomplete` |
+
+**Protocol.** IDs have the form `<round>.<role>`, for example `C001.poem`.
+- `TASK C001.poem | to: poem | round: C001 | topic: ...`, followed by explicit
+  requirements, from master to the specialist.
+- `RESULT C001.poem | from: poem | status: ok`, followed by the work only, from the
+  specialist to master.
+- `REVISE C001.poem | to: poem | attempt: 2`, followed by the reason. The master asks for a
+  fix and never edits the work itself. There are at most 3 attempts.
+
+The master checks the sender (`from-name`), the round ID, duplicates and the content:
+- painter: ASCII only, at most 40×60;
+- poem: exactly 4 Hebrew rhyming lines;
+- joker: Hebrew, at most 4 lines;
+- all three: relevant to the topic.
+
+Rejected messages are logged and never answered. TASKs are sent with
+`notify_when_idle`. A specialist that goes idle without a result gets one automatic resend.
+Idle notices are not guaranteed, so `status`, `resend` and `close` are the manual fallback.
+
+**Output.** `rounds/<round>.json` (UTF-8) is the input for the milestone 5 HTML page:
+```json
+{ "schema": 1, "round": "C001", "topic": "…", "status": "pending|completed|incomplete",
+  "results": { "painter|poem|joker": { "status": "pending|completed|invalid|incomplete",
+                                       "attempts": 1, "content": "…", "note": "" } },
+  "rejected": [ { "from": "…", "header": "…", "reason": "duplicate|stale|wrong-sender|unrelated" } ] }
+```
+In `manual` mode the master asks you to approve its writes to `rounds/`.
+
+Results so far: [`docs/creative-rounds-report.md`](docs/creative-rounds-report.md).
+
 ## Milestones
 
 | # | Milestone | Status |
@@ -125,7 +168,7 @@ wait for the four `ready` lines, then run `/mesh-check` in the master tab.
 | 1 | Repo structure, agent roles (`CLAUDE.md`), README, `.gitignore`, handoff | ✅ Done |
 | 2 | Terminal launcher `Start-Agents.ps1`: four named, interactive sessions in their own directories, all in the same permission mode, with preflight checks | ✅ Done |
 | 3 | Full-mesh PING/PONG with native `ListAgents`/`SendMessage`, the `/mesh-check` skill, and a verified report (12/12) | ✅ Done |
-| 4 | Task orchestration: master delegates one combined request and collects all three results | ⏳ |
+| 4 | `/creative-round`: parallel delegation, validation, round state in `rounds/<id>.json` | ✅ Done |
 | 5 | HTML output: master combines the results into an HTML page | ⏳ |
 | 6 | Shared task board for task status | ⏳ |
 | 7 | Final review, documentation and submission | ⏳ |

@@ -24,6 +24,7 @@
   <the ASCII art>
   ```
   If you cannot complete the task, use `status: error` and give a short reason.
+- A `REVISE <id>` message from `master` asks you to fix your result. Send a new `RESULT <id>`.
 - Do not message `poem` or `joker`. **Exception:** connectivity-test messages (`PING`,
   `PONG`, `MESH-START`, `MESH-REPORT`) follow the rules in
   `.claude/skills/mesh-check/SKILL.md` and may involve any team member.
