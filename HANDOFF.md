@@ -13,10 +13,13 @@
     coverage; C0 fails a must-pass screen and needs change control; no rescoring.
   - The reading-scale rule in the report-publisher Skill was applied by the operator with the
     user's approval, after the publisher's edit was denied.
-- **Gates:** G1–G4 and G7–G12 all **PASS** (`report/qa/gates.md`).
+- **Gates:** G1–G4 and G7–G12 all **PASS** (`report/qa/gates.md`); G5 and G6 are best-effort
+  (PRD §15). Findings: 116 recorded, all verified, 0 open; 0 `TO-VERIFY`/`TO-FILL` placeholders.
   - G9: two fresh clones of `a5ac240` give the same page count and the same text SHA-256 `d613979c…`.
     The PDFs differ only in the trailer `/ID`.
-- **Students only:** lecturer access to the repository, the eight-character group code, the
+- **Repository:** `https://github.com/ofekbilly/project-sentinel-multi-agent`, **public** (verified on
+  GitHub at prompt 51).
+- **Students only (administrative, not yet done):** lecturer access to the repository, the eight-character group code, the
   `<code>-ex02.pdf` form from the Word template, the self-grade, and separate Moodle uploads.
 
 ## Milestone 13 state (prompts 46–47, first computer)
@@ -216,7 +219,7 @@ unchanged, and the demo team supports it as well.
 
 This file is self-contained: you do not need any earlier conversation or session history.
 
-Repo: `https://github.com/ofekbilly/project-sentinel-multi-agent` (private, branch `main`).
+Repo: `https://github.com/ofekbilly/project-sentinel-multi-agent` (public, branch `main`).
 
 ---
 

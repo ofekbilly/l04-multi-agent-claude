@@ -95,6 +95,7 @@ All times are UTC on 2026-11-30.
 | 48 | [48-milestone14-student-review-final.md](48-milestone14-student-review-final.md) | 14:51:25 | 14 | Prompt | Student review H01–H18 of the M13 candidate, incidents, author names, final corrections, G9/G10 and publication |
 | 49 | [49-set-remote-url.md](49-set-remote-url.md) | 18:53:22 | 14 | Prompt | Point `origin` at the project-sentinel GitHub repository |
 | 50 | [50-post-rename-verification.md](50-post-rename-verification.md) | 19:00:24 | 14 | Prompt | Correct `origin` to project-sentinel-multi-agent, update active repo links, commit and push |
+| 51 | [51-final-readme-consistency.md](51-final-readme-consistency.md) | 19:18:46 | 14 | Prompt | Final README/HANDOFF status consistency update (milestones table, QA totals, public visibility, Moodle still pending) |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.

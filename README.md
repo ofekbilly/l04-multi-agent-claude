@@ -11,8 +11,21 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: all 14 milestones done. The final report is [`report/main.pdf`](report/main.pdf)**
-> (60 pages, a clean LuaLaTeX build, reproduced from two fresh clones).
+> **Status: project production is complete — 14/14 milestones done. The final report is
+> [`report/main.pdf`](report/main.pdf)** (60 pages, all eight chapters, a clean LuaLaTeX build).
+> - **Team:** six independent academic agents and 15 Skills ([`report/SKILLS.md`](report/SKILLS.md)).
+> - **QA:** 116 findings recorded (F-001 to F-116), all 116 **verified**; 0 open findings;
+>   0 `TO-VERIFY` / `TO-FILL` placeholders; seven student-reported incident investigations
+>   (INC-001 to INC-007), all verified.
+> - **Gates:** G1–G4 and G7–G12 **PASS**; G5 and G6 are best-effort gates (PRD §15).
+> - **Reproducibility (G9):** two fresh-clone builds of `a5ac240` give the same page count and the
+>   same text SHA-256: content-identical PDFs, not byte-identical (only the trailer `/ID` differs).
+> - **Repository:** [github.com/ofekbilly/project-sentinel-multi-agent](https://github.com/ofekbilly/project-sentinel-multi-agent)
+>   (public, branch `main`).
+> - **Remaining, students only (administrative, not yet done):** the Moodle submission — the
+>   `<code>-ex02.pdf` form, the self-grade and the separate uploads.
+>
+> History by milestone:
 > - **Milestone 14:** the students reviewed the M13 candidate
 >   ([`report/qa/student-review/SR-M13.md`](report/qa/student-review/SR-M13.md), H01–H18,
 >   student-discovered). Board B011 verified each item
@@ -20,7 +33,7 @@ deliberately **not** used as a substitute for separate sessions.
 >   ones through the Skills, the CLS, the shared design data and the figure sources. F-102 to
 >   F-116 are verified. Root-cause incidents are in [`INC-001` to `INC-007`](report/qa/incidents/).
 >   The author names are on the title page. Gates G2, G3, G4, G7, G8, G9, G10, G11 and G12
->   **PASS** ([`gates.md`](report/qa/gates.md)).
+>   **PASS** ([`gates.md`](report/qa/gates.md)). CLS v0.14.
 > - **Milestone 13:** integration and a full QA round (board B010; F-090 to F-101).
 > - **Milestone 12:** **ch5** Alternatives and architecture (8 pp.), **ch6** Work plan (5 pp.) and
 >   **ch7** Risks (4 pp.); an early draft of ch8, the executive summary and the abbreviations.
@@ -59,7 +72,7 @@ deliberately **not** used as a substitute for separate sessions.
 >   - a real Detector → Fixer → verification workflow: **38 findings, 36 verified**;
 >   - **gate G1 PASS** after three QA rounds.
 > - **Automated tests:** 117 + 107 = 224 passing (milestone 11).
-> - **Next:** chapter production (milestones 10–14), see [`report/PLAN.md`](report/PLAN.md).
+> - **Plan:** milestones 9–14 followed [`report/PLAN.md`](report/PLAN.md); all are complete.
 
 ## Academic production team (milestone 9)
 | Session | Responsibility | Skills |
@@ -449,9 +462,13 @@ team/<role>/  report/                                  academic team (M9) and th
 | 8 | Assignment 02 requirements, expert committee (B004), Project Sentinel PRD, production plan | ✅ |
 | 9 | Professional academic team, 15 Skills, `report/` foundation, `sentinel.cls` v0.4, Python, QA workflow, gate G1 PASS | ✅ |
 | 10 | Research foundation (14 verified sources), ch1–ch2, figures 1.1, 2.1, 2.2, QA, gates G2–G4 PASS | ✅ |
-| 11–12 | Chapters, Python graphs, TikZ illustrations | ⬜ |
-| 13 | Full QA, red team, incident investigations | ⬜ |
-| 14 | Final PDF, README evidence, reproducibility, submission | ⬜ |
+| 11 | Literature and flagship paper (ch3), market (ch4), 24 verified sources, board B008, F-055–F-077 verified, CLS v0.11, gates G2–G4 and G11 (partial) PASS | ✅ |
+| 12 | Alternatives and architecture (ch5), work plan (ch6), risks (ch7), Python graphs and TikZ figures, board B009, F-078–F-089 verified, CLS v0.12 | ✅ |
+| 13 | Integration of all eight chapters, full QA and red-team round (board B010), F-090–F-101 verified, CLS v0.13 | ✅ |
+| 14 | Student review (H01–H18), incidents INC-001–INC-007, F-102–F-116 verified (board B011), final 60-page PDF, two fresh-clone builds (G9), README evidence (G10); all gates except best-effort G5–G6 PASS | ✅ |
+
+Project production is complete. The Moodle submission (form, self-grade, uploads) is a
+remaining administrative action for the students and has not been recorded here as done.
 
 Portability rules: no absolute paths, usernames, credentials or machine settings in tracked
 files. Personal settings go in git-ignored `settings.local.json` / `CLAUDE.local.md`. Raw
