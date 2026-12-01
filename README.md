@@ -11,14 +11,17 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: report production, milestone 13 of 14 done (submission candidate, not yet final).**
-> - **Milestone 13:** ch8, the executive summary (290 words, 7 keywords) and the abbreviations
->   are finalized; all TO-VERIFY markers are closed honestly; one full `qa-super` round runs on
->   board B010 (10/10), with an independent red team. F-090 to F-101 are verified. G2, G3, G4, G7,
->   G8 and G11 **PASS**. **G12 is NOT PASSED** until a student-found fault is recorded as an
->   incident. 57 pages, CLEAN, CLS v0.13. Candidate:
->   `report/intermediate/Project-Sentinel-M13-submission-candidate.pdf`. The author names are
->   still `TO-FILL`.
+> **Status: all 14 milestones done. The final report is [`report/main.pdf`](report/main.pdf)**
+> (60 pages, a clean LuaLaTeX build, reproduced from two fresh clones).
+> - **Milestone 14:** the students reviewed the M13 candidate
+>   ([`report/qa/student-review/SR-M13.md`](report/qa/student-review/SR-M13.md), H01–H18,
+>   student-discovered). Board B011 verified each item
+>   ([`SR-M13-verification.md`](report/qa/findings/SR-M13-verification.md)) and fixed the confirmed
+>   ones through the Skills, the CLS, the shared design data and the figure sources. F-102 to
+>   F-116 are verified. Root-cause incidents are in [`INC-001` to `INC-007`](report/qa/incidents/).
+>   The author names are on the title page. Gates G2, G3, G4, G7, G8, G9, G10, G11 and G12
+>   **PASS** ([`gates.md`](report/qa/gates.md)).
+> - **Milestone 13:** integration and a full QA round (board B010; F-090 to F-101).
 > - **Milestone 12:** **ch5** Alternatives and architecture (8 pp.), **ch6** Work plan (5 pp.) and
 >   **ch7** Risks (4 pp.); an early draft of ch8, the executive summary and the abbreviations.
 >   All numbers come from one module, `sentinel_plan.py`, with assertions, independently
@@ -82,6 +85,14 @@ deliberately **not** used as a substitute for separate sessions.
   usage-limit interruption and how the team recovered from it.
 - **Demo team:** the creative demo (master, painter, poem, joker) is unchanged.
 
+**Final report ([`report/main.pdf`](report/main.pdf), milestone 14). These are genuine page renders:**
+
+| Title page with the author names | Python sensitivity graph (Figure 5.2) and the original TikZ architecture diagram (Figure 5.3) | Python Gantt with the critical path (Figure 6.2) | Python risk heat matrix, before and after mitigation (Figure 7.1) |
+|---|---|---|---|
+| ![Title page](docs/screenshots/report-final-title.png) | ![Sensitivity and architecture](docs/screenshots/report-final-sensitivity-architecture.png) | ![Gantt](docs/screenshots/report-final-gantt.png) | ![Risk heat matrix](docs/screenshots/report-final-risk-heatmap.png) |
+
+Earlier snapshots from milestones 9 to 12 follow, for the record.
+
 | Typography test (CLS v0.4): Hebrew with English terms, numbers, currency, a Slate assumption box and lists | Table (caption above, status cue) and a Python graph labelled SYNTHETIC |
 |---|---|
 | ![Mixed Hebrew-English page](docs/screenshots/typography-v04-mixed-text.png) | ![Table and graph page](docs/screenshots/typography-v04-table-graph.png) |
@@ -106,6 +117,14 @@ The agent team built here now produces the course's **preliminary report** (דו
 proactive failure prevention* (in Hebrew: מערכת מבוססת צוות סוכני בינה מלאכותית לחיזוי
 סיכונים ומניעת כשלים בפרויקטים ארגוניים). The report **plans** the proposed system; the
 system itself is not implemented.
+
+**Two different things, kept apart:**
+- **Implemented (this repository):** the report-production infrastructure. It has independent
+  Claude Code sessions, native messaging, the task board, Skills, the `sentinel.cls` class, the
+  build and QA tools, and the QA records. All of it ran for real, with logs.
+- **Proposed only (the report's subject):** the enterprise Project Sentinel system. Its
+  architecture, numbers, schedule and risks are design judgements or ILLUSTRATIVE values. Nothing
+  in the report is an empirical result of Sentinel.
 
 | Document | Content |
 |---|---|

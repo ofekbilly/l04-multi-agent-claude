@@ -1,6 +1,25 @@
 # Handoff
 
-## ▶ Current state: milestone 13 done (prompts 46–47, first computer)
+## ▶ Current state: milestone 14 done, the project is complete (prompt 48)
+- **Final report:** `report/main.pdf`: 60 pages, a clean build, CLS v0.14, with the author names
+  (Itamar Tal, Ofek Hamami) and no ID numbers. Board **B011 is 20/20**.
+- **Student review:**
+  - The review itself, H01–H18, is in `report/qa/student-review/SR-M13.md`; the students state
+    they found every item themselves.
+  - Verification is in `report/qa/findings/SR-M13-verification.md`.
+  - F-102 to F-116 are verified. **INC-001 to INC-007** group the confirmed faults by root cause,
+    and all are verified.
+  - Recorded director decisions: REQ-05 is kept, restated independently of the solution, at 100%
+    coverage; C0 fails a must-pass screen and needs change control; no rescoring.
+  - The reading-scale rule in the report-publisher Skill was applied by the operator with the
+    user's approval, after the publisher's edit was denied.
+- **Gates:** G1–G4 and G7–G12 all **PASS** (`report/qa/gates.md`).
+  - G9: two fresh clones of `a5ac240` give the same page count and the same text SHA-256 `d613979c…`.
+    The PDFs differ only in the trailer `/ID`.
+- **Students only:** lecturer access to the repository, the eight-character group code, the
+  `<code>-ex02.pdf` form from the Word template, the self-grade, and separate Moodle uploads.
+
+## Milestone 13 state (prompts 46–47, first computer)
 - **Repository.** The milestone 13 commit follows `f80c705`. Board **B010 is 10/10**; nothing is
   in progress. The six academic agents were launched fresh on this computer. `-Resume` was not
   used because the only local history was from M9–M10.

@@ -63,5 +63,5 @@ board was used.
 - [ ] The page count of 60 is above the PLAN target of 35–40 pages; accepted. Review only if the course requires it
 
 ## M14 – publish
-- [ ] Fresh-clone rebuild ×2 (G9); README with real screenshots (G10); final PDF committed; push
+- [x] Fresh-clone rebuild ×2: G9 PASS, content-identical, with the byte difference only in the PDF /ID trailer; README with screenshots of the final report: G10 PASS; `report/main.pdf` committed; pushed
 - [ ] Students: repository access, `<code>-ex02.pdf` form, self-grade, separate uploads

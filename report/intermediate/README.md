@@ -7,4 +7,4 @@
 | `Project-Sentinel-M12-intermediate.pdf` | 12 | ch1–ch7 complete: **ch5** Alternatives and architecture (8 pp.), **ch6** Work plan (5 pp.), **ch7** Risks (4 pp.); an **early, not yet QA-checked** draft of ch8, the executive summary and the abbreviations; author names still `TO-FILL`. 53 pages; CLS v0.12; gates G2, G3, G4, G11-partial PASS (board B009) | `tools/build.ps1 -Target main`, 2026-12-01 |
 | `Project-Sentinel-M13-submission-candidate.pdf` | 13 | **Submission candidate, not final.** ch1–ch8 and the front matter complete except the author names (`TO-FILL`); 0 TO-VERIFY; full QA round, F-090 to F-101 verified. 57 pages; CLS v0.13; gates G2, G3, G4, G7, G8, G11 PASS, G12 NOT PASSED (board B010) | `tools/build.ps1 -Target main`, 2026-12-01 |
 
-The final report will be `report/main.pdf` (milestone 14). These snapshots document progress only.
+The final report is `report/main.pdf` (milestone 14, 60 pages). These snapshots document progress only and are not the submission.

@@ -50,7 +50,7 @@ waits idle.
 | **M11** Wave 2 | about 2.5 h | ch3 (9 pp.), ch4 | Literature-matrix table; market radar + scatter; TAM/SAM/SOM layers | Detect/fix ch3–4 | Review ch3–4 | Gates |
 | **M12** Wave 3 | about 2.5 h | ch5, ch6, ch7 | Score bar + sensitivity; architecture/data flow; WBS tree; Gantt; risk heat matrix | Detect/fix ch5–7 | Review ch5–7 | Gates |
 | **M13** Integration and full QA | about 1.5 h | ch8, front matter (summary, keywords, abbreviations) | Final layout pass | Full `qa-super` round on `main`; incident records for human-found faults | Whole-report review | G7, G8, G11, G12 |
-| **M14** Publish | about 1 h | – | Final PDF; screenshots | Reproducibility check (G9) | – | G9, G10; push |
+| **M14** Publish | about 1 h | – | Final PDF; screenshots | Reproducibility check (G9) | – | G9, G10; push. **Done 2026-12-01**: the student review SR-M13 was corrected on board B011, and all gates G1–G4 and G7–G12 PASS |
 
 The waves can overlap. The writer starts the next wave as soon as it has submitted the previous
 chapters, while QA runs on them.
