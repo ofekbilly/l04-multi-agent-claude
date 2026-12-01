@@ -92,9 +92,12 @@ board per wave, as in B007.
 - **Course materials:** the git-ignored `academic/sources/` extracts exist only on the first
   computer. Copy them if needed; they are copyrighted and must never be committed.
 
-**Pending enhancement (not implemented):** `Start-Agents.ps1 -Team academic -Resume`, to restore
-the six agent sessions on the same computer. For example, it could pass the newest session ID per
-role to `claude --resume` with the same `--name`, so an agent keeps its context after a restart.
+**Launcher `-Resume` (added in milestone 11):** `.\Start-Agents.ps1 -Team academic -Resume` resumes
+each agent's most recent local session with `claude --continue` in its own folder and the same
+`--name` and permission mode, so the messaging addresses are unchanged. An agent with no local
+history on this computer and account starts fresh (`-CheckOnly` prints which). Sessions never move
+between computers. The duplicate-name refusal and the default behaviour without `-Resume` are
+unchanged, and the demo team supports it as well.
 
 ---
 

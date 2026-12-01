@@ -32,6 +32,13 @@
     academic: the Project Sentinel report team (milestone 9) - director, writer, publisher,
     detector, fixer, redteam, each in team/<role>/.
 
+.PARAMETER Resume
+    Resume each agent's most recent local session (claude --continue in the agent's own
+    directory) instead of starting a fresh one. The --name, directory and permission mode
+    are unchanged, so messaging addresses stay the same. An agent with no local session
+    history on this computer and account starts fresh. Sessions never move between
+    computers or accounts. Duplicate names are still refused by the preflight.
+
 .PARAMETER Role
     Internal. Used by the launcher to start one agent inside its own tab or window.
 
@@ -41,6 +48,8 @@
     .\Start-Agents.ps1 -CheckOnly
 .EXAMPLE
     .\Start-Agents.ps1 -Team academic
+.EXAMPLE
+    .\Start-Agents.ps1 -Team academic -Resume
 #>
 [CmdletBinding(DefaultParameterSetName = 'Launch')]
 param(
@@ -56,6 +65,8 @@ param(
 
     [ValidateSet('manual', 'acceptEdits', 'auto', 'dontAsk')]
     [string] $PermissionMode = 'manual',
+
+    [switch] $Resume,
 
     [Parameter(ParameterSetName = 'Agent', Mandatory)]
     [ValidateSet('master', 'painter', 'poem', 'joker', 'director', 'writer', 'publisher', 'detector', 'fixer', 'redteam')]
@@ -100,6 +111,15 @@ function Get-StartupPrompt([string] $Name) {
     "Do not use any tools now. Reply with exactly one line: " +
     "'$Name ready - waiting for TASK messages from master.' " +
     "Then wait for incoming messages."
+}
+
+# True when this computer's Claude Code has saved session history for the agent's directory.
+# Claude Code stores sessions in <config>/projects/<cwd with non-alphanumerics as '-'>/*.jsonl.
+function Test-AgentHistory([string] $Name) {
+    $config = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
+    $key = (Get-AgentDir $Name) -replace '[^A-Za-z0-9]', '-'
+    $dir = Join-Path (Join-Path $config 'projects') $key
+    [bool](Get-ChildItem -LiteralPath $dir -Filter '*.jsonl' -File -ErrorAction SilentlyContinue | Select-Object -First 1)
 }
 
 # Returns the role names that already have a running Claude Code CLI session with that
@@ -183,7 +203,16 @@ if ($PSCmdlet.ParameterSetName -eq 'Agent') {
         Write-Host "A session named '$Role' is already running. Close it first. Nothing was started." -ForegroundColor Red
         return
     }
-    & claude --name $Role --permission-mode $PermissionMode (Get-StartupPrompt $Role)
+    $resumeArgs = @()
+    if ($Resume) {
+        if (Test-AgentHistory $Role) {
+            $resumeArgs = @('--continue')
+            Write-Host "Resuming the most recent local session of '$Role'." -ForegroundColor Cyan
+        } else {
+            Write-Host "No local session history for '$Role' on this computer. Starting a fresh session." -ForegroundColor Yellow
+        }
+    }
+    & claude @resumeArgs --name $Role --permission-mode $PermissionMode (Get-StartupPrompt $Role)
     Write-Host "Claude session '$Role' ended. You can close this tab." -ForegroundColor Yellow
     return
 }
@@ -193,6 +222,12 @@ if (-not (Test-Preflight)) {
     Write-Host 'Preflight failed. Nothing was launched.' -ForegroundColor Red
     exit 1
 }
+if ($Resume) {
+    foreach ($name in $Agents.Keys) {
+        $mode = if (Test-AgentHistory $name) { 'resume latest local session' } else { 'fresh (no local history)' }
+        Write-Host "  [INFO] $name`: $mode"
+    }
+}
 if ($CheckOnly) {
     Write-Host 'Preflight passed (-CheckOnly: nothing launched).' -ForegroundColor Green
     return
@@ -201,6 +236,7 @@ if ($CheckOnly) {
 $shellExe = if (Get-Command pwsh -CommandType Application -ErrorAction SilentlyContinue) {
     'pwsh' } else { 'powershell' }
 $script = $PSCommandPath
+$resumeFlag = if ($Resume) { ' -Resume' } else { '' }
 $wt = if (-not $NoWindowsTerminal) {
     Get-Command wt -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 }
@@ -209,15 +245,15 @@ $wt = if (-not $NoWindowsTerminal) {
 if ($wt -and $Root -notmatch ';') {
     $tabs = foreach ($name in $Agents.Keys) {
         "new-tab --title `"$Label - $name`" --suppressApplicationTitle -d `"$(Get-AgentDir $name)`" " +
-        "$shellExe -NoLogo -NoExit -File `"$script`" -Role $name -PermissionMode $PermissionMode"
+        "$shellExe -NoLogo -NoExit -File `"$script`" -Role $name -PermissionMode $PermissionMode$resumeFlag"
     }
     Start-Process -FilePath $wt.Source -ArgumentList ('-w new ' + ($tabs -join ' ; '))
     Write-Host "Opened a Windows Terminal window with tabs: $(($Agents.Keys) -join ', ')."
 }
 else {
     foreach ($name in $Agents.Keys) {
-        Start-Process -FilePath $shellExe -WorkingDirectory (Get-AgentDir $name) -ArgumentList @(
-            '-NoLogo', '-NoExit', '-File', "`"$script`"", '-Role', $name, '-PermissionMode', $PermissionMode)
+        Start-Process -FilePath $shellExe -WorkingDirectory (Get-AgentDir $name) -ArgumentList (@(
+            '-NoLogo', '-NoExit', '-File', "`"$script`"", '-Role', $name, '-PermissionMode', $PermissionMode) + @(if ($Resume) { '-Resume' }))
     }
     Write-Host "Opened PowerShell windows: $(($Agents.Keys) -join ', ')."
 }

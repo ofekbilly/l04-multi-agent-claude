@@ -44,7 +44,10 @@ deliberately **not** used as a substitute for separate sessions.
 | `redteam` | Independent critical review | `report-redteam` |
 
 - **Running it:** start the team with `.\Start-Agents.ps1 -Team academic`. Each session runs in
-  `team/<role>/` with its own role file.
+  `team/<role>/` with its own role file. After a restart on the **same** computer and account,
+  `.\Start-Agents.ps1 -Team academic -Resume` resumes each agent's most recent local session
+  (`claude --continue` in its own folder, same `--name`); an agent without local history starts
+  fresh. Sessions never move between computers or accounts, and running names are still refused.
 - **Coordination:** the shared task board, `director` being the coordinator.
 - **Skills:** listed with their files in [`report/SKILLS.md`](report/SKILLS.md).
 - **Registers:** defects in [`report/qa/`](report/qa/README.md), quality gates in
