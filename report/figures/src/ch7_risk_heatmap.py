@@ -59,6 +59,6 @@ axes[0].set_ylabel("Probability P", fontsize=7)
 fig.legend([Patch(facecolor=C["BreachRed"], alpha=0.22), Patch(facecolor=C["Paper"])],
            [f"critical: R = P x I >= {p.R_CRITICAL}", f"R < {p.R_CRITICAL}"],
            loc="outside lower center", ncol=2, fontsize=6.5,
-           title="ILLUSTRATIVE: design judgement; numbers = risk IDs [02 = AI-02]; "
-                 "* = P TO-VERIFY; small corner number = R", title_fontsize=6)
+           title="ILLUSTRATIVE: design judgement; numbers = risk IDs [02 = AI-02]\n"
+                 "* = P with no checked basis; small corner number = R", title_fontsize=6)
 print("wrote", s.save(fig, "ch7_risk_heatmap").name)

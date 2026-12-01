@@ -43,14 +43,19 @@ board was used.
 
 ## M13 – open from wave 3
 - [x] Operator independent recomputation of `sentinel_plan.py` (totals, interior sensitivity ties, CPM forward/backward pass, all 18 R and residual R): all match; intermediate PDF `report/intermediate/Project-Sentinel-M12-intermediate.pdf` (53 pp.)
-- [ ] Layout: Table 6.1 (WBS) starts about a quarter page down on PDF p.42 (float placement, cosmetic); check in the M13 qa-super round
-- [ ] Remaining TO-VERIFY markers in the chapters (see `grep TO-VERIFY report/chapters`) must close or be qualified before submission (CS-6)
-- [ ] QA of the ch8 summary, abbreviations and abstract (BOOK p.34 item 1)
+- [x] Layout: Table 6.1 on p.42 judged cosmetic in B010 D1 (float-page centring); no finding
+- [x] TO-VERIFY markers closed in B010 W1: 0 in the sources and 0 in the PDF [V1]
+- [x] QA of the ch8 summary, abbreviations and abstract (BOOK p.34 item 1) [B010 D1, R1, V1]
 
-## M13 – integration
-- [ ] writer: ch8, executive summary (250–350 words), keywords, abbreviations
-- [ ] Full `qa-super` round on `main`; incident record for every human-found fault; zero TO-VERIFY
-- [ ] Gates G7, G8, G11, G12
+## M13 – integration (board B010)
+- [x] writer: ch8, executive summary (290 words in V1), 7 keywords, abbreviations [W1, W2]
+- [x] Full `qa-super` round on `main`: F-090 to F-101 all verified; zero TO-VERIFY; 57 pages, build clean
+- [x] Gates G2, G3, G4, G7, G8, G11: PASS [gates.md, 2026-12-01 M13]
+- [ ] **G12 NOT PASSED:** report/qa/incidents is empty. A student review must find faults and record each one as an incident. Do not create an incident from an AI-found finding.
+- [ ] Students: replace the TO-FILL author names in report/front/metadata.tex, with no ID numbers (human dependency, outside G7)
+- [ ] qa-scan has no content or claim-wording family [F-090 preventive action recommended]; report/tools is outside the fixer's scope, so assign it in M14 if wanted
+- [ ] The page count of 57 is above the PLAN target of 35–40 pages; accepted in M13. Review only if the course requires it.
+- [x] Operator: PRD v1.3 (§15 page target aligned with D-02), RTM v2.5 statuses, candidate PDF `report/intermediate/Project-Sentinel-M13-submission-candidate.pdf`, B010 communications in `prompts/agent-communication/20-academic-team-B010.md`
 
 ## M14 – publish
 - [ ] Fresh-clone rebuild ×2 (G9); README with real screenshots (G10); final PDF committed; push

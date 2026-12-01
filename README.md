@@ -11,7 +11,14 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: report production, milestone 12 of 14 done.**
+> **Status: report production, milestone 13 of 14 done (submission candidate, not yet final).**
+> - **Milestone 13:** ch8, the executive summary (290 words, 7 keywords) and the abbreviations
+>   are finalized; all TO-VERIFY markers are closed honestly; one full `qa-super` round runs on
+>   board B010 (10/10), with an independent red team. F-090 to F-101 are verified. G2, G3, G4, G7,
+>   G8 and G11 **PASS**. **G12 is NOT PASSED** until a student-found fault is recorded as an
+>   incident. 57 pages, CLEAN, CLS v0.13. Candidate:
+>   `report/intermediate/Project-Sentinel-M13-submission-candidate.pdf`. The author names are
+>   still `TO-FILL`.
 > - **Milestone 12:** **ch5** Alternatives and architecture (8 pp.), **ch6** Work plan (5 pp.) and
 >   **ch7** Risks (4 pp.); an early draft of ch8, the executive summary and the abbreviations.
 >   All numbers come from one module, `sentinel_plan.py`, with assertions, independently

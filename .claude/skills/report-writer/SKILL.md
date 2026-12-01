@@ -11,6 +11,9 @@ and `../../report/PLAN.md`. Keep the chapter skeleton's sections unless the Dire
 ## Language and style (BOOK s.11.2, PRD CS-1)
 - Formal Hebrew, **third person only**, measured and fact-based; no marketing language, no first person.
 - First use of a technical term: Hebrew term, then the English term in `\en{...}` in parentheses.
+- **Terminology [F-101]:** predictive = `לחיזוי` / `חיזויי`, never `חזוי` / `חזויה` [= predicted, the output
+  of a forecast]. Predictive machine learning = `למידת מכונה קלאסית לחיזוי`. Grep for `חזוי` before
+  handing in; the summary uses the same term as the chapters.
 
 ## BiDi markup (BOOK Prompt B1; use ONLY the CLS commands, never invent new ones)
 | Content | Command |
@@ -42,6 +45,13 @@ into the maqaf. Choose the label once and use it the same way in the text, the t
   `tabularx` at `\textwidth` with `X` columns, or `p{..}` columns whose widths plus the other columns
   fit. Build main after adding or widening a table, and treat any `Overfull \hbox` in it as your own
   compile error.
+- **Wrapped table cells [F-095]:** `sentinel.cls` v0.13 sets `p` and `X` cells ragged in every `table`,
+  `tabular` and `tabularx`. Never add `\justifying` or a column type that justifies; if wide word gaps show
+  in a table on the page image, report it to the Fixer as a CLS fault.
+- **No control characters [F-092]:** a source file contains no byte below 0x20 other than tab, LF and the
+  CR of a CRLF line end. A tool that interprets escapes turns `\r`, `\t`, `\n`, `\f` of `\ref`, `\textbf`,
+  `\num`, `\footnote` into control bytes, and the build gives no warning. After any scripted write, check
+  that each `\ref{` count is unchanged and that no CR stands inside a line.
 - Every figure and table is referenced (`\ref`) **and explained** in a sentence before it (BOOK 11.1).
 - Boxes: `assumption` for every assumption or unverified figure, `sentinelinsight`, `riskalert`,
   `aiforecast`, `definition`.
@@ -58,9 +68,14 @@ Before writing a cited sentence, compare it with the supporting sentence recorde
 - **Use the source's own verb and strength.** If the abstract states something as background or
   motivation [`although`, `often`, `it is known that`], write `מציינים`, `לפי`, never `מצא` / `הראה`.
   `מצא` / `הראה` only for the study's own result.
-- **Frequency, causal and transfer claims** [`לעיתים קרובות`, `גורם ל`, `נשען על`, `מוכח`, `מבוסס`]
+- **Frequency, causal and transfer claims** [`לעיתים קרובות`, `לרוב`, `בדרך כלל`, `ברוב`, `במקרים רבים`,
+  `שכיח`, `נפוץ`, `תמיד`, `בפועל`, `גורם ל`, `נשען על`, `מוכח`, `מבוסס`]
   need a source whose read text states exactly that. Otherwise write them as a design assumption in an
   `assumption` box or as a hypothesis [`ההנחה היא`, `ההשערה היא`].
+  **Mandatory self-check before handing in any chapter or front/ file [F-090, F-091]:** grep the file for
+  these words and resolve each hit [cited with matching source text, attributed, negated, or rewritten as
+  assumption]. The executive summary repeats the chapters' evidence position: a claim that is an assumption
+  in ch1/ch2 stays an assumption there, in the same wording.
 - **Transfer limit:** a source studied in another population or setting [megaprojects, benchmark tasks,
   offline testing] is cited with that setting named [`כפי שתועד בפרויקטי ענק`], and its transfer to
   Sentinel is a hypothesis, not support [`שואבים השראה מ-`, not `נשענים על`].
@@ -210,3 +225,9 @@ Keep `../../report/research/sources.md` as the single register of every source c
    removed or its claim rewritten. Report the count [cites, entries] in the board result.
 2. Build (`sentinel-board` tools), fix your own compile errors only, and report the chapter, pages, figures
    needed from the Publisher and open TO-VERIFY items in your board result. Do not review your own chapter.
+3. **Summary consistency [F-094, F-096, F-097]:** when the executive summary is written or changed, check
+   each count, name and capability in it against the chapter that owns it [milestones vs ch6 table,
+   duration incl. pre-semester tasks vs ch6 Gantt, switchable components stated as conditional, risk
+   count vs ch7]. The summary never states more than the chapter.
+4. **No TO-VERIFY in figure text [F-093]:** a figure legend or label uses reader wording [`ללא בסיס שנבדק`
+   / `no checked basis`], never the marker `TO-VERIFY`; markers belong only in sources.md and code comments.

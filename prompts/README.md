@@ -90,6 +90,8 @@ All times are UTC on 2026-11-30.
 | 43 | [43-handoff-to-partner-computer.md](43-handoff-to-partner-computer.md) | 23:58:08 | Handoff | Prompt | Stop before milestone 11; lightweight handoff to the partner's computer and account |
 | 44 | [44-milestone11-partner-takeover-ch3-ch4.md](44-milestone11-partner-takeover-ch3-ch4.md) | 00:34:46 | 11 | Prompt | Partner takeover on the second computer: sync, restore the academic team, `-Resume` launcher option, ch3 and ch4 |
 | 45 | [45-milestone12-chapters-5-7.md](45-milestone12-chapters-5-7.md) | 10:58:59 | 12 | Prompt | Milestone 12 under deadline and token constraints: ch5 alternatives and architecture, ch6 work plan, ch7 risks, TO-VERIFY closure, early ch8 draft |
+| 46 | [46-milestone13-integration-qa.md](46-milestone13-integration-qa.md) | 13:34:32 | 13 | Prompt | Takeover back on the first computer: sync, restore the team, finalize ch8 and front matter, close TO-VERIFY markers, one full QA round, gates G7/G8/G11/G12, M13 submission candidate |
+| 47 | [47-milestone13-launch-confirmation.md](47-milestone13-launch-confirmation.md) | 13:38:58 | 13 | Prompt | Team launched; author names given as placeholders only; proceed with M13 |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.

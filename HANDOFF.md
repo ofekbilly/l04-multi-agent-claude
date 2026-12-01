@@ -1,6 +1,35 @@
 # Handoff
 
-## ▶ Current state: milestone 12 done (prompt 45)
+## ▶ Current state: milestone 13 done (prompts 46–47, first computer)
+- **Repository.** The milestone 13 commit follows `f80c705`. Board **B010 is 10/10**; nothing is
+  in progress. The six academic agents were launched fresh on this computer. `-Resume` was not
+  used because the only local history was from M9–M10.
+- **Report.** `report/main.tex` builds **57 pages, CLEAN** (0 errors, undefined, missing glyphs or
+  overfull boxes; biber clean), CLS **v0.13**. ch1–ch8 are complete. The executive summary has
+  290 words and 7 keywords, and the abbreviations are final. **0 TO-VERIFY** in the sources and the
+  PDF: thresholds now have validation tasks T2.2, T4.1 and T4.2; GOV-08, MOD-16 and APR-18 are
+  preliminary design estimates validated in T1.0; PRT-15's second partner is an open assumption.
+  Candidate: `report/intermediate/Project-Sentinel-M13-submission-candidate.pdf`. It is **not**
+  the final submission.
+- **QA.** F-090 (the "לרוב מאוחר מדי" recurrence in the abstract, found by an external
+  AI-assisted review of the M12 ZIP) to F-101 are all verified. Root cause of F-090: the X1 draft
+  had no QA, B009 D1 was scoped to ch5–ch7, qa-scan has no claim-wording family, and the writer
+  did not apply the existing F-049 rule. Prevention: the F-049 word list was extended, with a
+  mandatory grep self-check (report-writer Skill). RT-B010-R1 was triaged into F-096 to F-101.
+  Table 6.1 on p.42 was judged cosmetic, so no finding. PRD **v1.3** (§15 page target aligned with
+  D-02; no criterion changed); RTM **v2.5**.
+- **Gates** (`report/qa/gates.md`): G2, G3, G4, G7, G8, G11 (all 7 p.34 items) **PASS**. **G12 NOT
+  PASSED**: `report/qa/incidents/` is empty, and no AI finding was relabelled as a student one.
+- **Human dependencies.** (1) The author names in `report/front/metadata.tex` are still `TO-FILL`
+  (the names arrived as placeholders in prompt 47). (2) G12 needs a genuine student review: each
+  fault the students find gets an `INC-*.md` record through the existing procedure, saying why the
+  Skill missed it and how recurrence is prevented.
+- **Next: M14.** Fill in the names, record the student incidents, rebuild, then G9 (two
+  fresh-clone builds), G10 (README screenshots of the final report), final `report/main.pdf`,
+  push. Optional: a qa-scan claim-wording family (F-090 recommendation). Students: lecturer
+  access, the `<code>-ex02.pdf` form, the self-grade, separate uploads.
+
+## Milestone 12 state (prompt 45)
 - **Repository.** The milestone 12 commit follows `ccb33f0`. Board **B009 is 22/22**; nothing is
   in progress.
 - **Report.** `report/main.tex` builds **53 pages, CLEAN**, CLS **v0.12**. Page ranges in the PDF:

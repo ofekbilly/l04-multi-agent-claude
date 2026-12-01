@@ -107,10 +107,14 @@
 %                     10000]: an ID such as SEC-03 or a prefix letter with its
 %                     unit [ב-\num{..}] was split over two lines and read out of
 %                     order in RTL.
+%  0.13 2026-12-01  Milestone 13, board B010 task F1, fixer:
+%                   F-095 ragged paragraph cells [F-040] also in a tabular or
+%                     tabularx outside a table float, e.g. the abbreviations
+%                     list in a center block, which was justified with wide gaps.
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sentinel}[2026/12/01 v0.12 Project Sentinel report class]
-\newcommand*\SentinelClassVersion{0.12}
+\ProvidesClass{sentinel}[2026/12/01 v0.13 Project Sentinel report class]
+\newcommand*\SentinelClassVersion{0.13}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -309,9 +313,16 @@
 % stretched the word spacing. Under the RTL body \raggedright is flush to the
 % start [right] side, measured on the page. Local to table floats; \arraybackslash
 % keeps \\ as the row end.
-\AddToHook{env/table/begin}{%
-  \let\Sentinel@arrayparboxrestore\@arrayparboxrestore
-  \def\@arrayparboxrestore{\Sentinel@arrayparboxrestore\raggedright\arraybackslash}}
+% F-095 [v0.13]: the same rule for tabular and tabularx outside a float; applied
+% once per group, so a tabular inside a table float does not wrap it twice.
+\newcommand*\Sentinel@raggedcells{%
+  \ifdefined\Sentinel@arrayparboxrestore\else
+    \let\Sentinel@arrayparboxrestore\@arrayparboxrestore
+    \def\@arrayparboxrestore{\Sentinel@arrayparboxrestore\raggedright\arraybackslash}%
+  \fi}
+\AddToHook{env/table/begin}{\Sentinel@raggedcells}
+\AddToHook{env/tabular/begin}{\Sentinel@raggedcells}
+\AddToHook{env/tabularx/begin}{\Sentinel@raggedcells}
 
 % --- Literature matrix [BOOK s.5.1 Table 5.1; CLS 0.8] --------------------------
 % Rows are papers, columns are themes; the empty cells show the gap. Usage, inside a

@@ -13,6 +13,10 @@ description: Detector of the Project Sentinel report: independent detection of f
    `qa-infra`, `qa-cls-version`) to the scan output, the page images and the sources.
 5. For main: also check facts and structure against `../../report/PRD.md` (chapter order, page budget,
    required tables and figures, third person, TO-VERIFY count, unverified citations).
+   **Claim scan [F-090, F-091; qa-scan has no content family]:** grep `report/chapters/*.tex` and
+   `report/front/*.tex` for the frequency/causal word list of the report-writer F-049 rule and check every
+   hit is cited with matching source text, attributed, negated or marked as assumption. Run it on every
+   main detection run, whatever its scope, and always on front/abstract.tex.
 
 ## Recording (only real, reproducible defects; never invent or inflate)
 - Next free ID `F-###` from `../../report/qa/register.md`. One defect per finding; merge duplicates.

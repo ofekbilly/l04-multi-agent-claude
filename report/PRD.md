@@ -1,6 +1,6 @@
 # PRD – Project Sentinel preliminary report
 
-**Product Requirements Document for Assignment 02.** Version **1.2** (milestone 10). v1.0 was approved in milestone 8; v1.1 (M9) revised the page target (§8) and the team (§13); v1.2 (M10) applies red-team findings F-046 and F-047 to §2 and §4.
+**Product Requirements Document for Assignment 02.** Version **1.3** (milestone 13). v1.0 was approved in milestone 8; v1.1 (M9) revised the page target (§8) and the team (§13); v1.2 (M10) applies red-team findings F-046 and F-047 to §2 and §4. v1.3 (M13, prompt 46) aligns the §15 page-target wording with the v1.1 decision D-02; no pass criterion changed.
 
 | Field | Value |
 |---|---|
@@ -331,7 +331,7 @@ All of them also use `sentinel-board`. The register and workflow are defined in
 | G2 Build | 0 `!` lines, 0 undefined references or citations, overfull boxes under 5 pt, biber clean |
 | G3 BiDi | `pdftotext` check: 0 words starting with a final-form letter, 0 reversed or split numbers, 0 mirrored headers (BOOK §14.5) |
 | G4 Figures | 100% have a caption, a reference and an explaining sentence, and regenerate from source; 0 external images; palette hex values identical in the CLS and Python |
-| G7 Content | ≥ 15 pages (target 24); ≥ 1 image, 1 table and 1 formula; Table 11.1 met; third person throughout; 0 open TO-VERIFY |
+| G7 Content | ≥ 15 pages (target 35–40 per §8 and D-02; v1.0–v1.2 still said 24 here); ≥ 1 image, 1 table and 1 formula; Table 11.1 met; third person throughout; 0 open TO-VERIFY |
 | G8 Red team | At least one logged round per chapter group; all points closed or answered |
 | G9 Reproducibility **[OV-1]** | Two fresh-clone builds give the same page count and the same `pdftotext` hash |
 | G10 Repository | Every EX02 §3.3 and §6 file is present; `SKILLS.md` matches `.claude/skills/`; the README has genuine screenshots (report pages, figures, agents at work) |
@@ -342,7 +342,7 @@ All of them also use `sentinel-board`. The register and workflow are defined in
 page-by-page layout record (BOOK §19.4).
 
 **Acceptance criteria per requirement group:** E1 §3 is adopted in full, as amended by C1:
-- A1 length: target 24, floor 15;
+- A1 length: target 35–40 (D-02, v1.1; v1.0 had 24), floor 15 unchanged;
 - A6: adds the exact group code, separate uploads, no free text, PDF only;
 - B7: the work-package count and the 14 weeks are examples (recommended); WBS, RACI and a
   Gantt with critical path and milestones are mandatory;

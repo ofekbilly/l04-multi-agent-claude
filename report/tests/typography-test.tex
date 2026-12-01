@@ -147,6 +147,18 @@
   \end{tabular}
 \end{table}
 
+% Stress case F-095 [B010, CLS v0.13]: a tabularx X column outside a table float
+% [center block, as in the abbreviations list] must be ragged too, never justified.
+\begin{center}
+  \SentinelZebra\small
+  \begin{tabularx}{\textwidth}{l X p{4.2cm}}
+    \SentinelTableHead
+    \colhead{קיצור} & \colhead{מונח מלא} & \colhead{הסבר קצר} \\
+    \en{AI RMF} & \en{Artificial Intelligence Risk Management Framework} & מסגרת ניהול סיכוני הבינה המלאכותית של המכון האמריקאי לתקנים \\
+    \en{GSM8K} & \en{Grade School Math 8K} & מבחן של בעיות מילוליות במתמטיקה ברמת בית ספר יסודי \\
+  \end{tabularx}
+\end{center}
+
 \section{גרף שנוצר ב-\en{Python}}
 איור~\ref{fig:leadtime} מראה התפלגות של זמן ההתרעה בתיק הסינתטי: רוב הפרויקטים מקבלים היום התרעה של פחות משבועיים, בעוד שיעד התכן הוא ארבעה שבועות לפחות. הגרף נוצר בקוד \en{Python} מנתונים סינתטיים.
 

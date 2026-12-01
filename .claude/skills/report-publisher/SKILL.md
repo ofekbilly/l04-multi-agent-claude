@@ -15,6 +15,9 @@ description: Publisher of the Project Sentinel report: LaTeX architecture, senti
 - Output via `sentinel_style.save(fig, '<name>')` to `figures/out/<name>.pdf`; width at most 12.5 cm.
 - English labels inside the graph; the Hebrew explanation goes in the LaTeX caption.
 - Synthetic data: fixed seed, the word SYNTHETIC in the graph and in the caption. Real data: cited.
+- **No TO-VERIFY in rendered text [F-093; CS-6, G7]:** legends, labels and titles use the caption's reader
+  wording [`no checked basis`]; the marker stays in code comments only. Before completing, grep each
+  script's string literals for `TO-VERIFY` and check `build/main.txt` has 0 occurrences.
 - Run `../../report/.venv/Scripts/python.exe <script>` from `figures/src` only through the build script.
 
 ## TikZ diagrams
