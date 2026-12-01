@@ -89,6 +89,7 @@ All times are UTC on 2026-11-30.
 | 42 | [42-milestone10-research-chapters-1-2.md](42-milestone10-research-chapters-1-2.md) | 19:11:48 | 10 | Prompt | Milestone 10 specification: verified research, ch1 and ch2, figures, independent QA, intermediate PDF |
 | 43 | [43-handoff-to-partner-computer.md](43-handoff-to-partner-computer.md) | 23:58:08 | Handoff | Prompt | Stop before milestone 11; lightweight handoff to the partner's computer and account |
 | 44 | [44-milestone11-partner-takeover-ch3-ch4.md](44-milestone11-partner-takeover-ch3-ch4.md) | 00:34:46 | 11 | Prompt | Partner takeover on the second computer: sync, restore the academic team, `-Resume` launcher option, ch3 and ch4 |
+| 45 | [45-milestone12-chapters-5-7.md](45-milestone12-chapters-5-7.md) | 10:58:59 | 12 | Prompt | Milestone 12 under deadline and token constraints: ch5 alternatives and architecture, ch6 work plan, ch7 risks, TO-VERIFY closure, early ch8 draft |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
@@ -185,7 +186,7 @@ Related standing instructions: the agent role files [`CLAUDE.md`](../CLAUDE.md),
 
 ## Rule for future sessions: keep adding prompts
 Every development session that continues this project must append its user prompts here:
-1. Create the next number (next: `45-<short-description>.md`) with the same header table
+1. Create the next number (next: `46-<short-description>.md`) with the same header table
    (timestamp UTC, milestone, type, redactions) and the prompt **verbatim** in a `~~~~text`
    block. Include follow-ups, corrections and answers to clarification dialogs.
 2. Add a row to the [chronological index](#chronological-index).
