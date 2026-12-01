@@ -5,7 +5,7 @@ course. Every prompt and message here was **extracted programmatically from the 
 Code session transcripts** and stored verbatim. Nothing was retyped, summarized or
 reconstructed.
 
-- **43 user inputs:** 25 typed or pasted prompts (one of them typed mid-turn) and 18 answers
+- **52 user inputs:** 34 typed or pasted prompts (one of them typed mid-turn) and 18 answers
   to Claude's clarification dialogs, in [chronological order](#chronological-index).
   - 01–16 come from the first computer (milestones 1–4).
   - 17–32 come from the second computer: 17–23 milestone 5, 24–26 milestone 6,
@@ -13,6 +13,7 @@ reconstructed.
   - 33–38 come from the first computer again (milestone 8: requirements, expert committee, PRD).
   - 39–41 come from the first computer (milestone 9: professional academic team, LaTeX foundation, recovery after the usage limit).
   - 42 comes from the first computer (milestone 10: research foundation, ch1 and ch2).
+  - 43–52 are the handoff (43) and milestones 11–14 (44–52); see the index for each one's milestone.
 - **307 inter-agent messages, 275 commands run by the agents** (`Task-Board.ps1`, `Render-Round.ps1` and, from
   milestone 9, the report tools), **and 4 agent startup prompts,** in [`agent-communication/`](agent-communication/)
   (logs 01–17).
@@ -96,6 +97,7 @@ All times are UTC on 2026-11-30.
 | 49 | [49-set-remote-url.md](49-set-remote-url.md) | 18:53:22 | 14 | Prompt | Point `origin` at the project-sentinel GitHub repository |
 | 50 | [50-post-rename-verification.md](50-post-rename-verification.md) | 19:00:24 | 14 | Prompt | Correct `origin` to project-sentinel-multi-agent, update active repo links, commit and push |
 | 51 | [51-final-readme-consistency.md](51-final-readme-consistency.md) | 19:18:46 | 14 | Prompt | Final README/HANDOFF status consistency update (milestones table, QA totals, public visibility, Moodle still pending) |
+| 52 | [52-prompt-counter-cleanup.md](52-prompt-counter-cleanup.md) | 19:26:15 | 14 | Prompt | Correct the user-input counter, commit, push and verify synchronization |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
