@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | **v2.2** (milestone 10: research and ch1–ch2). v2.1 updated the statuses after gate G1 (M9); v2.0 was milestone 8. v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
+| Version | **v2.3** (milestone 11: ch3 literature and flagship, ch4 market, board B008). v2.2 was milestone 10 (research and ch1–ch2). v2.1 updated the statuses after gate G1 (M9); v2.0 was milestone 8. v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
 | Gates | G1–G12 are defined in [PRD.md §15](../../report/PRD.md). Milestones follow [report/PLAN.md](../../report/PLAN.md) |
 | Classes | M mandatory · R recommended · D our design decision · U unconfirmed |
 | Status values | ✅ met · 🟡 partly met / infrastructure ready · ⬜ not started · ❓ blocked on an open item |
@@ -33,7 +33,7 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | A2.4 | M | `README.md` at the repository root (and at the project root, E1 E-2) | `README.md`, `report/README.md` | G10 | 8, 14 | 🟡 the root README exists |
 | A2.5 | M | Organized folders | `report/` tree (PRD §10) | G10 | 9 | ✅ M9 |
 | A2.6 | M | `.bib` file | `report/references.bib` | G2 | 11 | ✅ |
-| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | 🟡 Figure 2.2 from Python (SYNTHETIC); more graphs in M11–M12 |
+| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | 🟡 Figure 2.2 (SYNTHETIC), Figures 4.1 radar and 4.2 TAM/SAM/SOM (ILLUSTRATIVE) from Python; more graphs in M12 |
 | A3.2 | M | No copyrighted web images | Generated figures only | G4 | 12–13 | ⬜ |
 | A3.3 | R | Code-generated illustrations (TikZ) | `figures/tikz/` | G4 inventory | 12 | ⬜ |
 | A3.4 | M | Every figure and table referenced **and explained** | Chapters | G4 plus a semantic red-team check (CS-2) | 13 | ⬜ |
@@ -78,8 +78,8 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | B1 | M | Front matter (summary of 250–350 words, 5–7 keywords beside it, TOC to level 3, lists; no page number on the title page) | `front/` | G11 item 1 | 9, 11 | ⬜ |
 | B2 | M | Introduction (2 pp.) | ch1 | PRD §8 | 11 | ✅ ch1, about 3.2 pp., G2–G4 PASS (B007) |
 | B3 | M | Problem, objectives, requirements specification (3 pp.) | ch2 | CS-7; G11 item 2 | 11 | ✅ ch2, about 3.7 pp., Tables 2.1 and 2.2 (B007) |
-| B4 | M | Literature, flagship paper, one-sentence gap (5 pp.) | ch3 | CS-4; G11 item 3 | 11 | ⬜ |
-| B5 | M | Market TAM/SAM/SOM, comparison, two graphs (4 pp.) | ch4 | CS-5 labels; G4 | 12 | ⬜ |
+| B4 | M | Literature, flagship paper, one-sentence gap (5 pp.) | ch3 | CS-4; G11 item 3 | 11 | ✅ ch3 (10 pp.): themes, literature matrix (Table 3.1), Du et al. 2024 full-text flagship analysis (Table 3.2), Figure 3.1 criteria, one-sentence gap; G11 item 3 PASS (B008) |
+| B5 | M | Market TAM/SAM/SOM, comparison, two graphs (4 pp.) | ch4 | CS-5 labels; G4 | 11 | ✅ ch4 (6 pp.): segments, vendor-documented survey, comparison Table 4.1, ILLUSTRATIVE bottom-up TAM/SAM/SOM with formulas and sensitivity (Table 4.2), Figures 4.1–4.2; G4 PASS (B008). Scatter dropped by the red-team triage |
 | B6 | M | Alternatives, weighted matrix (Σw = 1.0), sensitivity check, architecture (5 pp.) | ch5 | G11 item 4 | 12 | ⬜ |
 | B7 | M | WBS, RACI, Gantt with critical path and milestones (2.5 pp.) | ch6 | G11; X3-F4 | 12 | ⬜ |
 | B8 | M | Risks P × I, matrix, mitigation and contingency (1.5 pp.) | ch7 | G11 item 5 | 12 | ⬜ |

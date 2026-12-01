@@ -20,16 +20,20 @@ board was used.
 - [x] QA: D1, R1, T1, F1, V1; gates G2, G3, G4 PASS for ch1–ch2; PRD v1.2 (F-046, F-047)
 
 ## M11 – carried from M10
-- [ ] F-055 writer: backfill the supporting-text column of `research/sources.md`
-- [ ] F-056 writer: sources on limitations (automation bias, debate failure modes)
-- [ ] F-057 ONE-PLACE: ch1 line 24 claim beyond the Flyvbjerg 2006 abstract
-- [ ] F-058 CLS: letter-spaced DOI in a bibliography entry
-- [ ] writer: read the Du et al. 2024 full text (open access) before the flagship analysis; find a verified source on predictive analytics in project management
+- [x] F-055 writer: backfill the supporting-text column of `research/sources.md` (verified, B008 Z2)
+- [x] F-056 writer: sources on limitations (automation bias, debate failure modes) (verified, B008 Z2)
+- [x] F-057 ONE-PLACE: ch1 line 24 claim beyond the Flyvbjerg 2006 abstract (verified, B008 Z1)
+- [x] F-058 CLS: letter-spaced DOI in a bibliography entry (CLS v0.7, verified, B008 Z1)
+- [x] writer: read the Du et al. 2024 full text (open access) before the flagship analysis; find a verified source on predictive analytics in project management (B008 S1: flagship-du2024.md; S-23, S-24)
 
-## M11 – wave 2
-- [ ] writer: ch3 Literature (9 pp.), ch4 Market (6 pp.)
-- [ ] publisher: literature-matrix table style, radar + scatter (illustrative), TAM/SAM/SOM layers
-- [ ] QA round and red team on ch3–4
+## M11 – wave 2 (board B008)
+- [x] writer: ch3 Literature (10 pp., main pp. 17–26), ch4 Market (6 pp., main pp. 27–32)
+- [x] publisher: literature-matrix table style (CLS v0.8), radar (needs × evidence, illustrative), TAM/SAM/SOM layers; scatter dropped (F-066)
+- [x] QA round and red team on ch3–4: D1, R1 (NOT ACCEPTED), T1, F1, W5, P3/P4, V1, V2; F-055 to F-076 all verified; G2, G3, G4, G11-partial PASS
+- [x] Operator page inspection: F-077 stranded section headings, TOC links and bookmarks (CLS v0.11, B008 D2/F2/V3, G2 re-decided PASS); 39 pp. CLEAN; intermediate PDF `report/intermediate/Project-Sentinel-M11-intermediate.pdf`
+- [x] Launcher `Start-Agents.ps1 -Team academic -Resume` (operator, checked with `-CheckOnly`)
+- [ ] F-077 follow-up: cause of the p.23 foot gap (TO-VERIFY); re-run the heading-keep sweep and typography-test in the M12 QA round
+- [ ] Open TO-VERIFY before submission (CS-6): LLM forecasting limit source (F-076); public-sector firm count; vendors to add to the ch4 survey; Du code link status and Table A3 value; W5 Crossref title-only candidates
 
 ## M12 – wave 3
 - [ ] writer: ch5 Alternatives (8 pp.), ch6 Work plan (4 pp.), ch7 Risks (2 pp.)

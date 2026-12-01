@@ -31,6 +31,43 @@ BACKTEST_WEEK = 12                          # implementation week of the backtes
 LEAD_GAP_WEEKS = TARGET_MIN_LEAD_WEEKS - CURRENT_MEDIAN_LEAD_WEEKS   # 3 weeks
 
 
-if __name__ == "__main__":
-    # The build runs every script in figures/src; this module only defines constants.
-    pass
+# =========================================================================================
+# Chapter 4: market values. Copied from report/research/market-assumptions.md [board B008,
+# writer task S2]. Labels exactly as there: verified [cited], ILLUSTRATIVE [assumption], or
+# derived [computed from the IDs named]. Keep the IDs; change a value there and here together.
+# =========================================================================================
+LABEL_ILLUSTRATIVE = "ILLUSTRATIVE"
+
+# --- market-assumptions.md s.3 [2024 count, P4] --------------------------------------------
+M01_EU_LARGE_ENTERPRISES = 54_762   # verified, eurostat2022sbs [S-25], year 2024: EU27, 250+ employed,
+                                    # industry, construction and market services [B-S excl. O, S94]
+M02_PORTFOLIO_SHARE_PCT = 30        # ILLUSTRATIVE, assumption A-02
+M03_PRICE_USD_YEAR = 60_000         # ILLUSTRATIVE, assumption A-03: no price anchor
+M04_SOM_SHARE_PCT = 1               # ILLUSTRATIVE, assumption A-04: paying share of SAM in year 3
+
+# --- Derived, ILLUSTRATIVE [market-assumptions.md s.3 T-1..T-4, s.4 formulas] ---------------
+TAM_USD_YEAR = M01_EU_LARGE_ENTERPRISES * M03_PRICE_USD_YEAR                 # T-1 3,285,720,000 per year
+SAM_USD_YEAR = TAM_USD_YEAR * M02_PORTFOLIO_SHARE_PCT // 100                 # T-2   985,716,000 per year
+SOM_USD_YEAR3 = SAM_USD_YEAR * M04_SOM_SHARE_PCT // 100                      # T-3     9,857,160 in year 3
+SOM_CUSTOMERS_YEAR3 = M01_EU_LARGE_ENTERPRISES * M02_PORTFOLIO_SHARE_PCT * M04_SOM_SHARE_PCT / 10_000  # T-4 164.3
+assert (TAM_USD_YEAR, SAM_USD_YEAR, SOM_USD_YEAR3) == (3_285_720_000, 985_716_000, 9_857_160),     "ch4 market values no longer match market-assumptions.md s.3"
+assert round(SOM_CUSTOMERS_YEAR3, 1) == 164.3, "T-4 no longer matches market-assumptions.md s.3"
+
+# --- market-assumptions.md s.6 [FINAL, F-066, F-074]: needs by evidence, ILLUSTRATIVE ------
+# Ordinal 0-3: 0 not documented in the source read; 1 partial or manual, or claimed only on a
+# marketing page; 2 documented feature; 3 central documented feature. NO mean, sum or index may
+# be computed from these. Sentinel is NOT scored [design target, shown apart in the ch4 table].
+SCORE_SCALE_MAX = 3
+NEEDS = [  # ID, short label for figures
+    ("N1", "Overrun forecast"),
+    ("N2", "Portfolio view"),
+    ("N3", "Several domains"),
+    ("N4", "Readable explanation"),
+    ("N5", "Human control"),
+]
+EVIDENCE_SCORES = {  # column -> scores in NEEDS order
+    "Spreadsheet [assumption]":       [1, 1, 1, 1, 3],
+    "Primavera Cloud [S-26]":         [3, 0, 1, 0, 2],
+    "Planner Agent [S-27, S-28]":     [0, 0, 0, 3, 2],
+    "Planisware [S-29, vendor claims]": [1, 1, 1, 1, 1],
+}

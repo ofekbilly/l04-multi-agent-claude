@@ -1,0 +1,58 @@
+% Chapter 3 figure: the three flagship-paper selection criteria of BOOK s.5.2 [p.13] and their
+% intersection, where the flagship paper must sit.
+% Intended label: fig:ch3-flagship-criteria.
+% Criteria, as stated in BOOK s.5.2: [1] publication in a high-ranked peer-reviewed venue;
+% [2] direct closeness to the problem, so the architecture, equations or algorithms serve as the
+% basis of the project model; [3] transparent results that allow replicability, with quantitative
+% performance metrics. Original drawing: each set also carries the test question applied to a
+% candidate. No data values; no candidate paper is named here [the writer names it in the text].
+% Colour rule [prompt 39, F-032]: structure only, so navy and Slate tints. No teal [this is not
+% system intelligence] and no amber [this is not a risk].
+% Layout: the circle interiors stay empty except the centre; every label sits OUTSIDE its circle,
+% so no label crosses an outline [F-018]. Each Hebrew label is a single-line node without
+% 'align': a multi-line Hebrew node inside the English diagram mis-measured its width.
+% Size: circles of radius 1.6 cm, labels on three sides, about 10.4 cm wide, inside 12.5 cm.
+\begin{sentineldiagram}
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+    he/.style={font=\sffamily\small\bfseries, text=SentinelNavy, inner sep=1pt},
+    en/.style={font=\sffamily\scriptsize, text=SentinelNavy, inner sep=1pt},
+    q/.style={font=\sffamily\scriptsize\itshape, text=Slate, inner sep=1pt}]
+  \def\rad{1.6cm}
+  \coordinate (V) at (90:1.0);   % venue
+  \coordinate (P) at (210:1.0);  % problem proximity
+  \coordinate (R) at (330:1.0);  % replicability
+  % Filled sets, semi-transparent so the overlaps darken towards the centre.
+  \fill[SentinelNavy, opacity=0.10] (V) circle (\rad);
+  \fill[Slate, opacity=0.14] (P) circle (\rad);
+  \fill[SentinelNavy, opacity=0.06] (R) circle (\rad);
+  % Triple intersection, solid navy.
+  \begin{scope}
+    \clip (V) circle (\rad);
+    \clip (P) circle (\rad);
+    \fill[SentinelNavy] (R) circle (\rad);
+  \end{scope}
+  \draw[SentinelNavy, line width=0.9pt] (V) circle (\rad) (P) circle (\rad) (R) circle (\rad);
+  % Centre: the flagship paper [two single-line nodes].
+  \node[font=\sffamily\scriptsize\bfseries, text=white, inner sep=0pt] at (0,0.13) {\texthebrew{מאמר}};
+  \node[font=\sffamily\scriptsize\bfseries, text=white, inner sep=0pt] at (0,-0.17) {\texthebrew{הדגל}};
+  % Criterion 1, above the top circle.
+  \node[q]  (v3) at (0,3.0) {high-ranked journal or conference?};
+  \node[en, above=0pt of v3] (v2) {Peer-reviewed venue};
+  \node[he, above=0pt of v2] {\texthebrew{במה שפיטה}};
+  % Criterion 2, left of the left circle.
+  \node[he, anchor=east] (p1) at (-2.55,-0.15) {\texthebrew{קרבה לבעיה}};
+  \node[en, below=0pt of p1.south east, anchor=north east] (p2) {Problem proximity};
+  \node[q,  below=0pt of p2.south east, anchor=north east] {its model is our basis?};
+  % Criterion 3, right of the right circle.
+  \node[he, anchor=west] (r1) at (2.55,-0.15) {\texthebrew{חזרתיות}};
+  \node[en, below=0pt of r1.south west, anchor=north west] (r2) {Replicability};
+  \node[q,  below=0pt of r2.south west, anchor=north west] {quantitative metrics?};
+  % Rule line under the sets.
+  \node[font=\sffamily\scriptsize, text=SentinelNavy, anchor=north] at (0,-2.35)
+    {a candidate becomes the flagship only if it meets all three criteria};
+  % Explicit, symmetric bounding box: the Hebrew label nodes reported a wider box than they
+  % print, which pushed the drawing off the centre of the text block [page image check].
+  \pgfresetboundingbox
+  \useasboundingbox (-5.1,-2.8) rectangle (5.1,4.3);
+\end{tikzpicture}
+\end{sentineldiagram}

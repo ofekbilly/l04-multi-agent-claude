@@ -70,10 +70,42 @@
 %                   F-040 paragraph cells [p, m, b, X] inside table floats are set
 %                     ragged at the end [flush to the RTL start], so narrow
 %                     columns no longer stretch the word spacing.
+%  0.7  2026-12-01  Milestone 11 carried item, board B008 task C1, fixer:
+%                   F-058 DOIs and URLs in the bibliography are never letter-spaced:
+%                     the stretch biblatex puts at URL break points [biburlbigskip
+%                     0mu plus 3mu] is removed, and the entries are set ragged at
+%                     the end, so a line before a URL break is no longer justified.
+%  0.8  2026-12-01  Milestone 11 board B008 task P1, publisher [new feature]:
+%                   literature matrix [BOOK s.5.1 Table 5.1; PRD s.8 ch3]: litmatrix
+%                   environment, rows = papers, columns = themes; drawn coverage
+%                   marks \litfull, \litpart, \litnone; \litgap cell [tint plus the
+%                   word, never colour alone]; \litflagshiprow and \litownrow;
+%                   \litlegend. Navy and Slate only; the own-project row is teal as
+%                   the Sentinel series [F-032].
+%  0.9  2026-12-01  Milestone 11 carried item, board B008 task C2, fixer:
+%                   F-059 sentineldiagram ends its paragraph inside the group, so
+%                     \centering is still in force when TeX breaks the line; TikZ
+%                     figures were set flush left, 0.9 to 2.55 cm off centre.
+%  0.10 2026-12-01  Milestone 11 fix round, board B008 task F1, fixer:
+%                   F-060 babel writes no language switches to the toc, lof and
+%                     lot files [select.write=omit]: an English block that spanned
+%                     a page break left an open 'english' switch around the floats
+%                     shipped inside it, and their list entries were set LTR;
+%                   F-064 the note filter also removes the full stop before the
+%                     metadata, so biblatex sets its own punctuation [no '.,'];
+%                   F-065 chapter, section and subsection titles are ragged at the
+%                     end, so a two-line title is no longer justified.
+%  0.11 2026-12-01  Milestone 11, board B008 task F2, fixer:
+%                   F-077 headings are kept with what follows: the heading colour is
+%                     set in the label and title [horizontal mode], not in vertical
+%                     mode, where its colour whatsit made the glue after a heading
+%                     anchor a legal page break; the space check [needspace] runs
+%                     before the heading command and not directly after another
+%                     heading, so no break and no link anchor is left behind.
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sentinel}[2026/12/01 v0.6 Project Sentinel report class]
-\newcommand*\SentinelClassVersion{0.6}
+\ProvidesClass{sentinel}[2026/12/01 v0.11 Project Sentinel report class]
+\newcommand*\SentinelClassVersion{0.11}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -100,6 +132,11 @@
 \RequirePackage[english,bidi=basic,layout=counters.tabular.lists]{babel}
 \babelprovide[main,import,onchar=ids fonts]{hebrew}
 \babelprovide[import,onchar=ids fonts]{english}
+% No language switches in the toc, lof and lot files [F-060]. Every English block
+% wrote 'english' at its start and 'hebrew' at its end; when the block spanned a
+% page break, floats shipped in between got an LTR list entry. The lists are
+% Hebrew; English inside an entry is marked by \en, which writes nothing.
+\babeladjust{select.write=omit}
 
 % Fonts are loaded by FILE NAME, so the build does not depend on the font
 % database (milestone 8 finding: luaotfload could not resolve "David CLM").
@@ -160,20 +197,33 @@
 % --- Headings ------------------------------------------------------------------
 \RequirePackage{titlesec}
 \RequirePackage{needspace}
+% Titles are ragged at the end [flush to the RTL start]: a justified two-line
+% title stretched its first line to the full measure [F-065].
 \titleformat{\chapter}[display]
-  {\sffamily\bfseries\color{SentinelNavy}}
+  {\raggedright\sffamily\bfseries\color{SentinelNavy}}
   {\begingroup\setlength{\fboxsep}{6pt}\fcolorbox{SentinelNavy}{white}{% navy numeral [F-032, supersedes F-016 on colour]
      \fontsize{26}{26}\selectfont\color{SentinelNavy}\num{\thechapter}}\endgroup}
   {14pt}
   {\fontsize{24}{30}\selectfont}
   [{\color{SentinelNavy}\titlerule[1.2pt]}]% navy, not decorative teal [F-032]
 \titlespacing*{\chapter}{0pt}{0pt}{28pt}
+% Keep headings with what follows [F-077]. Two rules:
+% [1] No colour command in the format argument: it runs in vertical mode, and its
+%     colour whatsit sat between the heading anchor and the parskip glue, which made
+%     that glue a legal page break after a heading. The colour goes in the label and
+%     the title, which are set in horizontal mode.
+% [2] The space check runs BEFORE the heading command, so a page break comes before
+%     the link anchor, and it is skipped directly after another heading [\if@nobreak]:
+%     needspace always inserts a -100 penalty, which would be a break point there.
+\newcommand*\Sentinel@keepspace[1]{\par\if@nobreak\else\needspace{#1}\fi}
+\AddToHook{cmd/section/before}{\Sentinel@keepspace{5\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Sentinel@keepspace{4\baselineskip}}
 \titleformat{\section}
-  {\needspace{4\baselineskip}\sffamily\bfseries\Large\color{SentinelNavy}}
-  {\thesection}{0.8em}{}
+  {\raggedright\sffamily\bfseries\Large}
+  {\color{SentinelNavy}\thesection}{0.8em}{\color{SentinelNavy}}
 \titleformat{\subsection}
-  {\needspace{3\baselineskip}\sffamily\bfseries\large\color{Slate}}
-  {\thesubsection}{0.8em}{}
+  {\raggedright\sffamily\bfseries\large}
+  {\color{Slate}\thesubsection}{0.8em}{\color{Slate}}
 \titleformat{\paragraph}[runin]{\bfseries\color{SentinelNavy}}{}{0pt}{}[.]
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
@@ -253,6 +303,41 @@
   \let\Sentinel@arrayparboxrestore\@arrayparboxrestore
   \def\@arrayparboxrestore{\Sentinel@arrayparboxrestore\raggedright\arraybackslash}}
 
+% --- Literature matrix [BOOK s.5.1 Table 5.1; CLS 0.8] --------------------------
+% Rows are papers, columns are themes; the empty cells show the gap. Usage, inside a
+% table float [caption above]:
+%   \begin{litmatrix}{4}            % number of theme columns
+%   \SentinelTableHead \colhead{מקור} & \colhead{נושא א} & ... \\
+%   S-01 \cite{..} & \litfull & \litpart & \litnone & \litnone \\
+%   \litflagshiprow \textbf{S-09} & ... \\
+%   \midrule \litownrow \en{Sentinel} & \litfull & ... & \litgap \\
+%   \end{litmatrix}
+%   \litlegend
+% Marks are drawn with TikZ [no font glyph, F-030] and each is one LTR unit [F-036].
+% Shape, not colour, carries the meaning: full disc, half disc, short dash.
+\newlength\SentinelLitSourceWidth \setlength\SentinelLitSourceWidth{3.8cm}
+\newlength\SentinelLitThemeWidth  \setlength\SentinelLitThemeWidth{1.9cm}
+\newcommand*\Sentinel@litmark[1]{\babelsublr{\tikz[baseline=-0.6ex,x=1ex,y=1ex]{#1}}}
+\newcommand*\litfull{\Sentinel@litmark{\fill[SentinelNavy] (0,0) circle (0.75);}}
+\newcommand*\litpart{\Sentinel@litmark{\draw[SentinelNavy,line width=0.5pt] (0,0) circle (0.75);
+  \fill[SentinelNavy] (0,0.75) arc (90:270:0.75) -- cycle;}}
+\newcommand*\litnone{\Sentinel@litmark{\draw[Slate,line width=0.8pt] (-0.6,0) -- (0.6,0);}}
+% The gap cell: a navy tint plus the word, so it never relies on colour alone [F-022].
+\newcommand*\litgap{\cellcolor{SentinelNavy!14}{\sffamily\bfseries\footnotesize\color{SentinelNavy}פער}}
+% The flagship paper: Paper tint is the zebra colour, so a navy tint marks the row.
+\newcommand*\litflagshiprow{\rowcolor{SentinelNavy!8}}
+% The own project row [Sentinel]: the teal of the Sentinel series [F-032], very light,
+% separated from the literature rows by a rule [put \midrule before it].
+\newcommand*\litownrow{\rowcolor{ClearTeal!10}}
+\newenvironment{litmatrix}[1]{%
+  \centering\small\SentinelZebra
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\SentinelLitSourceWidth}
+    *{#1}{>{\centering\arraybackslash}m{\SentinelLitThemeWidth}}}}%
+  {\end{tabular}\par}
+\newcommand*\litlegend{\par\smallskip{\centering\footnotesize\color{Slate}%
+  \litfull\ נבחן במלואו\qquad\litpart\ נבחן חלקית\qquad\litnone\ לא נבחן\qquad
+  \colorbox{SentinelNavy!14}{\sffamily\bfseries\color{SentinelNavy}פער}\ פער הידע\par}}
+
 % --- Status marks: colour PLUS a shape icon, never colour alone [PRD s.11, F-022]
 % critical = red triangle, warning = amber diamond, on track = teal circle.
 % Value and icon are ONE LTR unit [value, then icon]: inside running RTL text the
@@ -312,17 +397,27 @@
 % --- Diagrams (always inside an English environment; Prompt B1 rule 6) ------
 \RequirePackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric}
-\newenvironment{sentineldiagram}{\begin{english}\centering}{\end{english}}
+% TeX applies \leftskip and \rightskip when the paragraph ends. Without the \par
+% before \end{english} the paragraph ended after the group, \centering was already
+% undone, and every diagram was set flush left [F-059].
+\newenvironment{sentineldiagram}{\begin{english}\centering}{\par\end{english}}
 
 % --- Bibliography: IEEE through biber (EX02 Table 1, BOOK s.17) ------------
 \RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
 % The note field carries the source-register metadata [verified: date, who, S-xx,
 % read: ...]. It is QA data, not part of an IEEE reference, so biber removes it at
 % print time; a reader label written before it [Preprint, not peer-reviewed.] stays,
-% and a note left empty is dropped [F-039].
+% and a note left empty is dropped [F-039]. The full stop before the metadata goes
+% with it: biblatex does not see a full stop left at the end of the field and adds
+% its own comma ['documentation., Accessed'], so it sets the punctuation [F-064].
 \DeclareSourcemap{\maps[datatype=bibtex]{%
-  \map{\step[fieldsource=note, match=\regexp{\s*(verified|TO-VERIFY):.*}, replace={}]}%
+  \map{\step[fieldsource=note, match=\regexp{[.]?\s*(verified|TO-VERIFY):.*}, replace={}]}%
   \map{\step[fieldsource=note, match=\regexp{\A\s*\Z}, final]\step[fieldset=note, null]}}}
+% DOIs and URLs: biblatex lets justification stretch the space at URL break points
+% [. / :], which letter-spaced a DOI at a line end. No stretch there, and the
+% entries are ragged at the end [flush left inside the LTR block] [F-058].
+\biburlbigskip=0mu\relax
+\appto\bibsetup{\raggedright}
 \newcommand*\SentinelBibliography{%
   \chapter*{מקורות}\addcontentsline{toc}{chapter}{מקורות}\markboth{מקורות}{}%
   \begin{english}\printbibliography[heading=none]\end{english}}

@@ -1,0 +1,1044 @@
+{
+    "schema":  1,
+    "board":  "B008",
+    "title":  "Sentinel M11 - chapter wave 2",
+    "created":  "2026-12-01 00:41:53 UTC",
+    "updated":  "2026-12-01 10:41:41 UTC",
+    "tasks":  [
+                  {
+                      "id":  "C1",
+                      "description":  "CARRIED FIXES. Fix F-058, the letter-spaced DOI in a bibliography entry, through sentinel.cls as v0.7 with a changelog line, and check that the v0.6 note change still works. Fix F-057 as a ONE-PLACE fix by re-running the report-writer Skill: the ch1 sentence must claim no more than the Flyvbjerg 2006 abstract supports. Record root cause, corrective and preventive action. Build main once.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-058 fixed via sentinel.cls v0.7: biburlbigskip stretch removed at URL break points and bibliography ragged at the end; changelog line added. Main p22: entry 2 DOI and entry 7 URL set tight; v0.6 note change still works, entry 5 keeps its Preprint label, no metadata. Stress case typography-test s.2.7 cites flyvbjerg2006nobel, DOI at line end. F-057 fixed ONE-PLACE by re-running report-writer: ch1 line 24 now a labelled assumption of the report, not claimed by the source. Root cause, why missed, corrective and preventive action written in both findings; register set to fixed. Builds main 23 pp and typography-test 14 pp CLEAN, G2 passes; every page image checked. Note: publisher added CLS v0.8 on top in parallel, v0.7 intact. Observation, not a finding: typography-test p10 flagship Venn figure 2.6 has overlapping labels.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:03 UTC",
+                      "claimed":  "2026-12-01 00:43:01 UTC",
+                      "finished":  "2026-12-01 00:49:19 UTC"
+                  },
+                  {
+                      "id":  "S1",
+                      "description":  "RESEARCH FOR CH3 with the Research section of the report-writer Skill. [a] F-055: backfill the supporting-text column of ../../report/research/sources.md from what you actually read. [b] F-056: add verified sources on limitations, at least automation bias or over-reliance on AI advice, and failure modes of multi-agent debate. [c] Close the research gap: add at least one verified peer-reviewed source on predictive analytics or machine-learning prediction in project management. [d] Read the open-access full text of Du et al. 2024 [du2024debate] and write ../../report/research/flagship-du2024.md: research question, method, experimental design, tasks and models, main results with the numbers as reported, the stated limitations of the authors, and page or section references. Mark that entry full-text read in sources.md. If another paper is demonstrably better under BOOK 5.2, write the reasoning there before switching. Reuse the existing verified entries and do not re-verify them. Never invent titles, DOIs, numbers or quotations.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "S1 done. Files: report/research/sources.md, report/research/flagship-du2024.md, report/references.bib. [a] F-055: Supporting text column added; every cited claim now has its chapter line and quoted abstract sentence; ch1 l.24 Flyvbjerg 2006 has none, which is the open F-057. [b] F-056: S-20 Parasuraman and Manzey 2010 and S-21 Goddard et al. 2012 on automation bias and complacency; S-22 Smit et al. ICML 2024: debate does not reliably beat simpler prompting. [c] Gap closed: S-23 Narbaev et al. IJPR 2024 XGBoost on EVM data of 110 projects; S-24 Ottaviani et al. AutoCon 2025 AutoML EAC pipeline. All five verified at abstract level, bib keys parasuraman2010complacency, goddard2012automationbias, smit2024mad, narbaev2024mlcost, ottaviani2025automl. [d] Du et al. full text read, 31 pp; flagship-du2024.md covers RQ, method, design, tasks, Tables 1-2 and appendix numbers, stated limits incl. convergence on wrong answers and agreeableness, with page refs. S-09 marked full text. Flagship kept; S-22 is the counterweight. Open: no verified source on LLM forecasting reliability.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:06 UTC",
+                      "claimed":  "2026-12-01 00:42:51 UTC",
+                      "finished":  "2026-12-01 00:48:02 UTC"
+                  },
+                  {
+                      "id":  "P1",
+                      "description":  "CH3 VISUALS with the report-publisher Skill. A CLS table style for the literature comparison matrix - a new feature, so record it in the CLS changelog - and an original TikZ figure figures/tikz/ch3_flagship_criteria.tex showing the three BOOK 5.2 flagship-selection criteria. Add lines to a short note ../../report/figures/FIGURES-ch3-ch4.md with file, intended label and a suggested one-line Hebrew caption.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "CLS 0.8 new feature: litmatrix environment for the ch3 literature matrix with drawn marks litfull, litpart, litnone, a litgap cell [tint plus word], litflagshiprow, litownrow and litlegend; changelog line added after the fixer 0.7 F-058 line. New TikZ figure figures/tikz/ch3_flagship_criteria.tex: three-set intersection of the BOOK s.5.2 criteria - peer-reviewed venue, problem proximity, replicability - with labels outside the circles. Note report/figures/FIGURES-ch3-ch4.md gives labels, captions and usage. typography-test section 2.5 builds CLEAN, G2, and page images were checked. Flags: [1] sources.md flagship criteria wording differs from BOOK s.5.2; the writer should align it. [2] candidate defect for the fixer: sentineldiagram figures sit left of the text-block centre, about 2.5 cm on the ch3 figure, also visible on ch1 and ch2 figures, typography-test pages 9 and 10.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:08 UTC",
+                      "claimed":  "2026-12-01 00:42:55 UTC",
+                      "finished":  "2026-12-01 00:51:02 UTC"
+                  },
+                  {
+                      "id":  "S2",
+                      "description":  "MARKET SOURCES FOR CH4. Verify current sources for existing project-management and risk-management products and their documented AI or risk features - official vendor documentation or reputable analyst or institutional publications - and for any market-size figure. Write ../../report/research/market-assumptions.md: every number used by ch4 with ID, value, unit, source key or the label ILLUSTRATIVE with its assumption, and the bottom-up TAM, SAM and SOM formulas. If no reliable market figure is found, use a clearly labelled illustrative bottom-up estimate. Never invent statistics or competitor capabilities. Notify the publisher in one line when the file is ready.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "S1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "S2 done. File report/research/market-assumptions.md is ready for the publisher; per the sentinel-board Skill a worker never messages another worker, so the director is asked to relay that line. Content: sources S-25 Eurostat sbs_sc_ovw, 52,478 EU27 enterprises with 250+ employees in 2022, verified; S-26 Oracle Primavera Cloud risk docs, Monte Carlo per project; S-27 and S-28 Microsoft Planner Agent docs, AI status reports with a Risks and Blockers section; S-29 Planisware AI page, vendor claims only; S-30 monday.com Risk Insights rejected, 403. No reliable market-size figure found, so the bottom-up TAM, SAM and SOM are ILLUSTRATIVE: TAM = M-01 x 60,000 USD = 3.15B; SAM = x 30 pct = 945M; SOM = x 1 pct = 9.45M USD per year; sensitivity table and assumptions A-01 to A-04. Also ILLUSTRATIVE 0-3 radar scores per category from the documented features only, and a list of what must not be claimed. Bib keys added: eurostat2022sbs, oracle2025primaveraRisk, microsoft2026plannerReports, microsoft2026plannerAgent, planisware2026ai.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:12 UTC",
+                      "claimed":  "2026-12-01 00:48:05 UTC",
+                      "finished":  "2026-12-01 00:50:22 UTC"
+                  },
+                  {
+                      "id":  "W3",
+                      "description":  "CHAPTER 3 LITERATURE in ../../report/chapters/ch3-literature.tex, about 9 pages of Hebrew academic prose, following the booklet and PRD. Themes: project risk management and early-warning indicators - Williams et al. 2012 as the problem-side anchor - predictive analytics in project management, earned value management, AI-assisted organisational decision-making, LLM multi-agent systems and collaboration, independent critique and multi-agent debate, human oversight, limitations and responsible AI governance. Include the literature comparison matrix in the new CLS style, the flagship analysis of Du et al. 2024 from flagship-du2024.md - question, method, design, findings, limitations, relevance, and the limits of transferring LLM reasoning benchmarks to enterprise project risk - ch3_flagship_criteria, and a one-sentence research gap with how Sentinel proposes to address it. Never claim the paper validates Sentinel and never claim proven novelty. Build main and fix your own compile errors.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "S1",
+                                         "P1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "W3 done. report/chapters/ch3-literature.tex written, about 9 pages, printed pp. 6-16 of main; build main CLEAN, 31 pp, 0 errors, 0 undefined refs, 0 overfull. Sections: method with scope assumption box; forecasting with Williams 2012 as problem anchor, Flyvbjerg, Narbaev 2024, Ottaviani 2025; EVM; LLM multi-agent; critique, debate and red team incl. Smit 2024 counter-evidence; human oversight with automation bias Parasuraman 2010 and Goddard 2012 in a riskalert on O5, explainability gap, NIST and ISO. litmatrix tab:ch3-litmatrix with 13 sources, 5 themes, flagship row, Sentinel own row, gap cell; fig:ch3-flagship-criteria; flagship analysis of Du 2024 with question, method, eq:ch3-debate as the report\u0027s own notation, design, results table tab:ch3-du-results, author limits, transfer limits; one-sentence gap starting with the booklet form, plus assumption box that H1-H4 stay hypotheses, no novelty claim. Publisher flag fixed: sources.md flagship criteria now worded as BOOK s.5.2 venue, problem proximity, replicability; flagship-du2024.md s.8 aligned. Z1 cleanup: stale S-02 ch1 l.24 note in sources.md updated, F-057 verified. Note for director: ch2 assumption box l.154 still says no verified ML-in-PM source, citing S-04 and S-06; S-23 and S-24 now exist, so it is stale; not changed, outside W3. No figures needed beyond the existing ones. TO-VERIFY open: none in ch3.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:15 UTC",
+                      "claimed":  "2026-12-01 00:56:32 UTC",
+                      "finished":  "2026-12-01 01:01:48 UTC"
+                  },
+                  {
+                      "id":  "Z1",
+                      "description":  "CARRIED VERIFY of F-055, F-056, F-057 and F-058.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "C1",
+                                         "S1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Z1 done. Builds main 23 pp and typography-test 16 pp CLEAN, G2 passes, scan typeset 0. F-057 PASS, verified: ch1 l.24 is an uncited, labelled assumption of the report; p8 checked. F-058 PASS, verified: DOIs tight on main p22-23 and typography-test p16 entry 4 stress case; v0.6 note change intact. F-055 PASS on substance: Skill line 77 rule and writer backfill cover all 17 cites in ch1 and ch2, spot checks against Crossref and PMLR match; stays open only because the fixer sections are empty. F-056 FAIL partial: S-20 to S-22 verified independently, but the report-writer Skill still has no rule for limit or contrary sources; stays open. Residual: the S-02 row in sources.md still has a stale l.24 note naming F-057 as open; writer cleanup. Fixer observation, Venn fig 2.6 overlapping labels: NOT confirmed at 150 dpi; all labels are outside the circles, closest gap about 1 mm on the left label, no finding. Publisher candidate confirmed as new finding F-059 major, locus CLS: all TikZ figures in sentineldiagram sit left of the text-block centre by 0.9 to 2.55 cm, fig 2.6 worst; Python figures are centred within 0.1 cm.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:16 UTC",
+                      "claimed":  "2026-12-01 00:50:38 UTC",
+                      "finished":  "2026-12-01 00:59:36 UTC"
+                  },
+                  {
+                      "id":  "P2",
+                      "description":  "CH4 FIGURES. Add the ch4 values from research/market-assumptions.md to figures/src/sentinel_assumptions.py with identical values and labels - ILLUSTRATIVE or SYNTHETIC where so marked. Produce from Python: ch4_competitive_radar - a capability comparison where every score is labelled illustrative and derived from documented features - ch4_positioning_scatter, and ch4_tam_sam_som - nested layers with the values of the formulas. Add them to FIGURES-ch3-ch4.md and build typography-test once.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "S2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "ch4 values from market-assumptions.md s.3 and s.6 added to figures/src/sentinel_assumptions.py with the same IDs and labels; an assert checks TAM, SAM and SOM. Three Python figures: ch4_competitive_radar with 7 criteria, 5 products, ILLUSTRATIVE, Sentinel as the proposed teal series, Planisware marked vendor claims; ch4_positioning_scatter with capability = mean of 6 scores vs cost = 3 minus the low-adoption-cost score, both derived, no new numbers; ch4_tam_sam_som with nested layers, verified M-01, illustrative M-02 to M-04, TAM 3.15 B, SAM 944.6 M, SOM 9.4 M USD per year, not to scale. FIGURES-ch3-ch4.md updated with labels, numbers and Hebrew captions. typography-test section 2.6 builds CLEAN, G2; page images checked and label overlaps fixed.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:20 UTC",
+                      "claimed":  "2026-12-01 00:51:05 UTC",
+                      "finished":  "2026-12-01 00:56:11 UTC"
+                  },
+                  {
+                      "id":  "W4",
+                      "description":  "CHAPTER 4 MARKET in ../../report/chapters/ch4-market.tex, about 6 pages: target users and customer segments, organisational needs and adoption drivers, existing PM and risk-management solutions, technology alternatives, a competitive comparison table, TAM, SAM and SOM with the transparent method and formulas, market limitations and adoption barriers, and the proposed positioning. Use only numbers from market-assumptions.md, with identical values in text, tables and figures, and label illustrative ones. Include ch4_competitive_radar, ch4_positioning_scatter and ch4_tam_sam_som. Report the page counts of ch3 and ch4 from the build in your result.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "W3",
+                                         "P2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "W4 done. report/chapters/ch4-market.tex written; build main CLEAN, 38 pp, 0 errors, 0 undefined refs, 0 overfull. Page counts from the build: ch3 = 9 pages, PDF pp. 17-25; ch4 = 6 pages, PDF pp. 26-31. Sections: target users and segments, needs and adoption drivers as design assumptions; product survey from vendor docs only - Primavera Cloud Monte Carlo, Planner Agent, Planisware as vendor claims, EVM and BI as categories only; spreadsheet as the real competitor per the booklet; comparison table tab:ch4-comparison with the s.6 scores plus derived capability mean and adoption cost; fig:ch4-radar, fig:ch4-positioning, fig:ch4-tam-sam-som; TAM, SAM, SOM with eq:ch4-tam, eq:ch4-sam, eq:ch4-som, assumption box A-01 and A-01b, sensitivity table tab:ch4-sensitivity; barriers; positioning as a review layer, stated as a hypothesis, not novelty. Number consistency: one rounding rule now - billions with two decimals, millions with one - the rule the P2 figure already uses. market-assumptions.md updated: TAM 3.15 B, SAM 944.6 M, SOM 9.4 M USD per year; my S2 values 945M and 9.45M are withdrawn. Text, tables and figure now match; no remaining mismatch. Note: ch4 adds one section, target users, before the skeleton sections, as the task asked.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:24 UTC",
+                      "claimed":  "2026-12-01 01:01:49 UTC",
+                      "finished":  "2026-12-01 01:08:08 UTC"
+                  },
+                  {
+                      "id":  "D1",
+                      "description":  "DETECTION on target main for ch3 and ch4: build, scan, render and inspect the new pages and the bibliography. Check BiDi, numbering, captions, tables, figures, citations against sources.md, numbers consistent across text, tables, captions, sentinel_assumptions.py and market-assumptions.md, labelling of illustrative and synthetic data, and any claim beyond its source, including the flagship analysis against flagship-du2024.md. Record real defects as findings.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "W4"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "D1 done. Main 38 pp CLEAN, G2 passes, CLS v0.9; scan all families 0 candidates; every ch3, ch4, front-matter and bibliography page image inspected, plus typography-test p3. New findings: F-060 major qa-BiDi CLS - list of figures entries mirrored LTR, main entry 4.3 and typography-test 2.8-2.10; main ch4 has no pythonbox, so the C2 cause cannot be the whole story. F-061 major ONE-PLACE - ch2 l.153-154 still says no verified source on forecasting in PM, contradicting ch3 refs 14 and 15; confirmed. F-062 major SKILL - sources.md has no supporting text for any of the 58 ch3 and 10 ch4 cites; S-20 to S-24 still say not cited yet. F-063 minor ONE-PLACE - ch3 l.270 claims a similar gain in a small open model; flagship-du2024.md records no Table A5 values. F-064 minor CLS - bibliography entries 20-24 print a full stop then a comma before Accessed. F-065 minor CLS - two-line ch6 chapter title is justified with stretched gaps. Checks passed: SAM 944.6M and SOM 9.4M plus TAM 3.15B identical in market-assumptions.md, sentinel_assumptions.py with its assert, equations 4.1-4.3, text, table 4.2, figure 4.3; sensitivity rows recomputed; table 4.1 scores equal SCORES in the Python file, means and adoption-cost values recomputed and matching radar and scatter; illustrative labels in captions and figures; flagship table 3.2 and other Du numbers match flagship-du2024.md; ch3 cites 19 sources as stated; new bibliography entries 14-24 present. Observation only: the ToC spills one line, Mekorot 28, onto its own page iv.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:28 UTC",
+                      "claimed":  "2026-12-01 01:08:21 UTC",
+                      "finished":  "2026-12-01 01:14:59 UTC"
+                  },
+                  {
+                      "id":  "R1",
+                      "description":  "RED TEAM of ch3, ch4, flagship-du2024.md and market-assumptions.md with the report-redteam Skill: argument, source quality, flagship choice, gap logic, market method and overclaiming. Write qa/redteam/RT-B008-R1.md.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+                                         "W4"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Red team review written: report/qa/redteam/RT-B008-R1.md. Verdict NOT ACCEPTED: 1 blocking, 8 major, 1 minor. BLOCKING content finding for the Director: ch4 comparison and positioning are circular - the criterion independent challenge of each recommendation is Sentinel\u0027s own feature, so all alternatives score 0 by construction; Sentinel is scored on intent while competitors are scored on documentation; ordinal scores averaged into a capability index; ch4 lines 66-96 and 176-179 plus radar and scatter. Major: ch3 Du results table omits the cost-matched majority baseline and undefined plus-minus overlap; Liang et al. Table A6 adversarial-debate result omitted from ch3; Goddard mitigator rendered as instead-of and alongside, abstract gives no direction, TO-VERIFY; flagship register says meets all three criteria while proximity is partial, anonymous code link, internal table inconsistencies; gap narrow by conjunction with no documented search protocol and 13 vs 19 source count; TAM is a ceiling, SOM time unit and implied 157 customers, public sector excluded, 2024 Eurostat 54762 available; sensitivity is corner cases and contradicts its order-of-magnitude sentence; product survey titled technical but uses a marketing page, no primary user evidence. Independently verified: all Du numbers against the PMLR full text, Eurostat 52478 for 2022, all ch4 arithmetic.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:29 UTC",
+                      "claimed":  "2026-12-01 01:08:25 UTC",
+                      "finished":  "2026-12-01 02:20:55 UTC"
+                  },
+                  {
+                      "id":  "T1",
+                      "description":  "TRIAGE of the red-team review. Record confirmed blocking and major points as findings, and give rejection reasons for the rest.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "D1",
+                                         "R1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "T1 done. Triage of RT-B008-R1, every point checked against ch3, ch4, flagship-du2024.md, market-assumptions.md and sources.md. Findings: F-066 major SKILL plus FIGURE-SRC, point 1 - circular criterion and intent scored against documentation, confirmed; severity lowered from blocking because CS-8 is literally met: line 179 says hypothesis, not proven novelty, and the Sentinel column and figures are labelled proposed and illustrative; the director may raise it. F-067 major SKILL, point 2 - weakest baseline; majority values and overlap confirmed from the writer note. F-068 major ONE-PLACE, point 3 - Table A6 result in the writer note but absent from ch3. F-069 major SKILL, point 4 - Goddard factor rendered as instead-of and alongside against a neutral abstract; F-049 pattern repeated. F-070 major ONE-PLACE, point 5 - register says meets all three, its own table says partial; basis contradicts inspiration at ch3 l.340; repo and table-inconsistency caveats TO-VERIFY; the director must decide on the solution-side flagship. F-071 major SKILL, point 6 in part - no search log, 19 vs 13. F-072 major SKILL, point 7 in part - SOM time base, about 157 customers, no price anchor, public sector and 2022 choice unstated. F-073 major SKILL, point 8 - sensitivity confirmed; SAM spans a factor of 12. F-074 major SKILL plus FIGURE-SRC, point 9 - Primavera portfolio score of 1 contradicts the writer note; Planisware 3 under a technical-not-marketing title; limits unstated; booklet cited. F-075 minor ONE-PLACE, point 10; open-model item merged into F-063. F-076 minor ONE-PLACE - own point, LLM forecasting gap without TO-VERIFY. Rejected parts: blocking severity of point 1; point 6 gap-by-conjunction and problem-side gap, a scope judgement already hedged in ch3; point 7 TAM-is-not-a-market, a standard bottom-up method labelled illustrative. Not independently verified, taken from the red team\u0027s paper reading: Table A9 majority tokens, Table A6 GSM8K and MMLU, A5 Llama values, Figure 9 scope, Eurostat 2024.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:32 UTC",
+                      "claimed":  "2026-12-01 02:21:13 UTC",
+                      "finished":  "2026-12-01 02:24:30 UTC"
+                  },
+                  {
+                      "id":  "F1",
+                      "description":  "FIX ROUND on the wave 2 findings through their locus. Content faults in one sentence are ONE-PLACE fixes by re-running the report-writer Skill; a repeated content fault means updating the report-writer Skill first. Rebuild main.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "T1",
+                                         "C1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F1 done through each locus; 17 findings recorded with root cause, why missed, corrective and preventive action. CLS v0.10: F-060 babel select.write=omit, list files now hold no language switch, main 4.1-4.3 and typography-test 2.8-2.10 RTL; F-064 note filter drops the full stop, no \u0027.,\u0027 left; F-065 ragged titles, ch6 title fixed. typography-test cases added for all three. report-writer Skill: closing register step F-062; rules F-067 strongest baseline and dispersion, F-068 contrary results, F-069 no direction beyond source, F-071 search log, new section on comparisons, scores, market sizing and one-at-a-time sensitivity F-066 F-072 F-073 F-074. Content via report-writer re-runs, values only from flagship-du2024.md: ch2 box F-061; ch3 table 3.2 with majority column and dispersion F-067; Table A6 sentence F-068; Goddard neutral in 3 places F-069; basis to inspiration F-070; count 13 of 19 F-071; open-model claim weakened F-063; 4 drift items F-075; TO-VERIFY tag F-076; ch4 l.145 conclusion F-073; booklet no longer evidence F-074. FIXED: F-060 061 063 064 065 067 068 069 075. OPEN for writer, outside fixer scope: F-062 sources.md backfill; F-066 and F-074 ch4 table, market-assumptions s.6, then FIGURE-SRC radar and scatter, which mirror s.6 so not changed alone, G4 stays closed; F-070 sources.md l.95 and flagship note s.8; F-071 search log and s.3.1; F-072 s.4.5; F-073 table 4.2; F-076 sources.md tag. Builds main 39 pp and typography-test 16 pp CLEAN, G2 passes, every page checked.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:35 UTC",
+                      "claimed":  "2026-12-01 02:25:06 UTC",
+                      "finished":  "2026-12-01 02:36:32 UTC"
+                  },
+                  {
+                      "id":  "V1",
+                      "description":  "VERIFY the wave 2 fixes, rebuild main, and record any regression.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F1",
+                                         "Z1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "V1 done. Rebuilt main 39 pp and typography-test 16 pp with CLS v0.10: both CLEAN, G2 passes, scan all families 0 candidates. Checked the current files while W5 is running. All nine pass and are verified: F-060 - list of figures all RTL in main p6 and typography-test p3. F-061 - ch2 box consistent with ch3 refs 14 and 15. F-063 - open-model claim removed; GPT-4 claim backed by note Table A1. F-064 - no full stop then comma in entries 20-24, preprint entry 5 intact, stress case ok. F-065 - ch6 title ragged, stress case on typography-test p10. F-067 - table 3.2 has a majority column, every value and plus-minus matches the note, wording is point estimate. F-068 - Table A6 arithmetic 51.5 vs 81.8 added with the weak-evidence caveat. F-069 - neutral information-versus-recommendation wording in all three places, information-only mode for ch5. F-075 - all four items match the note. No regression on main p6, p16, p20-25, p34, p37-39 or typography-test p3, p10, p16. Register updated. Still open for W5 and P3: F-062, F-066, F-070 to F-074, F-076.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:38 UTC",
+                      "claimed":  "2026-12-01 05:21:24 UTC",
+                      "finished":  "2026-12-01 05:24:35 UTC"
+                  },
+                  {
+                      "id":  "G1",
+                      "description":  "GATE decisions for wave 2 with qa-super on target main for ch3 and ch4: G2 build, G3 BiDi, G4 figures, and the BOOK p.34 checklist items that apply. Append the rows to gates.md and update report/TODO.md.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "G1 done with qa-super on main, built at 07:38 after the last change. G2 Build PASS: 39 pp, 0 errors, 0 undefined, 0 missing glyphs, 0 overfull, biber clean, CLS v0.10. G3 BiDi PASS: qa-scan bidi 0, F-060 and F-065 verified. G4 Figures PASS: qa-img and qa-table 0; each ch3 and ch4 float referenced once; F-066 and F-074 verified; values identical, M-01 54,762, TAM 3.29B, SAM 985.7M, SOM 9.9M; palette matches the CLS. G11 partial PASS for BOOK p.34 items 3, 6, 7; items 1, 2, 4, 5 not applicable here. ch3 10 pp [17-26], ch4 6 pp [27-32]. F-055 to F-076 all verified. Open, non-blocking CS-6 TO-VERIFY items are listed in gates.md and TODO.md. Rows appended to report/qa/gates.md; report/TODO.md updated.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:42:41 UTC",
+                      "claimed":  "2026-12-01 05:41:39 UTC",
+                      "finished":  "2026-12-01 09:45:19 UTC"
+                  },
+                  {
+                      "id":  "C2",
+                      "description":  "CARRIED FIXES ROUND 2 per the Z1 result. F-055: passes on substance; complete the fixer sections - root cause, why missed, corrective and preventive action - and set the register. F-056: the report-writer Skill has no rule requiring limitation or contrary sources; update the Skill with that rule and record it. F-059 major, CLS: sentineldiagram TikZ figures sit 0.9 to 2.55 cm left of the text-block centre; fix through sentinel.cls with a changelog line, without breaking v0.7 or v0.8 litmatrix. Build main and typography-test once and check the figure pages.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-059 fixed via sentinel.cls v0.9: sentineldiagram now ends its paragraph inside the group, so centering is applied; root cause was the par after the group end, not bounding boxes. Measured at 150 dpi: ch1 -0.01, ch2 -0.01 was -1.48, architecture -0.10 was -0.90, flagship -0.06 was -2.55 cm. v0.7 and v0.8 litmatrix untouched. Stress case typography-test fig 2.7. F-056: report-writer Skill rule Limit and contrary sources added. F-055: fixer sections filled. All three set fixed in register; S-02 ch1 l.24 note in sources.md is writer scope. Builds main 31 pp and typography-test 16 pp CLEAN, G2 passes; every page checked. NEW CANDIDATE, not fixed, not recorded: typography-test p3 list of figures entries 2.8 to 2.10 set LTR. Cause: breakable pythonbox writes babel@toc english before and hebrew after; the ch4 floats land on a page inside the box, so their LOF lines fall in the english span. Pre-existing CLS fault exposed by P2 floats.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:59:51 UTC",
+                      "claimed":  "2026-12-01 01:00:03 UTC",
+                      "finished":  "2026-12-01 01:08:32 UTC"
+                  },
+                  {
+                      "id":  "Z2",
+                      "description":  "CARRIED VERIFY ROUND 2 of F-055, F-056 and F-059 after C2, plus the writer cleanup of the stale S-02 l.24 note in sources.md. Rebuild main, check the figure pages for centring, and update the register.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "C2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Z2 done. Main rebuilt 38 pp CLEAN, G2 passes, CLS v0.9. F-059 PASS, verified: every sentineldiagram figure now within 0.1 cm of the text-block centre at 150 dpi - ch3 Venn 10.20 vs 10.25, was 7.70; ch2 diagram 10.24, was 8.77; ch1 concept 10.24; sample architecture 10.16; stress fig 2.7 10.24. F-055 PASS, verified: fixer sections complete, Skill rule in place, stale S-02 l.24 note cleaned by the writer and now matches ch1 l.24. The ch3 and ch4 non-compliance is tracked separately as F-062. F-056 PASS, verified: Limit and contrary sources rule in the report-writer Skill; ch3 s.3.5 and s.3.6.2 apply it with S-20 to S-22. Note for the director, no finding: the LLM forecasting reliability gap is disclosed in sources.md and in the ch3 assumption box but without the literal TO-VERIFY tag the new rule asks for; your call. Register updated for all three.",
+                      "error":  "",
+                      "created":  "2026-12-01 00:59:56 UTC",
+                      "claimed":  "2026-12-01 01:15:02 UTC",
+                      "finished":  "2026-12-01 01:17:23 UTC"
+                  },
+                  {
+                      "id":  "W5",
+                      "description":  "REWORK of the wave 2 findings left open after F1, with the updated report-writer Skill rules: F-062 sources.md supporting-text backfill for every ch3 and ch4 cite; F-070 sources.md line 95 and flagship-du2024.md s.8 - proximity partial, inspiration not basis, replicability caveats only if checked against the paper, else TO-VERIFY; F-071 search log and ch3 s.3.1; F-072 ch4 s.4.5; F-073 ch4 table 4.2; F-076 TO-VERIFY tag in sources.md; F-066 and F-074 rework the ch4 comparison table and market-assumptions.md s.6 - criteria that are not Sentinel features by construction, Sentinel scored on the same evidence basis as competitors or shown separately as intended, no averaging of ordinal scores into an index, competitor scores only from documented features. Decisions are in report/qa/gates.md, last row. Notify the director in one line when s.6 is final, because P3 depends on it. Build main and fix your own compile errors.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "F1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "W5 done. Build main CLEAN, 39 pages, 0 errors, 0 undefined, 0 overfull. Files: report/chapters/ch3-literature.tex, report/chapters/ch4-market.tex, report/research/sources.md, report/research/market-assumptions.md, report/research/flagship-du2024.md, report/references.bib.\nF-070: proximity and replicability are partial everywhere; inspiration, not basis. The caveats were checked against the full text and are recorded in flagship-du2024.md s.9: the anonymous 4open.science code link on p.12, and Table 1 against Tables A3, A6 and A8. ch3 criterion-3 sentence now states them. TO-VERIFY: link still live; the A3 value read from a misaligned layout.\nF-076: TO-VERIFY tag in sources.md.\nF-062: new section in sources.md, Supporting text by chapter line. ch3 has 61 cites of 19 keys on 58 lines; ch4 has 11 cites of 10 keys. Every line has an entry. Abstract sentences re-read in W5 for Vanhoucke, Parasuraman 2000, NIST and Perez. One unsupported claim, ch3 l.94 on Narbaev EV features, was rewritten.\nF-071: search log in sources.md. The M10 queries were not recorded and the log says so. A W5 Crossref re-check ran 8 queries, screened 160 titles and found 3 register sources; title-only candidates stay TO-VERIFY. ch3 s.3.1 summarises it; the counts 24 considered, 19 verified and 5 rejected match the register. ch3 s.3.7 names the 6 sources left out of the matrix and why.\nF-072: M-01 re-queried. ch4 now uses Eurostat 2024, 54,762; 2023 is 54,256 and 2022 is 52,478. TAM 3.29B, SAM 985.7M, SOM 9.9M as annual revenue in year 3, about 164 customers, reachability not argued. Public administration NACE O and S94 are excluded; public bodies TO-VERIFY. No price anchor, with the reason given.\nF-073: sensitivity table varies one assumption at a time, M-04 included, with stated bound rules. Each alone moves SOM by a factor of 3 to 4. All three together give 1.2M to 59.1M, a factor of 48, so the estimate does not fix the order of magnitude.\nF-066 and F-074: s.6 is final. Criteria are needs N1 to N5; the challenge and adoption-cost criteria are removed. One evidence rule for all columns: a vendor claim scores at most 1; Primavera portfolio view is 0. Sentinel is shown only as a text design target, with no mean or index. The scatter is dropped from ch4. A limits subsection was added: no interviews, survey or willingness-to-pay data; three products; vendors not covered are TO-VERIFY. Captions follow the P4 notes.\nOpen TO-VERIFY: LLM forecasting limit source; public-sector count; vendors to add; Du code link and A3 layout; W5 Crossref candidates.",
+                      "error":  "",
+                      "created":  "2026-12-01 02:36:48 UTC",
+                      "claimed":  "2026-12-01 05:21:18 UTC",
+                      "finished":  "2026-12-01 05:35:28 UTC"
+                  },
+                  {
+                      "id":  "P3",
+                      "description":  "FIGURE-SRC for F-066 and F-074: regenerate ch4_competitive_radar and ch4_positioning_scatter from the reworked market-assumptions.md s.6 with identical values and labels in figures/src/sentinel_assumptions.py; no averaged ordinal index, every score labelled ILLUSTRATIVE, Sentinel shown as intended where the writer marks it so. Update FIGURES-ch3-ch4.md and captions only if labels change. Build main once and check the ch4 figure pages.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "W5"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Delivered under P4, see the P4 result: the radar shows needs N1-N5 by 4 evidence columns, ILLUSTRATIVE, with no aggregate and Sentinel only in the table text column; the scatter was dropped per s.6. Main built once CLEAN, 39 pp; ch4 figure pages 29 and 30 checked, and Table 4.1 matches the radar.",
+                      "error":  "",
+                      "created":  "2026-12-01 02:36:52 UTC",
+                      "claimed":  "2026-12-01 05:35:42 UTC",
+                      "finished":  "2026-12-01 05:37:07 UTC"
+                  },
+                  {
+                      "id":  "V2",
+                      "description":  "VERIFY the rework of F-062, F-066, F-070, F-071, F-072, F-073, F-074 and F-076 after W5 and P3: rebuild main, check text, tables, captions, sentinel_assumptions.py and market-assumptions.md for identical values, check the ch4 radar and scatter pages, update the register, and record any regression.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "W5",
+                                         "P3"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "V2 done. Main 39 pp and typography-test CLEAN, G2 passes, CLS v0.10, scan all families 0. All eight PASS and are verified. F-062 - a script matched every cite in the current ch3 and ch4, 61 and 11 uses, to a supporting-text row by line and key. F-066 - needs N1-N5, one evidence rule, Sentinel only as a target in words, no index; table equals EVIDENCE_SCORES and market-assumptions s.6; radar has no Sentinel series; scatter gone from the text, the list of figures and the scripts. F-070 - register and ch3 say partial and draw inspiration; repository and table caveats recorded, repository TO-VERIFY; director decision in gates.md. F-071 - search log in sources.md, s.3.1 summary, 13 of 19 explained, counts consistent. F-072 - I re-queried Eurostat: 2024 = 54,762. TAM 3,285,720,000, SAM 985,716,000, SOM 9,857,160 in year 3, about 164 customers, recomputed and identical in the equations, text 3.29B, 985.7M and 9.9M, figure 4.2 and caption, market-assumptions.md, the sentinel_assumptions.py assert, and bibliography entry 24 reference year 2024. Old values appear only in the withdrawn note. Year 3, price, EU and public-sector scope all stated. F-073 - one-at-a-time table and the factor of 48 recomputed; conclusion now matches the table. F-074 - title, Primavera N2 0, Planisware capped at 1, four review limits, booklet sentence gone. F-076 - TO-VERIFY tag in sources.md and the ch3 box. No regression on main p6, p17, p23, p26, p28-32 or p39. All findings F-055 to F-076 are now verified.",
+                      "error":  "",
+                      "created":  "2026-12-01 02:36:55 UTC",
+                      "claimed":  "2026-12-01 05:37:21 UTC",
+                      "finished":  "2026-12-01 05:41:30 UTC"
+                  },
+                  {
+                      "id":  "P4",
+                      "description":  "CH4 FIGURE REWORK for F-066, F-074 and the new M-01, from the final market-assumptions.md s.6, released early by the director while W5 finishes the text. [1] ch4_competitive_radar: redo as 5 needs N1-N5 by 4 evidence columns exactly as s.6 defines - no Sentinel series, no mean, every score labelled ILLUSTRATIVE. [2] ch4_positioning_scatter: dropped from ch4 - no valid axis remains; remove it from FIGURES-ch3-ch4.md and the build, keep the source file only if the Skill requires it. [3] ch4_tam_sam_som: M-01 is now the Eurostat 2024 count 54,762; TAM 3.29B, SAM 985.7M, SOM 9.9M in year 3 - take the exact values and labels from market-assumptions.md, update figures/src/sentinel_assumptions.py and its assert. Update FIGURES-ch3-ch4.md captions. Build typography-test once and check the figure pages. When P3 becomes claimable, complete it with a one-line reference to P4.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-066, F-074, M-01 2024 rework done from FINAL market-assumptions.md s.3 and s.6. sentinel_assumptions.py: M-01 54,762 Eurostat 2024; TAM 3,285,720,000, SAM 985,716,000, SOM 9,857,160 in year 3 and T-4 164.3, with asserts; old SCORES replaced by NEEDS N1-N5 and EVIDENCE_SCORES for 4 columns, no Sentinel, no aggregate. ch4_competitive_radar: 5 needs by Spreadsheet, Primavera, Planner, Planisware [vendor claims], ILLUSTRATIVE ordinal, no Sentinel series, no mean, no teal; coinciding scores kept visible with hollow markers. ch4_tam_sam_som: 2024 values, SOM year 3, about 164 customers. ch4_positioning_scatter: source and PDF deleted, removed from typography-test and FIGURES-ch3-ch4.md. Captions updated; use range N1 N5 because en N1--en N5 prints reversed. typography-test built CLEAN, G2; figure pages checked. OPEN for W5: chapters/ch4-market.tex lines 95, 105, 107 still include ch4_positioning_scatter.pdf and fig:ch4-positioning, so the main build fails until the writer removes them.",
+                      "error":  "",
+                      "created":  "2026-12-01 05:23:39 UTC",
+                      "claimed":  "2026-12-01 05:23:48 UTC",
+                      "finished":  "2026-12-01 05:29:10 UTC"
+                  },
+                  {
+                      "id":  "D2",
+                      "description":  "DETECTION of stranded headings, reported by the operator after page inspection of main at 39 pp: a section heading is the last line of a page and its body starts on the next page - section 3.2 at the foot of PDF p.17 and section 3.8 at the foot of p.22. Record it as a finding, likely locus CLS: headings must keep with at least a few body lines. Check every chapter, section and subsection heading in main and typography-test and list all occurrences in the finding.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-077 recorded, major, locus CLS, status open. Both targets rebuilt on CLS v0.10: main 39 pp and typography-test 16 pp, CLEAN, G2 passes. Every chapter, section and subsection heading was measured against its page with pypdf outline anchors and text positions, and checked against 70 dpi page images.\nStranded headings, main only: section 3.2 at the foot of PDF p17, body from p18; section 3.8 at the foot of PDF p22, body from p23. Both are a section directly followed by a subsection. None in typography-test, which has no such case near a page foot. Every other heading has at least 2 body lines under it on its page.\nSecond symptom, same cause: the headings that needspace moved to the next page keep their TOC link and bookmark target at the foot of the previous page. These are 3.2.1, 3.5, 3.6.2, 3.8.1, 3.8.2 and 3.8.5. The printed TOC page numbers are correct.\nRoot cause: sentinel.cls lines 203-208 put needspace inside the titlesec format argument, after the anchor and the before-skip. Its penalty -100 adds a breakpoint right after a section heading, and the subsection needspace takes it.\nObservation, cause TO-VERIFY: about 10 empty lines at the foot of p23 before 3.8.2.\nProposed: CLS keep-with-next rule with the anchor after any break; a typography-test case; a qa-typeset check for headings at the page foot and for anchor pages.",
+                      "error":  "",
+                      "created":  "2026-12-01 09:47:27 UTC",
+                      "claimed":  "2026-12-01 09:47:48 UTC",
+                      "finished":  "2026-12-01 09:52:37 UTC"
+                  },
+                  {
+                      "id":  "F2",
+                      "description":  "FIX the stranded-heading finding from D2 through sentinel.cls with a changelog line: keep section and subsection headings with enough following body lines, without breaking v0.7 to v0.10 behaviour. Add a typography-test stress case. Record root cause, why missed, corrective and preventive action, and add the check to the qa-typeset family Skill or detector Skill if that is the preventive action. Build main and typography-test once.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "D2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-077 fixed via sentinel.cls v0.11 with changelog line. Two causes confirmed by a vertical-list dump: the needspace -100 penalty inside the subsection format, and the heading colour set in vertical mode, whose colour whatsit made the glue after the subsection anchor a legal break; removing needspace alone still stranded. Fix: colour moved to label and title, keep-space hook runs before the heading command and is skipped directly after a heading. Main: 3.2 with 3.2.1 and 3.8 with 3.8.1 on one page; all 58 section and subsection anchors match their TOC page, v0.10 gives 4 mismatches on the same text. New tests/heading_keep_sweep.py: v0.11 0 of 20 positions fail, v0.10 7 fail. typography-test case s.1.6-1.7 tuned so v0.10 strands it, v0.11 keeps it. qa-typeset Skill rule Headings and link targets added. p23 gap: not reproduced on current text with either class, cause not established, stays TO-VERIFY; new pages-ending-early rule covers it. Builds main 39 pp and typography-test 17 pp CLEAN, G2 passes, every page checked.",
+                      "error":  "",
+                      "created":  "2026-12-01 09:47:32 UTC",
+                      "claimed":  "2026-12-01 09:52:54 UTC",
+                      "finished":  "2026-12-01 10:38:49 UTC"
+                  },
+                  {
+                      "id":  "V3",
+                      "description":  "VERIFY the F2 fix with one main build: no heading in main is the last line of a page, page images checked at every page break that follows a heading, no regression of F-055 to F-076, and the build summary is clean. Update the register and report the final page count.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-077 PASS, verified in the register. CLS v0.11, one main build: 39 pp final, CLEAN, G2 passes, scan all families 0 candidates.\nNo stranded heading. All 58 section and subsection headings in chapters 1-4 have at least 2 body lines under them on their page. Only the outline stubs of chapters 5-8 have none, high on p33-36 and not at a page foot. 3.2 now opens p18 with 3.2.1, and 3.8 opens p23 with 3.8.1. p17 and p22 end about 7 and 5 lines early, the expected side effect.\nLink targets: 58 of 58 named destinations are on their heading\u0027s page, 0 mismatches. 69 of 69 outline entries are correct. TOC prints 3.2 on page 10 and 3.8 on page 15.\nPage images at 70 dpi checked for p3, p17, p18 and p20-25. Heading colours unchanged, TOC intact, no regression of F-055 to F-076.\nThe p23 gap is not seen on the new build: p23 runs to the foot. Its D2 cause stays TO-VERIFY.\nNot run by the detector: the heading_keep_sweep test and typography-test, since the brief was one main build.",
+                      "error":  "",
+                      "created":  "2026-12-01 09:47:34 UTC",
+                      "claimed":  "2026-12-01 10:39:02 UTC",
+                      "finished":  "2026-12-01 10:41:18 UTC"
+                  },
+                  {
+                      "id":  "G2",
+                      "description":  "GATE update after V3: re-decide G2 Build and the affected typesetting gate on main, append rows to gates.md, and send the operator one line with the finding ID and the final page count.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V3"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "G2 Build re-decided PASS on main after F-077: CLS v0.11, 39 pp, CLEAN, built at 12:40 after the CLS change at 12:09; qa-scan typeset 0. F-077 verified in V3: no stranded heading, 58 of 58 destinations and 69 of 69 bookmarks correct, no regression. G3, G4 and G11-partial stand. Open: the p23 foot-gap cause is TO-VERIFY; heading_keep_sweep and typography-test are to be re-run next round. Row appended to report/qa/gates.md.",
+                      "error":  "",
+                      "created":  "2026-12-01 09:47:35 UTC",
+                      "claimed":  "2026-12-01 10:41:27 UTC",
+                      "finished":  "2026-12-01 10:41:41 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-12-01 00:41:53 UTC",
+                        "agent":  "director",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "Sentinel M11 - chapter wave 2"
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:03 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "C1",
+                        "detail":  "CARRIED FIXES. Fix F-058, the letter-spaced DOI in a bibliography entry, through sentinel.cls as v0.7 with a changelog line, and check that the v0.6 note change still works. Fix F-057 as a ONE-PLACE fix by re-running the report-writer Skill: the ch1 sentence must claim no more than the Flyvbjerg 2006 abstract supports. Record root cause, corrective and preventive action. Build main once."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:06 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "S1",
+                        "detail":  "RESEARCH FOR CH3 with the Research section of the report-writer Skill. [a] F-055: backfill the supporting-text column of ../../report/research/sources.md from what you actually read. [b] F-056: add verified sources on limitations, at least automation bias or over-reliance on AI advice, and failure modes of multi-agent debate. [c] Close the research gap: add at least one verified peer-reviewed source on predictive analytics or machine-learning prediction in project management. [d] Read the open-access full text of Du et al. 2024 [du2024debate] and write ../../report/research/flagship-du2024.md: research question, method, experimental design, tasks and models, main results with the numbers as reported, the stated limitations of the authors, and page or section references. Mark that entry full-text read in sources.md. If another paper is demonstrably better under BOOK 5.2, write the reasoning there before switching. Reuse the existing verified entries and do not re-verify them. Never invent titles, DOIs, numbers or quotations."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:08 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P1",
+                        "detail":  "CH3 VISUALS with the report-publisher Skill. A CLS table style for the literature comparison matrix - a new feature, so record it in the CLS changelog - and an original TikZ figure figures/tikz/ch3_flagship_criteria.tex showing the three BOOK 5.2 flagship-selection criteria. Add lines to a short note ../../report/figures/FIGURES-ch3-ch4.md with file, intended label and a suggested one-line Hebrew caption."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:12 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "S2",
+                        "detail":  "MARKET SOURCES FOR CH4. Verify current sources for existing project-management and risk-management products and their documented AI or risk features - official vendor documentation or reputable analyst or institutional publications - and for any market-size figure. Write ../../report/research/market-assumptions.md: every number used by ch4 with ID, value, unit, source key or the label ILLUSTRATIVE with its assumption, and the bottom-up TAM, SAM and SOM formulas. If no reliable market figure is found, use a clearly labelled illustrative bottom-up estimate. Never invent statistics or competitor capabilities. Notify the publisher in one line when the file is ready."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:15 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W3",
+                        "detail":  "CHAPTER 3 LITERATURE in ../../report/chapters/ch3-literature.tex, about 9 pages of Hebrew academic prose, following the booklet and PRD. Themes: project risk management and early-warning indicators - Williams et al. 2012 as the problem-side anchor - predictive analytics in project management, earned value management, AI-assisted organisational decision-making, LLM multi-agent systems and collaboration, independent critique and multi-agent debate, human oversight, limitations and responsible AI governance. Include the literature comparison matrix in the new CLS style, the flagship analysis of Du et al. 2024 from flagship-du2024.md - question, method, design, findings, limitations, relevance, and the limits of transferring LLM reasoning benchmarks to enterprise project risk - ch3_flagship_criteria, and a one-sentence research gap with how Sentinel proposes to address it. Never claim the paper validates Sentinel and never claim proven novelty. Build main and fix your own compile errors."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:16 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "Z1",
+                        "detail":  "CARRIED VERIFY of F-055, F-056, F-057 and F-058."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:20 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P2",
+                        "detail":  "CH4 FIGURES. Add the ch4 values from research/market-assumptions.md to figures/src/sentinel_assumptions.py with identical values and labels - ILLUSTRATIVE or SYNTHETIC where so marked. Produce from Python: ch4_competitive_radar - a capability comparison where every score is labelled illustrative and derived from documented features - ch4_positioning_scatter, and ch4_tam_sam_som - nested layers with the values of the formulas. Add them to FIGURES-ch3-ch4.md and build typography-test once."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:24 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W4",
+                        "detail":  "CHAPTER 4 MARKET in ../../report/chapters/ch4-market.tex, about 6 pages: target users and customer segments, organisational needs and adoption drivers, existing PM and risk-management solutions, technology alternatives, a competitive comparison table, TAM, SAM and SOM with the transparent method and formulas, market limitations and adoption barriers, and the proposed positioning. Use only numbers from market-assumptions.md, with identical values in text, tables and figures, and label illustrative ones. Include ch4_competitive_radar, ch4_positioning_scatter and ch4_tam_sam_som. Report the page counts of ch3 and ch4 from the build in your result."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:28 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "D1",
+                        "detail":  "DETECTION on target main for ch3 and ch4: build, scan, render and inspect the new pages and the bibliography. Check BiDi, numbering, captions, tables, figures, citations against sources.md, numbers consistent across text, tables, captions, sentinel_assumptions.py and market-assumptions.md, labelling of illustrative and synthetic data, and any claim beyond its source, including the flagship analysis against flagship-du2024.md. Record real defects as findings."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:29 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "R1",
+                        "detail":  "RED TEAM of ch3, ch4, flagship-du2024.md and market-assumptions.md with the report-redteam Skill: argument, source quality, flagship choice, gap logic, market method and overclaiming. Write qa/redteam/RT-B008-R1.md."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:32 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "T1",
+                        "detail":  "TRIAGE of the red-team review. Record confirmed blocking and major points as findings, and give rejection reasons for the rest."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:35 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F1",
+                        "detail":  "FIX ROUND on the wave 2 findings through their locus. Content faults in one sentence are ONE-PLACE fixes by re-running the report-writer Skill; a repeated content fault means updating the report-writer Skill first. Rebuild main."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:38 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V1",
+                        "detail":  "VERIFY the wave 2 fixes, rebuild main, and record any regression."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:41 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G1",
+                        "detail":  "GATE decisions for wave 2 with qa-super on target main for ch3 and ch4: G2 build, G3 BiDi, G4 figures, and the BOOK p.34 checklist items that apply. Append the rows to gates.md and update report/TODO.md."
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:51 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "S1",
+                        "detail":  "attempt 1, lease aa3cd8e6"
+                    },
+                    {
+                        "at":  "2026-12-01 00:42:55 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P1",
+                        "detail":  "attempt 1, lease f3d96f74"
+                    },
+                    {
+                        "at":  "2026-12-01 00:43:01 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "C1",
+                        "detail":  "attempt 1, lease fc309350"
+                    },
+                    {
+                        "at":  "2026-12-01 00:48:02 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "S1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:48:05 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "S2",
+                        "detail":  "attempt 1, lease 9bcccbc0"
+                    },
+                    {
+                        "at":  "2026-12-01 00:49:19 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "C1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:50:22 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "S2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:50:38 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "Z1",
+                        "detail":  "attempt 1, lease d5de6dfb"
+                    },
+                    {
+                        "at":  "2026-12-01 00:51:02 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:51:05 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P2",
+                        "detail":  "attempt 1, lease ff2c066b"
+                    },
+                    {
+                        "at":  "2026-12-01 00:56:11 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:56:33 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W3",
+                        "detail":  "attempt 1, lease 15c1108e"
+                    },
+                    {
+                        "at":  "2026-12-01 00:59:36 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "Z1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 00:59:51 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "C2",
+                        "detail":  "CARRIED FIXES ROUND 2 per the Z1 result. F-055: passes on substance; complete the fixer sections - root cause, why missed, corrective and preventive action - and set the register. F-056: the report-writer Skill has no rule requiring limitation or contrary sources; update the Skill with that rule and record it. F-059 major, CLS: sentineldiagram TikZ figures sit 0.9 to 2.55 cm left of the text-block centre; fix through sentinel.cls with a changelog line, without breaking v0.7 or v0.8 litmatrix. Build main and typography-test once and check the figure pages."
+                    },
+                    {
+                        "at":  "2026-12-01 00:59:56 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "Z2",
+                        "detail":  "CARRIED VERIFY ROUND 2 of F-055, F-056 and F-059 after C2, plus the writer cleanup of the stale S-02 l.24 note in sources.md. Rebuild main, check the figure pages for centring, and update the register."
+                    },
+                    {
+                        "at":  "2026-12-01 01:00:03 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "C2",
+                        "detail":  "attempt 1, lease 4be3e273"
+                    },
+                    {
+                        "at":  "2026-12-01 01:01:48 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 01:01:49 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W4",
+                        "detail":  "attempt 1, lease cbc1ddb4"
+                    },
+                    {
+                        "at":  "2026-12-01 01:08:08 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W4",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 01:08:21 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "D1",
+                        "detail":  "attempt 1, lease 741d4866"
+                    },
+                    {
+                        "at":  "2026-12-01 01:08:25 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "R1",
+                        "detail":  "attempt 1, lease b6770933"
+                    },
+                    {
+                        "at":  "2026-12-01 01:08:32 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "C2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 01:14:59 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "D1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 01:15:02 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "Z2",
+                        "detail":  "attempt 1, lease 382949d5"
+                    },
+                    {
+                        "at":  "2026-12-01 01:17:23 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "Z2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 02:20:55 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "R1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 02:21:13 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "T1",
+                        "detail":  "attempt 1, lease 161a2cc4"
+                    },
+                    {
+                        "at":  "2026-12-01 02:24:30 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "T1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 02:25:06 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 1, lease 6fe60f85"
+                    },
+                    {
+                        "at":  "2026-12-01 02:36:32 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 02:36:48 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W5",
+                        "detail":  "REWORK of the wave 2 findings left open after F1, with the updated report-writer Skill rules: F-062 sources.md supporting-text backfill for every ch3 and ch4 cite; F-070 sources.md line 95 and flagship-du2024.md s.8 - proximity partial, inspiration not basis, replicability caveats only if checked against the paper, else TO-VERIFY; F-071 search log and ch3 s.3.1; F-072 ch4 s.4.5; F-073 ch4 table 4.2; F-076 TO-VERIFY tag in sources.md; F-066 and F-074 rework the ch4 comparison table and market-assumptions.md s.6 - criteria that are not Sentinel features by construction, Sentinel scored on the same evidence basis as competitors or shown separately as intended, no averaging of ordinal scores into an index, competitor scores only from documented features. Decisions are in report/qa/gates.md, last row. Notify the director in one line when s.6 is final, because P3 depends on it. Build main and fix your own compile errors."
+                    },
+                    {
+                        "at":  "2026-12-01 02:36:52 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P3",
+                        "detail":  "FIGURE-SRC for F-066 and F-074: regenerate ch4_competitive_radar and ch4_positioning_scatter from the reworked market-assumptions.md s.6 with identical values and labels in figures/src/sentinel_assumptions.py; no averaged ordinal index, every score labelled ILLUSTRATIVE, Sentinel shown as intended where the writer marks it so. Update FIGURES-ch3-ch4.md and captions only if labels change. Build main once and check the ch4 figure pages."
+                    },
+                    {
+                        "at":  "2026-12-01 02:36:55 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V2",
+                        "detail":  "VERIFY the rework of F-062, F-066, F-070, F-071, F-072, F-073, F-074 and F-076 after W5 and P3: rebuild main, check text, tables, captions, sentinel_assumptions.py and market-assumptions.md for identical values, check the ch4 radar and scatter pages, update the register, and record any regression."
+                    },
+                    {
+                        "at":  "2026-12-01 02:37:03 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W5",
+                        "detail":  "attempt 1, lease d8c60ed7"
+                    },
+                    {
+                        "at":  "2026-12-01 02:37:08 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V1",
+                        "detail":  "attempt 1, lease 8e84c386"
+                    },
+                    {
+                        "at":  "2026-12-01 02:39:21 UTC",
+                        "agent":  "detector",
+                        "action":  "fail",
+                        "task":  "V1",
+                        "detail":  "detector session usage limit reached mid-verification; builds main 39 pp and typography-test 16 pp CLEAN, no verification recorded yet; re-open V1 for a fresh detector run"
+                    },
+                    {
+                        "at":  "2026-12-01 05:21:10 UTC",
+                        "agent":  "director",
+                        "action":  "recover",
+                        "task":  "W5",
+                        "detail":  "abandoned by writer; previous owner writer; writer hit usage limit mid-task; partial: F-070 and F-076 done"
+                    },
+                    {
+                        "at":  "2026-12-01 05:21:11 UTC",
+                        "agent":  "director",
+                        "action":  "recover",
+                        "task":  "V1",
+                        "detail":  "failed: detector session usage limit reached mid-verification; builds main 39 pp and typography-test 16 pp CLEAN, no verification recorded yet; re-open V1 for a fresh detector run; previous owner detector; detector hit usage limit mid-task; nothing recorded"
+                    },
+                    {
+                        "at":  "2026-12-01 05:21:18 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W5",
+                        "detail":  "attempt 2, lease 3fadb936"
+                    },
+                    {
+                        "at":  "2026-12-01 05:21:24 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V1",
+                        "detail":  "attempt 2, lease 74d06a38"
+                    },
+                    {
+                        "at":  "2026-12-01 05:23:39 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P4",
+                        "detail":  "CH4 FIGURE REWORK for F-066, F-074 and the new M-01, from the final market-assumptions.md s.6, released early by the director while W5 finishes the text. [1] ch4_competitive_radar: redo as 5 needs N1-N5 by 4 evidence columns exactly as s.6 defines - no Sentinel series, no mean, every score labelled ILLUSTRATIVE. [2] ch4_positioning_scatter: dropped from ch4 - no valid axis remains; remove it from FIGURES-ch3-ch4.md and the build, keep the source file only if the Skill requires it. [3] ch4_tam_sam_som: M-01 is now the Eurostat 2024 count 54,762; TAM 3.29B, SAM 985.7M, SOM 9.9M in year 3 - take the exact values and labels from market-assumptions.md, update figures/src/sentinel_assumptions.py and its assert. Update FIGURES-ch3-ch4.md captions. Build typography-test once and check the figure pages. When P3 becomes claimable, complete it with a one-line reference to P4."
+                    },
+                    {
+                        "at":  "2026-12-01 05:23:48 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P4",
+                        "detail":  "attempt 1, lease 191afc42"
+                    },
+                    {
+                        "at":  "2026-12-01 05:24:35 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 05:29:10 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P4",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 05:35:28 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W5",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 05:35:42 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P3",
+                        "detail":  "attempt 1, lease d1f2dc31"
+                    },
+                    {
+                        "at":  "2026-12-01 05:37:07 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 05:37:21 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V2",
+                        "detail":  "attempt 1, lease b7e0da77"
+                    },
+                    {
+                        "at":  "2026-12-01 05:41:30 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 05:41:39 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G1",
+                        "detail":  "attempt 1, lease 96b6a74b"
+                    },
+                    {
+                        "at":  "2026-12-01 09:45:19 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 09:47:27 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "D2",
+                        "detail":  "DETECTION of stranded headings, reported by the operator after page inspection of main at 39 pp: a section heading is the last line of a page and its body starts on the next page - section 3.2 at the foot of PDF p.17 and section 3.8 at the foot of p.22. Record it as a finding, likely locus CLS: headings must keep with at least a few body lines. Check every chapter, section and subsection heading in main and typography-test and list all occurrences in the finding."
+                    },
+                    {
+                        "at":  "2026-12-01 09:47:32 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F2",
+                        "detail":  "FIX the stranded-heading finding from D2 through sentinel.cls with a changelog line: keep section and subsection headings with enough following body lines, without breaking v0.7 to v0.10 behaviour. Add a typography-test stress case. Record root cause, why missed, corrective and preventive action, and add the check to the qa-typeset family Skill or detector Skill if that is the preventive action. Build main and typography-test once."
+                    },
+                    {
+                        "at":  "2026-12-01 09:47:34 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V3",
+                        "detail":  "VERIFY the F2 fix with one main build: no heading in main is the last line of a page, page images checked at every page break that follows a heading, no regression of F-055 to F-076, and the build summary is clean. Update the register and report the final page count."
+                    },
+                    {
+                        "at":  "2026-12-01 09:47:35 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G2",
+                        "detail":  "GATE update after V3: re-decide G2 Build and the affected typesetting gate on main, append rows to gates.md, and send the operator one line with the finding ID and the final page count."
+                    },
+                    {
+                        "at":  "2026-12-01 09:47:48 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "D2",
+                        "detail":  "attempt 1, lease da5dd6ee"
+                    },
+                    {
+                        "at":  "2026-12-01 09:52:37 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "D2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 09:52:54 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F2",
+                        "detail":  "attempt 1, lease f25a0d99"
+                    },
+                    {
+                        "at":  "2026-12-01 10:38:49 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 10:39:02 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V3",
+                        "detail":  "attempt 1, lease bf4d007d"
+                    },
+                    {
+                        "at":  "2026-12-01 10:41:18 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 10:41:27 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G2",
+                        "detail":  "attempt 1, lease b3ec7be2"
+                    },
+                    {
+                        "at":  "2026-12-01 10:41:41 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G2",
+                        "detail":  ""
+                    }
+                ]
+}

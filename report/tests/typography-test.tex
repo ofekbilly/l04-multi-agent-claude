@@ -68,6 +68,33 @@
 \end{equation}
 ציון הסיכון הוא מכפלת ההסתברות בהשפעה, $R = P \times I$, וסיכון קריטי מוגדר כאשר $R \geq 12$. נוסחה עם מילה עברית: $\heb{עלות} = C_0 \cdot (1 + \delta)$.
 
+% F-077 stress case: a section followed directly by a subsection at the page foot.
+% The 11 filler lines put the pair at the foot of the page: with CLS v0.10 the
+% section heading was the last line of the page and its subsection opened the next
+% page [tuned 2026-12-01: 10-12 lines strand under v0.10; the link anchors of the
+% headings also stayed on the earlier page]. Expected since v0.11: both headings
+% and the first body lines on the same page, and the TOC link and bookmark of each
+% heading on that page. Any edit ABOVE this point can move the pair away from the
+% page foot; the class-level check that does not depend on the layout is
+% tests/heading_keep_sweep.py.
+\section{שמירת כותרות עם ההמשך}
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+שורת מילוי לבדיקת מיקום הכותרת בתחתית העמוד.\par
+
+\section{סעיף הצמוד לתת־סעיף (\en{F-077})}
+\subsection{תת־סעיף ראשון}
+הכותרת של הסעיף, הכותרת של תת־הסעיף ושורות הגוף הראשונות נמצאות באותו עמוד, והקישור בתוכן העניינים מוביל לעמוד
+הזה. טקסט אחרי תת־הסעיף. טקסט אחרי תת־הסעיף. טקסט אחרי תת־הסעיף. טקסט אחרי תת־הסעיף.
+
 \chapter{טבלאות, איורים ומקורות}
 \label{ch:floats}
 
@@ -143,6 +170,77 @@
   \includegraphics{ch2_leadtime_gap.pdf}
   \caption{זמן ההתרעה הנוכחי מול זמן היעד בתיק של \num{120} פרויקטים (נתונים סינתטיים)}
   \label{fig:ch2-leadtime-gap}
+\end{figure}
+
+% Compile check for the chapter 3 visuals [CLS 0.8, board B008, task P1]; see
+% figures/FIGURES-ch3-ch4.md. The matrix rows are PLACEHOLDERS with synthetic coverage:
+% they claim nothing about any real paper.
+\section{מטריצת ספרות ואיור מאמר הדגל}
+טבלה~\ref{tab:litmatrix-test} בודקת את סגנון מטריצת הספרות: השורות מקורות, העמודות נושאים, והמשבצת המסומנת היא הפער. איור~\ref{fig:ch3-flagship-criteria} מציג את שלושת הקריטריונים לבחירת מאמר הדגל.
+
+\begin{table}[htbp]
+  \caption{מטריצת ספרות לדוגמה: השורות מקורות, העמודות נושאים (כיסוי סינתטי)}
+  \label{tab:litmatrix-test}
+  \begin{litmatrix}{4}
+    \SentinelTableHead
+    \colhead{מקור} & \colhead{חיזוי חריגות} & \colhead{\en{EVM}} & \colhead{סוכנים} & \colhead{צוות אדום} \\
+    מקור א, מאמר כתב עת ארוך שנשבר לשתי שורות & \litfull & \litpart & \litnone & \litnone \\
+    מקור ב & \litnone & \litfull & \litnone & \litnone \\
+    \litflagshiprow \textbf{מאמר הדגל} & \litnone & \litnone & \litfull & \litfull \\
+    מקור ג & \litpart & \litnone & \litfull & \litpart \\
+    \midrule
+    \litownrow \textbf{\en{Sentinel}} & \litfull & \litfull & \litfull & \litgap \\
+  \end{litmatrix}
+  \litlegend
+\end{table}
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch3_flagship_criteria.tex}
+  \caption{מאמר הדגל נמצא בחיתוך של שלושת הקריטריונים: במה שפיטה, קרבה לבעיה וחזרתיות}
+  \label{fig:ch3-flagship-criteria}
+\end{figure}
+
+% F-059 stress case: a narrow diagram with a centre tick. Before CLS v0.9 sentineldiagram
+% lost \centering at the end of its group and set every diagram flush left. Expected: the
+% 4 cm bar is centred under the text block, its tick in line with the caption centre.
+\begin{figure}[htbp]
+  \begin{sentineldiagram}
+  \begin{tikzpicture}
+    \draw[SentinelNavy,line width=0.8pt] (0,0) rectangle (4,0.6);
+    \draw[Slate] (2,-0.15) -- (2,0.75);
+  \end{tikzpicture}
+  \end{sentineldiagram}
+  \caption{בדיקת מרכוז של תרשים צר (\en{F-059})}
+  \label{fig:diagram-centre}
+\end{figure}
+
+% Compile check for the chapter 4 figures [board B008, task P2]; see figures/FIGURES-ch3-ch4.md.
+% F-060 stress case: these three floats follow several English blocks [diagrams,
+% the breakable pythonbox of s.2.7]. Before CLS v0.10 a float shipped while such a
+% block was open across a page break got an LTR list entry [here 2.8-2.10, in main
+% 4.3]. Since v0.10 babel writes no language switch to the lof at all, wherever the
+% floats land. Expected: every list-of-figures entry RTL, number right, page left;
+% the .lof, .lot and .toc contain no 'babel@toc' line.
+% F-065 stress case: the next section title is long enough to break over two lines.
+% Before CLS v0.10 the first line was justified with stretched word spacing.
+% Expected: both title lines ragged, natural word spacing.
+% P4 [board B008]: the positioning scatter was dropped from ch4 [market-assumptions.md s.6], so
+% two floats remain here; the title stays long enough to break over two lines.
+\section{איורי הפרק הרביעי: מענה החלופות הקיימות לצורכי המשתמשים לפי ראיות והערכת השוק מלמטה למעלה לפי שכבות}
+איור~\ref{fig:ch4-radar} מראה עד כמה כל חלופה קיימת עונה על חמשת הצרכים לפי המסמכים שנקראו, ואיור~\ref{fig:ch4-tam-sam-som} מציג את הערכת השוק. כל הערכים להמחשה.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch4_competitive_radar.pdf}
+  \caption{מענה החלופות הקיימות לצרכים \range{N1}{N5} לפי ראיות מתועדות (הערכה סדורה להמחשה)}
+  \label{fig:ch4-radar}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch4_tam_sam_som.pdf}
+  \caption{הערכת שוק מלמטה למעלה: \en{TAM}, \en{SAM} ו-\en{SOM} (להמחשה, לא בקנה מידה)}
+  \label{fig:ch4-tam-sam-som}
 \end{figure}
 
 \section{תיבות וקוד}
@@ -235,6 +333,14 @@ step_55 = monitor(project, week=55, signals=["budget", "schedule"])  # synthetic
 
 \section{מקורות}
 המסמך מפנה לספר הידע של ניהול פרויקטים~\cite{pmi2021pmbok}, לסקירה על פרויקטי ענק~\cite{flyvbjerg2014megaprojects} ולמסגרת ניהול הסיכונים של \en{NIST} לבינה מלאכותית~\cite{nist2023airmf}.
+% F-058 stress case: this entry ends its second line with a long DOI that breaks at
+% the line end. Before CLS v0.7 the justified line letter-spaced the DOI
+% [10 . 1177 / ...]. Expected: DOI set tight, entries ragged at the end.
+מקור נוסף עם מזהה \en{DOI} ארוך בסוף שורה~\cite{flyvbjerg2006nobel}.
+% F-064 stress case: an online source whose note keeps a reader label
+% [Vendor documentation.] before the register metadata. Before CLS v0.10 it printed
+% 'documentation., Accessed'. Expected: 'Vendor documentation, Accessed'.
+תיעוד ספק מקוון עם תווית לקורא~\cite{microsoft2026plannerReports}.
 
 \SentinelBibliography
 \end{document}

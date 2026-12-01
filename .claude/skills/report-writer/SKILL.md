@@ -60,6 +60,41 @@ Before writing a cited sentence, compare it with the supporting sentence recorde
 - Each sentence belongs to one class of the report's taxonomy [ch1 s.1.3, the five claim classes]: verified research, proposed
   capability, design assumption, synthetic illustration, future verification target. Write it so the class
   is visible.
+- **No direction the source does not give [F-069]:** if the read text names a factor without a direction
+  [`information versus recommendation`], keep it neutral [`האופן שבו מוצג המידע: מידע לעומת המלצה`].
+  Never turn it into `במקום` or `לצד`, and never in a form that happens to fit the design. Write the
+  same claim in the same words everywhere it recurs. The direction is `TO-VERIFY` until the full text is read.
+- **Effects against the strongest baseline [F-067]:** when a source reports several baselines, report the
+  effect against the strongest or cost-matched one it gives, not only the weakest. Give the dispersion as
+  the source reports it [`±`, interval, n], say what is not defined or not tested [no significance test,
+  overlapping ranges], and write `the highest point estimate`, not `the best result`, when ranges overlap.
+- **Contrary results in the source itself [F-068]:** if a source reports a result against the use the report
+  makes of it [a competing variant closer to Sentinel that scored lower], report it in the same section
+  as the transfer to Sentinel, with how strong that evidence is.
+
+### Comparisons, scores and market sizing [F-066, F-072, F-073, F-074]
+- **Criteria are needs, not features.** A comparison criterion states a need of the user or the problem
+  [`detect a breach early`], never a feature of the proposal [`independent review of every
+  recommendation`]. A criterion on which every alternative scores 0 by construction cannot carry a
+  differentiation claim.
+- **Same evidence rule for every column.** Score each product only from what its cited documents state,
+  and the score follows the writer's own evidence note [`not documented` = 0]. A marketing page is labelled
+  as vendor claims and never earns the maximum score. The proposal is not scored from intent: show it as
+  a target, apart from the evidence columns, and keep it out of every aggregate, index or figure that
+  compares it with documented products.
+- **No arithmetic on ordinal scores.** Never present a mean or sum of ordinal 0-3 scores as a measure, and
+  never plot it on an interval axis.
+- **Limits of the review.** State what the review did not do [no interviews, no survey, no
+  willingness-to-pay data, vendors not covered] in the chapter. The course booklet is a requirement
+  source, never evidence in the report body.
+- **Market sizing.** For every layer [TAM, SAM, SOM] state the population, its geography and what it
+  excludes [for example public administration], the data year and why that year, the time base [per year,
+  in which year], and the price anchor with its source or the reason there is none. Give the implied
+  customer count of SOM and whether it is reachable.
+- **Sensitivity one at a time.** Vary each assumption alone between a low and a high value with a stated
+  reason for the bounds, the most speculative one [the capture share] included; never move two together.
+  The conclusion must follow from the range: if the range spans more than a factor of ten, say that the
+  estimate does not fix the order of magnitude.
 
 ## Research and the source-verification register (milestone 10)
 Keep `../../report/research/sources.md` as the single register of every source considered.
@@ -79,15 +114,33 @@ Keep `../../report/research/sources.md` as the single register of every source c
 
 - Use WebSearch and WebFetch to find and verify sources. A source that fails any step is
   `rejected`, or stays out of the bibliography.
+- **Limit and contrary sources [F-056]:** for every design component the report relies on [for example
+  the human approval gate, multi-agent debate, the red-team agent, LLM forecasting], search also for
+  sources on its limits, failure modes or contrary results [for example automation bias and
+  complacency, debate that does not beat simpler methods]. Record them in the register like any other
+  source, with the component they limit in Relevance. If none is verified for a component, write the
+  gap as `TO-VERIFY` in the register and in an `assumption` box of the chapter that relies on it; never
+  present a design component with supporting sources only. The critical review [BOOK ch.5, ch3] cites
+  at least one verified limit source per design component it discusses.
 - In `references.bib`, write `note = {verified: <YYYY-MM-DD> writer, S-xx, read: abstract|full text}`.
   Remove the `TO-VERIFY` note only when all three steps pass. The CLS removes everything from
   `verified:` on at print time [F-039], so put a reader-facing label such as `Preprint, not peer-reviewed.`
   BEFORE the `verified:` part of the note.
 - Quote numbers from a source only if they appear in the part you actually read. Cite the page
-  or section if you can.
+  or section if you can. A number from a full-text reading is recorded in the reading note
+  [for example `research/flagship-du2024.md`] before it is cited; a value you did not record is not cited.
+- **Search log [F-071]:** keep a search log in the register [database or engine, query string, date,
+  hits screened, sources kept]. The method section of a literature chapter summarises it, and every count
+  of sources in the text [sources reviewed, rows of a matrix] matches the register; when a table shows a
+  subset, say how many and why.
 - **Flagship paper** (BOOK §5.2): record the candidates with the three criteria (relevance to the
   problem, methodological quality, recency or influence) and choose one, with reasons.
 
 ## Finish
-Build (`sentinel-board` tools), fix your own compile errors only, and report the chapter, pages, figures
-needed from the Publisher and open TO-VERIFY items in your board result. Do not review your own chapter.
+1. **Register closing step [F-062]:** before the task is completed, every `\cite` in the chapter has a
+   Supporting text entry in `sources.md` with its chapter and line and the quoted supporting sentence
+   [F-055]. Check it: for each cite key in the chapter, the register row names that chapter and line.
+   Compare each sentence with its recorded support [F-049 rules above]; a cite without an entry is
+   removed or its claim rewritten. Report the count [cites, entries] in the board result.
+2. Build (`sentinel-board` tools), fix your own compile errors only, and report the chapter, pages, figures
+   needed from the Publisher and open TO-VERIFY items in your board result. Do not review your own chapter.

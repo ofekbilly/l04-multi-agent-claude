@@ -113,6 +113,7 @@ Each file lists the messages in send order.
 | [15-academic-team-B005.md](agent-communication/15-academic-team-B005.md) | 9 | **Academic team** coordination test and QA round Q1 on board B005: check-ins, detection, red team, fix, verification, the usage-limit interruption and recovery, gate G1 (FAIL), plus all agent board and report-tool commands | 29 + 72 commands |
 | [16-academic-team-B006.md](agent-communication/16-academic-team-B006.md) | 9 | QA rounds Q2 and Q3 on board B006 and the G1 re-decision (final **PASS**), with all agent commands | 17 + 37 commands |
 | [17-academic-team-B007.md](agent-communication/17-academic-team-B007.md) | 10 | Research and chapter wave 1 on board B007: permission probe, research, figures, ch1 and ch2, detection, red team, triage, fixes, verification, gates, and the second usage-limit recovery | 31 + 72 commands |
+| [18-academic-team-B008.md](agent-communication/18-academic-team-B008.md) | 11 | Chapter wave 2 on board B008 (partner's computer): carried findings, research and full-text flagship reading, market sources, figures, ch3 and ch4, detection, red team, triage, fixes, usage-limit recovery, operator page check (F-077), gates | 62 + 139 commands |
 
 ## Skills (the prompts that agents execute)
 All three skills are tracked by Git. They are the reusable instructions the `master` session

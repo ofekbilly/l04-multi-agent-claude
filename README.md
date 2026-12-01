@@ -11,7 +11,19 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: report production, milestone 10 of 14 done.**
+> **Status: report production, milestone 11 of 14 done.**
+> - **Milestone 11** (run on the partner's computer and account):
+>   - **ch3** Literature and flagship paper (10 pages; literature matrix, full-text analysis of
+>     Du et al. 2024) and **ch4** Market (6 pages; vendor-documented survey, ILLUSTRATIVE
+>     bottom-up TAM/SAM/SOM);
+>   - 10 new verified sources, including the predictive-analytics gap; 24 sources verified in all;
+>   - board B008 24/24, red team NOT ACCEPTED then resolved, **F-055 to F-077 all verified**,
+>     `sentinel.cls` v0.11;
+>   - gates G2, G3, G4 and G11 (partial) **PASS**; 39-page report builds CLEAN;
+>   - the launcher option `-Resume`.
+>
+>   Intermediate PDF: [`report/intermediate/`](report/intermediate/README.md).
+>   Account: [`docs/chapter-wave-2-report.md`](docs/chapter-wave-2-report.md).
 > - **Milestone 10:**
 >   - 14 verified sources (19 considered);
 >   - **chapters 1 and 2 written** (about 7 pages of Hebrew prose, 3 original figures, 2 tables);
@@ -30,7 +42,7 @@ deliberately **not** used as a substitute for separate sessions.
 >   - Python 3.12 for the graphs;
 >   - a real Detector → Fixer → verification workflow: **38 findings, 36 verified**;
 >   - **gate G1 PASS** after three QA rounds.
-> - **Automated tests:** 116 + 107 = 223 passing (milestone 10).
+> - **Automated tests:** 117 + 107 = 224 passing (milestone 11).
 > - **Next:** chapter production (milestones 10–14), see [`report/PLAN.md`](report/PLAN.md).
 
 ## Academic production team (milestone 9)
@@ -64,6 +76,10 @@ deliberately **not** used as a substitute for separate sessions.
 | Report, chapter 1 (milestone 10): concept figure 1.1 with Hebrew prose and IEEE citations | Report, chapter 2: objectives and requirements tables |
 |---|---|
 | ![Chapter 1 with figure 1.1](docs/screenshots/report-M10-fig1-1.png) | ![Requirements table](docs/screenshots/report-M10-requirements-table.png) |
+
+| Report, chapter 3 (milestone 11): literature matrix (Table 3.1) | Report, chapter 4: capability radar (Figure 4.1, ILLUSTRATIVE) | Report, chapter 4: TAM/SAM/SOM (Figure 4.2, ILLUSTRATIVE) |
+|---|---|---|
+| ![Literature matrix](docs/screenshots/report-M11-literature-matrix.png) | ![Capability radar](docs/screenshots/report-M11-ch4-radar.png) | ![TAM SAM SOM](docs/screenshots/report-M11-tam-sam-som.png) |
 
 ![Board B006: QA rounds Q2 and Q3 and the G1 decision, run by the academic team](docs/screenshots/board-B006-desktop.png)
 
