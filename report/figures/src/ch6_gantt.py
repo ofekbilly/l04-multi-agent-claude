@@ -33,8 +33,16 @@ for y, t in enumerate(rows):
     if sch["float"]:
         ax.plot([sch["EF"], sch["LF"]], [y, y], color=C["Slate"], linestyle=(0, (1, 1.2)),
                 linewidth=1.0)
-        ax.text(sch["LF"] + 0.1, y, f"float {sch['float']}", ha="left", va="center",
-                fontsize=5.5, color=C["Slate"])
+        # Total float that is not free float is shared with the chain [F-104]: say so.
+        shared = p.FREE_FLOAT[t] < sch["float"]
+        ax.text(sch["LF"] + 0.1, y, f"float {sch['float']}" + (", shared" if shared else ""),
+                ha="left", va="center", fontsize=5.5, color=C["Slate"])
+    if t == "T4.2":  # levelled pre-work, weeks 8-9, off the critical path [S2, F-113]
+        a, b = p.T42_PREWORK
+        ax.add_patch(Rectangle((a, y - H / 3), b - a, 2 * H / 3, facecolor="white",
+                               edgecolor=C["SentinelNavy"], linewidth=0.7, linestyle="--"))
+        ax.text(a + (b - a) / 2, y, "prep", ha="center", va="center", fontsize=5.5,
+                color=C["SentinelNavy"])
     if reserve:  # label beside the bar: inside, it covered the 1-week hatch [page image, P2]
         ax.text(sch["EF"] + 0.1, y, "reserve", ha="left", va="center", fontsize=5.5,
                 color=C["SentinelNavy"])
@@ -82,10 +90,11 @@ handles = [Rectangle((0, 0), 1, 1, facecolor=C["SentinelNavy"], edgecolor=C["Sen
            Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=C["SentinelNavy"], hatch="////"),
            Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=C["Slate"]),
            s.plt.Line2D([], [], color=C["Slate"], linestyle=(0, (1, 1.2))),
-           s.plt.Line2D([], [], marker="D", linestyle="none", color=C["SentinelNavy"])]
+           s.plt.Line2D([], [], marker="D", linestyle="none", color=C["SentinelNavy"]),
+           Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=C["SentinelNavy"], linestyle="--")]
 fig.legend(handles, ["critical path [bold ID]", "reserve week RB [critical]", "task with float",
-                     "float [weeks]", "milestone"],
-           loc="outside lower center", fontsize=6, ncol=5, frameon=False, handlelength=1.6,
+                     "float [weeks]", "milestone", "T4.2 prep, levelled [not critical]"],
+           loc="outside lower center", fontsize=6, ncol=3, frameon=False, handlelength=1.6,
            columnspacing=1.0)
 ax.text(p.SEMESTER_WEEKS - 0.1, -0.75, "ILLUSTRATIVE: design judgement", ha="right",
         va="center", fontsize=6.5, color=C["Slate"], fontweight="bold")

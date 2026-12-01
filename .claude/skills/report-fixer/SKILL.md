@@ -30,6 +30,21 @@ is not recorded, and never set a finding to `verified`.
    is added ON TOP of the case, never instead of it. If an existing case already shows the fault, name
    its section and page in the Preventive action.
 
+## Proofread every new sentence [F-116]
+Fix text is new text that no writer reviewed. Before completing a task that adds or changes Hebrew:
+1. Read each inserted sentence word by word in the source and on the built page, not only the IDs and numbers.
+2. For each verb and noun you typed, grep `../../report/chapters/` and `../../report/front/`: a form that
+   appears nowhere else in the report is a suspect and is checked against its root and binyan; a doubled
+   letter [`ננ`, `ייי`, `וו` at a word start] is checked first.
+3. Prefer a form the report already uses for the same verb [`ייקבעו`, `יינעלו`, `נרשמים`].
+4. Record in the finding's Corrective action the exact new sentence, so the detector reads what changed.
+
+## Scripted writes to shared files [register truncation, B011 F3]
+A script that rewrites a shared file [register.md, a finding, a chapter] builds the complete new text
+first and only then writes it, through a temporary file and an atomic replace. Never call
+`open(path, 'w')` before the new content exists: if the edit step fails, the file is left empty. Check
+the line count before and after; the register never shrinks.
+
 ## Incidents (MOODLE: investigate every fault a human finds)
 For a fault reported by a person (student or operator), write `../../report/qa/incidents/INC-###.md` (template
 in `qa/README.md`): what was seen, why it happened, why no QA Skill caught it, the Skill or CLS change, and

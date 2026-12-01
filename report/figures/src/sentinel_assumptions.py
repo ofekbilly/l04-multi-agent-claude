@@ -65,9 +65,12 @@ NEEDS = [  # ID, short label for figures
     ("N4", "Readable explanation"),
     ("N5", "Human control"),
 ]
+# Column names are reader-facing [M14, H08, F-106]: no internal S-IDs in a figure; the sources are
+# cited in the LaTeX caption [Primavera S-26; Planner S-27, S-28; Planisware S-29].
 EVIDENCE_SCORES = {  # column -> scores in NEEDS order
     "Spreadsheet [assumption]":       [1, 1, 1, 1, 3],
-    "Primavera Cloud [S-26]":         [3, 0, 1, 0, 2],
-    "Planner Agent [S-27, S-28]":     [0, 0, 0, 3, 2],
-    "Planisware [S-29, vendor claims]": [1, 1, 1, 1, 1],
+    "Primavera Cloud":                [3, 0, 1, 0, 2],
+    "Planner Agent":                  [0, 0, 0, 3, 2],
+    "Planisware [vendor claims]":     [1, 1, 1, 1, 1],
 }
+NOT_DOCUMENTED = 0   # unknown from the sources read, NOT a low capability [M14, H13]

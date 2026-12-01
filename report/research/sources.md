@@ -226,3 +226,6 @@ support [l.94, Narbaev] was rewritten instead of being cited.
 | W5 Crossref title-only candidates | not in the report | Not used; not assessed further | Board rule: reuse existing sources |
 | S-18 PMBOK | not cited | Unchanged: rejected for now, not cited | Row S-18 |
 | F-077 p.23 foot-gap cause | not writer scope | Left to the detector | Board task text |
+
+## Register addendum [board B011 task W1, M14, 2026-12-01]
+- ch4, caption of fig:ch4-radar: cites oracle2025primaveraRisk, microsoft2026plannerReports, microsoft2026plannerAgent, planisware2026ai for the scores drawn in the radar. Supporting text: the same rows that support Table 4.1 scores in this register [keys at rows 39, 43, 46 of the ch4 claim table, and S-29 for planisware2026ai, vendor claims only]. No new source; the caption repeats the table's evidence.

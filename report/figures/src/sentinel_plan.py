@@ -75,11 +75,33 @@ def fmt(x: Fr, places: int = 2) -> str:
     return f"{float(x):.{places}f}"
 
 
-TOTALS = totals()
-RANKING = ranking(TOTALS)
+# --- Must-pass screen before weighted scoring [M14, F-111; director decision, qa/gates.md row
+# 2026-12-01 17:30]. Every mandatory requirement is a pass/fail screen. An alternative that fails
+# one is SCREENED OUT: it is not ranked, and its raw scores are information only. Restated,
+# solution-independent REQ-05: every recommendation receives a logged, independent adversarial
+# challenge by a component separate from its generator, before approval, at 100 percent coverage.
+# Assessment from the alternative definitions in m12-design-data.md s.b; criteria and weights
+# are unchanged, so nothing is rescored.
+MANDATORY_SCREEN = {
+    "REQ-05": {
+        "A+G": (False, "gate and log only; no component challenges a recommendation"),
+        "B":   (False, "one model drafts and nothing separate challenges it"),
+        "C0":  (False, "the red team is switched off; no independent challenge"),
+        "C":   (True,  "a separate red-team agent challenges each recommendation before approval"),
+    },
+}
+assert all(set(r) == set(SCORES) for r in MANDATORY_SCREEN.values()), "screen every alternative"
+SCREENED_IN = [j for j in SCORES if all(r[j][0] for r in MANDATORY_SCREEN.values())]
+SCREENED_OUT = [j for j in SCORES if j not in SCREENED_IN]
+assert SCREENED_IN == ["C"] and SCREENED_OUT == ["A+G", "B", "C0"], "screen result changed"
+
+TOTALS = totals()            # raw weighted totals of ALL alternatives: information only
+RAW_ORDER = ranking(TOTALS)  # order of the raw totals, information only, not a ranking
+RANKING = [j for j in RAW_ORDER if j in SCREENED_IN]  # the decision ranks screened-in only
+assert RANKING == ["C"], "only C passes the must-pass screen"
 assert TOTALS == {"A+G": Fr(340, 100), "B": Fr(290, 100), "C0": Fr(360, 100), "C": Fr(370, 100)}, \
     "totals changed"
-assert RANKING == ["C", "C0", "A+G", "B"]
+assert RAW_ORDER == ["C", "C0", "A+G", "B"]  # information only
 
 
 # --- Sensitivity [s.b "Sensitivity specification", F-083] --------------------------------
@@ -137,6 +159,12 @@ assert FIRST_PLACE_FLIPS == {
     "K5": [], "K6": [(Fr(2, 11), "C0")], "K7": [(Fr(2, 11), "C0"), (Fr(1, 4), "A+G")],
     "K3+K4": [(Fr(1, 9), "C")],
 }, "first-place flip weights changed"
+# INFORMATION ONLY [F-111]: these are flips of the RAW totals. C0, A+G and B are screened out by
+# REQ-05, so no flip makes them a selectable outcome; the flips show how much the raw order
+# depends on the weights. The decision [RANKING] cannot change with the weights.
+FLIPS_ARE_INFORMATION_ONLY = all(j in SCREENED_OUT or j == "C"
+                                 for rows in FIRST_PLACE_FLIPS.values() for _, j in rows)
+assert FLIPS_ARE_INFORMATION_ONLY and RANKING == ["C"]
 
 SENSITIVITY_POINTS = {"K1": [Fr(15, 100), Fr(35, 100)], "K3": [Fr(5, 100), Fr(25, 100)],
                       "K7": [Fr(5, 100), Fr(25, 100)]}
@@ -236,13 +264,52 @@ assert CRITICAL == ["T1.0", "T1.1", "T1.2", "T2.1", "T2.2", "RB", "T3.3", "T4.1"
 assert {t: SCHEDULE[t]["float"] for t in ("T3.1", "T3.2", "T4.0")} == {"T3.1": 2, "T3.2": 2,
                                                                       "T4.0": 4}
 assert MILESTONE_WEEK == {"M0": 0, "M1": 3, "M2": 9, "M3": 11, "M4": 14}
+# Free float = earliest start of the earliest successor minus own EF [M14, H15; F-104]. Total
+# float on one chain is SHARED: T3.1 has free float 0, so its 2 weeks of total float are the same
+# 2 weeks T3.2 holds; a 1-week slip of T3.1 leaves T3.2 with 1.
+FREE_FLOAT = {t: min((SCHEDULE[s]["ES"] for s, *_ , ps in TASKS if t in ps), default=PROJECT_WEEKS)
+              - SCHEDULE[t]["EF"] for t, *_ in TASKS}
+assert {t: FREE_FLOAT[t] for t in ("T3.1", "T3.2", "T4.0")} == {"T3.1": 0, "T3.2": 2, "T4.0": 4}
+# Weeks 10-11 overlap [s.c capacity note]: T4.1, T4.2, T4.3 all run ES 9 to EF 11.
+PARALLEL_VALIDATION = [t for t in ("T4.1", "T4.2", "T4.3")
+                       if (SCHEDULE[t]["ES"], SCHEDULE[t]["EF"]) == (9, 11)]
+assert PARALLEL_VALIDATION == ["T4.1", "T4.2", "T4.3"]
+
+# --- Effort against capacity, weeks 10-11, and the levelling decision [m12 s.c, S2, F-113].
+# Unit: student-week. Design judgement, not a measurement. The CPM above is unchanged: the T4.2
+# preparation is recorded as pre-work of T4.2 in weeks 8-9 [ES 7 to EF 9], off the critical path.
+WINDOW = (9, 11)                      # ES 9 to EF 11 = weeks 10 and 11
+CAPACITY = {"A": 2.0, "B": 2.0}       # one student-week per student per week, 2 weeks
+EFFORT = [  # task, part, student R, student-weeks, (start, end) in CPM week units
+    ("T4.1", "backtest", "B", 2.0, (9, 11)),
+    ("T4.2", "preparation", "A", 1.0, (7, 9)),   # levelled: seeded-error set, audit checklist
+    ("T4.2", "execution", "A", 1.0, (9, 11)),
+    ("T4.3", "pilot timing", "A", 1.0, (9, 11)),
+]
+T42_PREWORK = (7, 9)
+
+
+def load_in(window, effort=EFFORT) -> dict:
+    return {s: sum(e for _, _, st, e, se in effort if st == s and se == window) for s in CAPACITY}
+
+
+LOAD_UNLEVELLED = load_in(WINDOW, [(t, pt, s, e, WINDOW) for t, pt, s, e, _ in EFFORT])
+LOAD_LEVELLED = load_in(WINDOW)
+assert LOAD_UNLEVELLED == {"A": 3.0, "B": 2.0}, "unlevelled load changed"
+assert all(LOAD_LEVELLED[s] <= CAPACITY[s] for s in CAPACITY), "weeks 10-11 over capacity"
+assert LOAD_LEVELLED == {"A": 2.0, "B": 2.0}  # zero margin for both students
+# Pre-work window: after T3.2 [EF 6], inside the T3.3 slack weeks 8-9, and Student A holds no R
+# task there [RB week 8; C on T3.3 week 9]; it ends before T4.2 execution starts.
+assert SCHEDULE["T3.2"]["EF"] <= T42_PREWORK[0] and T42_PREWORK[1] == SCHEDULE["T4.2"]["ES"]
+assert MILESTONE_WEEK["M3"] == 11 and "T4.2" in CRITICAL  # levelling leaves M3 and the path
 
 # =========================================================================================
 # e. Risk register [m12-design-data.md s.e; BOOK ch.9, R = P x I, critical when R >= 12]
 # =========================================================================================
 R_CRITICAL = 12
-RISKS = [  # ID, short label, P, I, residual P, residual I
-    ("AI-02", "Hallucinated recommendation", 4, 5, 3, 4),
+RISKS = [  # ID, short label, P, I, residual P, residual I [M14, B011: AI-02 and PRIV-11 residual I
+    # no longer lowered, F-105; INJ-19 to LOOP-22 added from the extended missing-risk checklist]
+    ("AI-02", "Hallucinated recommendation", 4, 5, 3, 5),
     ("DAT-01", "Missing or poor data", 4, 4, 3, 3),
     ("SEC-03", "Data leakage", 3, 5, 2, 5),
     ("OPS-04", "Alert fatigue", 3, 4, 3, 3),
@@ -252,7 +319,7 @@ RISKS = [  # ID, short label, P, I, residual P, residual I
     ("GOV-08", "AI regulation", 2, 4, 2, 3),
     ("FC-09", "Forecaster misses targets", 3, 4, 3, 3),
     ("HUM-10", "Automation bias", 3, 4, 3, 4),
-    ("PRIV-11", "Personal data", 3, 4, 2, 3),
+    ("PRIV-11", "Personal data", 3, 4, 2, 4),
     ("DAT-12", "Too few overrun projects", 3, 4, 3, 3),
     ("HYP-13", "Red team adds nothing", 3, 3, 3, 3),
     ("KEY-14", "Key person unavailable", 2, 4, 2, 3),
@@ -260,8 +327,13 @@ RISKS = [  # ID, short label, P, I, residual P, residual I
     ("MOD-16", "LLM model change", 2, 3, 2, 2),
     ("SCH-17", "Schedule overrun", 3, 4, 3, 3),
     ("APR-18", "Pilot approval late", 2, 4, 2, 3),
+    ("INJ-19", "Prompt injection", 3, 4, 3, 4),
+    ("CTX-20", "Context limits", 3, 3, 2, 3),
+    ("SCL-21", "Latency and scale", 2, 3, 2, 3),
+    ("LOOP-22", "Unbounded revision loop", 3, 2, 2, 2),  # residual P 2 [S2, F-114]
 ]
-P_TO_VERIFY = {"GOV-08", "MOD-16", "APR-18"}   # P and residual P marked TO-VERIFY in s.e
+# P and residual P with no checked basis: "preliminary" in s.e [since B010 W1; TO-VERIFY in code only]
+P_TO_VERIFY = {"GOV-08", "MOD-16", "APR-18"}
 assert all(1 <= v <= 5 for r in RISKS for v in r[2:]), "P and I must be on the 1-5 scale"
 assert all(rp <= p and ri <= i for _, _, p, i, rp, ri in RISKS), "a residual above its inherent"
 RISK_SCORES = {rid: {"R": p * i, "resR": rp * ri, "critical": p * i >= R_CRITICAL,
@@ -270,10 +342,11 @@ RISK_SCORES = {rid: {"R": p * i, "resR": rp * ri, "critical": p * i >= R_CRITICA
 CRITICAL_RISKS = [r for r in RISK_SCORES if RISK_SCORES[r]["critical"]]
 RESIDUAL_CRITICAL_RISKS = [r for r in RISK_SCORES if RISK_SCORES[r]["resCritical"]]
 assert [RISK_SCORES[r]["R"] for r, *_ in RISKS] == \
-    [20, 16, 15, 12, 12, 9, 9, 8, 12, 12, 12, 12, 9, 8, 12, 6, 12, 8], "R changed"
+    [20, 16, 15, 12, 12, 9, 9, 8, 12, 12, 12, 12, 9, 8, 12, 6, 12, 8, 12, 9, 6, 6], "R changed"
 assert [RISK_SCORES[r]["resR"] for r, *_ in RISKS] == \
-    [12, 9, 10, 9, 9, 4, 6, 6, 9, 12, 6, 9, 9, 6, 12, 4, 9, 6], "residual R changed"
-assert RESIDUAL_CRITICAL_RISKS == ["AI-02", "HUM-10", "PRT-15"]
+    [15, 9, 10, 9, 9, 4, 6, 6, 9, 12, 8, 9, 9, 6, 12, 4, 9, 6, 12, 6, 6, 4], "residual R changed"
+assert len(RISKS) == 22 and len(CRITICAL_RISKS) == 12, "critical count changed"
+assert RESIDUAL_CRITICAL_RISKS == ["AI-02", "HUM-10", "PRT-15", "INJ-19"]
 
 
 def risk_number(rid: str) -> str:

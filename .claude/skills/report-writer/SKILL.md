@@ -15,6 +15,18 @@ and `../../report/PLAN.md`. Keep the chapter skeleton's sections unless the Dire
   of a forecast]. Predictive machine learning = `למידת מכונה קלאסית לחיזוי`. Grep for `חזוי` before
   handing in; the summary uses the same term as the chapters.
 
+- **Reader-facing text only [H08, H09 student review].** The PDF never names internal working files or
+  IDs the reader cannot open: no source-register IDs [`S-19`], no `פנקס המקורות`, search log or
+  `m12-design-data`. Cite the bibliography entry, or describe the check in words [`דוחות תעשייה שלא
+  אומתו`]. The same applies to figure legends.
+- **First use defines the term [H12].** Every method, model family, product or process word that a
+  reader outside the field may not know [`XGBoost`, `Monte Carlo`, `התממה`, `float`] gets a short
+  definition at first use; one Hebrew term per concept throughout [`אסימונים` or `tokens`, not both]; a
+  term shown in a figure is linked to its Hebrew term in the text; every abbreviation used is in the list.
+- **Numbers in tables carry unit and direction [H11].** Every numeric row or column states its unit
+  [`%`, pawn score, weeks] and, when not obvious, whether higher is better; a dash or empty cell is
+  explained in the caption or a note [`not applicable because ...`].
+
 ## BiDi markup (BOOK Prompt B1; use ONLY the CLS commands, never invent new ones)
 | Content | Command |
 |---|---|
@@ -36,6 +48,10 @@ by a maqaf: `ב-\pct{50}`, `ו-\en{REQ-09}`, `כ-\pct{8}`, `ש-\en{Sentinel}`. N
 letter or digit [`C0`, `A+G`, `SEC-03`], never with a neutral character [`-`, `+`, `'`, `/`]. An LTR unit
 `C-` is set correctly, but an RTL reader meets the minus first [`-C`], and after a prefix letter it runs
 into the maqaf. Choose the label once and use it the same way in the text, the tables and the figures.
+**Relations and equations [F-110]:** a relation that mixes IDs, operators and numbers [`K1 = 0.15`,
+`K3 = K4 = 0.05`, `C > C0`] is ONE LTR unit: `\en{K1 = 0.15}` or math `$K_1 = 0.15$`. Never join separate
+`\en{..}`, `\num{..}` units with an operator in RTL text or a table cell: the RTL paragraph reorders
+the pieces and the reader sees `0.15 = K1`.
 
 ## Floats and references
 - Figure: `\begin{figure}[htbp] ... \caption{<Hebrew: what is shown>}\label{fig:...}\end{figure}` (caption **below**).
@@ -96,6 +112,28 @@ Before writing a cited sentence, compare it with the supporting sentence recorde
   makes of it [a competing variant closer to Sentinel that scored lower], report it in the same section
   as the transfer to Sentinel, with how strong that evidence is.
 
+### Requirements, objectives and acceptance [H03, H04, H10 student review; PRD CS-7]
+- **SMART means all five.** An objective called SMART states its time bound [by which milestone or
+  week], the event it counts [what exactly a threshold crossing or a deviation is], the population
+  measured [which projects, which period] and the aggregation [median, each event, share]. A target
+  compared with a current state uses the same aggregation as that state.
+- **Thresholds are frozen before testing.** State when thresholds and targets are calibrated, on which
+  data, and when they are frozen; a value tuned on the test data cannot validate the target.
+- **Requirements are solution-independent; acceptance may be configuration-specific.** A mandatory
+  requirement [100 percent review] that a fallback configuration [C0] would break needs an explicit
+  change-control rule [who decides, what is re-verified]; never let a contingency silently drop it.
+- **Every acceptance or falsification test names its measure and decision rule [F-112].** State the
+  quantity measured, identical for every configuration compared, and the test-set size, margin and
+  decision rule, or the task before which they are fixed and frozen. Never invent the values.
+- **Coverage-sensitive metrics are never accepted alone [F-112].** A statistic computed only over
+  detected events [median lead time] improves when hard events are missed: accept it only jointly with
+  the detection rate at the same frozen threshold, or report it over all events with a miss as zero.
+- **Mandatory requirements screen before scoring [F-111].** In a decision matrix, every mandatory
+  requirement is a must-pass screen applied before weighted scoring. An alternative that fails one is
+  reported as screened out and not ranked; its raw scores and any sensitivity flip are information only.
+- **One scope list.** Domains, roles and other enumerations are stated once [ch2] and repeated with the
+  same count and names in every chapter, table and figure.
+
 ### Comparisons, scores and market sizing [F-066, F-072, F-073, F-074]
 - **Criteria are needs, not features.** A comparison criterion states a need of the user or the problem
   [`detect a breach early`], never a feature of the proposal [`independent review of every
@@ -142,6 +180,12 @@ Before writing a cited sentence, compare it with the supporting sentence recorde
   would refute it, and the work plan contains the comparison that tests it.
 
 ### Architecture commitments [F-087; PRD CS-7]
+- **A falsification test measures the claimed source of value [H01].** If the report says a component
+  adds value X [the agent layer: auditable recommendations], its test compares configurations on X,
+  not on a quantity the component does not change [forecast accuracy from a shared engine].
+- **Text, figure and caption agree on boundaries and paths [H02, H14].** Where a component sits [inside
+  or outside a trust boundary], what a fallback bypasses and where a reject goes are stated identically
+  in the text, the caption and the drawing; a sequence diagram and a structure diagram say which they are.
 Every commitment in the design chapter that the system will do or never do something [abstain when the
 data are insufficient, reject an over-confident recommendation, read-only access] has a REQ ID, a target
 or threshold, and a verification method or task in the work plan. Otherwise it is written as design
@@ -162,6 +206,17 @@ intent and listed as `TO-VERIFY` in the chapter's `assumption` box. A capability
   hypothesis [the differentiator adds nothing]; key person [each chain owned by one student]; delay or
   withdrawal of an external partner; change or retirement of the LLM model or provider; schedule overrun
   on the critical path; approvals the pilot may need [organisational, ethics].
+- **No double counting in residuals [H16].** A control that is part of the baseline design [read-only
+  access = REQ-09] is already in the inherent score and never lowers the residual again. Every changed
+  I or P names the new action that changes it.
+- **The baseline convention applies to the text, not only the scores [F-114].** The mitigation column
+  lists only steps beyond the mandatory controls; a mandatory control may be named only as already in
+  the score. A proposed measure is worded as a proposal [`מוצע`], never as a guarantee [`לעולם לא`].
+  A control whose parameter is set in a later task [a cap value] gives no residual credit until that
+  task verifies it.
+- **LLM-agent risks belong on the checklist [H16]:** prompt injection through project data, context-window
+  limits, latency and scale, unbounded critique-and-revise loops, correlated model failure and sycophancy
+  between agents built on one model. Add each or state why it does not apply.
 - **Contingencies that break validation.** If a contingency [a synthetic sandbox] makes an objective
   impossible to validate, say so next to the contingency.
 
@@ -174,6 +229,21 @@ intent and listed as `TO-VERIFY` in the chapter's `assumption` box. A capability
 - **No self-validation.** The student who builds a component is never R on its validation task
   [backtest, audit]; the other student is.
 - **External parties are in the RACI** for every task they are needed for [the partner PMO as C or I].
+- **Capacity per person per week [H15].** For each week, sum the tasks where a person is R; two
+  parallel tasks on one person need an effort estimate that fits, or a change of owner or sequence.
+- **Float on a shared chain is shared [H15].** Tasks on one chain share its total float; say `two weeks
+  in total for T3.1 and T3.2`, never `each has two weeks`.
+- **Authority is not consultation [H15].** A party that signs, approves or can block a task [the
+  partner on the data contract, privacy, legal, IT] is A or R for that approval, kept separate from the
+  academic accountability; never C.
+- **Pilot length fits the target [H15].** A before-and-after target needs a pilot with enough
+  observations for the comparison; if it cannot have them, state the limit next to the target.
+- **Order statements come from the schedule [H05].** `First`, `before every other component` and similar
+  claims are checked against the Gantt start weeks.
+- **Partner actions are assumptions [F-113].** A step that depends on an action the partner has not
+  committed to is labelled an assumption and tied to the partner risk.
+- **Week windows come from the schedule [F-113].** A task with ES e and EF f runs in weeks e+1 to f;
+  a stated window matches that, and an overload is accepted only with effort per task against capacity.
 - **State a deviation once, with its reason.** Never state a planning standard and then admit, in the
   next sentence, that the plan does not meet it.
 

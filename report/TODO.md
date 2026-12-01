@@ -51,11 +51,16 @@ board was used.
 - [x] writer: ch8, executive summary (290 words in V1), 7 keywords, abbreviations [W1, W2]
 - [x] Full `qa-super` round on `main`: F-090 to F-101 all verified; zero TO-VERIFY; 57 pages, build clean
 - [x] Gates G2, G3, G4, G7, G8, G11: PASS [gates.md, 2026-12-01 M13]
-- [ ] **G12 NOT PASSED:** report/qa/incidents is empty. A student review must find faults and record each one as an incident. Do not create an incident from an AI-found finding.
-- [ ] Students: replace the TO-FILL author names in report/front/metadata.tex, with no ID numbers (human dependency, outside G7)
+- [x] G12: superseded in M14. INC-001 to INC-007 record the student-found faults; G12 PASS [gates.md, M14]
+- [x] Author names set in metadata.tex, with no ID numbers [B011 N0]; 0 TO-FILL [V2]
 - [ ] qa-scan has no content or claim-wording family [F-090 preventive action recommended]; report/tools is outside the fixer's scope, so assign it in M14 if wanted
 - [ ] The page count of 57 is above the PLAN target of 35–40 pages; accepted in M13. Review only if the course requires it.
 - [x] Operator: PRD v1.3 (§15 page target aligned with D-02), RTM v2.5 statuses, candidate PDF `report/intermediate/Project-Sentinel-M13-submission-candidate.pdf`, B010 communications in `prompts/agent-communication/20-academic-team-B010.md`
+
+## M14 – student review and corrections (board B011)
+- [x] SR-M13 H01-H18 verified [report/qa/findings/SR-M13-verification.md]; F-102 to F-116, all verified; INC-001 to INC-007; 60 pages, build clean; G2, G3, G4, G7, G8, G11, G12 PASS
+- [x] Reading-scale rule added to report-publisher SKILL.md by the operator with user approval; F-107 and INC-006 verified [B011 V3, F5]
+- [ ] The page count of 60 is above the PLAN target of 35–40 pages; accepted. Review only if the course requires it
 
 ## M14 – publish
 - [ ] Fresh-clone rebuild ×2 (G9); README with real screenshots (G10); final PDF committed; push

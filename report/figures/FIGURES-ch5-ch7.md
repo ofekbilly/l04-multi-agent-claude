@@ -8,8 +8,8 @@ Both ch5 figures compile cleanly in `tests/typography-test.tex` (section "איו
 
 | # | File | Intended label | Numbers shown | Suggested Hebrew caption |
 |---|---|---|---|---|
-| 1 | `figures/tikz/ch5_architecture.tex` (TikZ) | `fig:ch5-architecture` | none (proposed design) | הארכיטקטורה המוצעת: מנוע חיזוי מספרי נפרד מהסקת המסקנות של מודל השפה, ביקורת הצוות האדום ושער אישור אנושי בתוך גבול אבטחה |
-| 2 | `figures/tikz/ch5_dataflow.tex` (TikZ) | `fig:ch5-dataflow` | none; steps 1-7 are an order, not values | זרימת הנתונים במחזור ניטור אחד: משיכת נתונים, זיהוי, חיזוי, המלצה, ביקורת, החלטה ותיעוד |
+| 1 | `figures/tikz/ch5_architecture.tex` (TikZ) | `fig:ch5-architecture` | none (proposed design) | הארכיטקטורה המוצעת, מבט מבני: רכיבי המערכת והקשרים ביניהם. מנוע חיזוי מספרי נפרד מהסקת המסקנות של מודל השפה וביקורת הצוות האדום נמצאים בתוך גבול המערכת; שער האישור האנושי נמצא בתוך הארגון ומחוץ לגבול המערכת. הנתיב המקווקו-מנוקד הוא תצורת ההשוואה \en{C0} בלבד |
+| 2 | `figures/tikz/ch5_dataflow.tex` (TikZ) | `fig:ch5-dataflow` | none; steps 1-8 are an order, not values | זרימת הנתונים במחזור ניטור אחד, מבט לוגי: סדר הצעדים, לא מבנה הרכיבים שבאיור~\ref{fig:ch5-architecture}. המלצה שנדחתה נרשמת ביומן בלבד ואינה מגיעה לפעולה |
 
 ## How to include them
 ```latex
@@ -23,21 +23,35 @@ The same applies to `ch5_dataflow.tex`. Do not add `\centering`: the `sentineldi
 environment inside each file already centres the figure.
 
 ## What each figure shows (source: PRD s.1, s.4 O4-O5, s.5, s.6 alternative C)
-- **Architecture.**
-  - Five data sources (budget, schedule, procurement, resources, milestones) sit outside a
-    dashed security boundary. They enter through read-only connectors into a project data store.
-  - Inside the boundary are the monitor agents, one per domain.
+**M14 rework [board B011 P1; SR-M13 H02, H14; F-103].** Two boundaries instead of one
+"security boundary": the outer solid box is the organisation trust boundary [data sources,
+system and project manager are all inside the organisation]; the inner dashed box is the
+Sentinel system boundary. The human gate is inside the organisation and outside the system.
+Both figures now have a legend for every line and box style, a dash-dot C0 bypass [comparison
+variant only, red team off] and a reject path that is logged and can never reach the approved
+action. The architecture is labelled the structural view, the data flow the logical view: the
+monitor agents run in parallel in the structure and form one step in the cycle order.
+
+- **Architecture [structural view].**
+  - Five data sources (budget, schedule, procurement, resources, milestones) sit inside the
+    organisation and outside the dashed Sentinel system boundary. They enter through read-only
+    connectors into a project data store.
+  - Inside the system boundary are the monitor agents, one per domain.
   - The numerical forecasting engine (EVM, ML, Monte Carlo; no LLM) is a separate violet box.
     Its values flow one way, as a violet arrow, to the LLM reasoning agent, which builds
     scenarios and explanations.
   - The red-team agent challenges each recommendation, with a dashed revise loop back to the
     reasoning agent.
-  - The human approval gate sits outside the boundary.
+  - The human approval gate sits inside the organisation and outside the system boundary.
+    Only "approve" leads to the approved action, carried out by people; a rejection is logged
+    and stops.
   - The red-team verdict and the human decision both go to the audit log, which serves O4 and
     O5.
-- **Data flow.** One monitoring cycle runs in seven numbered steps:
-  ingest, detect, forecast, recommend, challenge (with a revise loop to step 4), decide, and
-  act and log. The cycle then starts again. Each box names its output.
+  - C0 [comparison variant only]: the reasoning agent's output goes straight to the gate.
+- **Data flow [logical view].** One monitoring cycle runs in eight numbered steps:
+  ingest, detect, forecast, recommend, challenge (with a bounded revise loop to step 4),
+  decide, act [only if approved] and log. Reject goes from step 6 straight to step 8. The C0
+  variant skips step 5. The cycle then starts again. Each box names its output.
 
 ## Notes for the writer
 - Both are **proposed design** figures. The text must not present them as a built or measured
@@ -59,6 +73,67 @@ environment inside each file already centres the figure.
 - The writer cites these values **verbatim**.
 
 **P3, F-089:** the alternative label C- is renamed C0 everywhere: in the figures, in sentinel_plan.py and in this note. A label must start and end with a letter or digit. No number changed.
+
+## Values changed in B011 P3 [S2; F-113, F-114]
+- **LOOP-22:** residual P 2 instead of 1, residual R 4 instead of 2 [2 x 2]. Still not critical.
+- **Critical counts unchanged:** 12 of 22 before mitigation, 4 of 22 after.
+- **CPM unchanged:** no ES, EF, LS, LF, float, critical path or milestone changed. M3 stays at
+  week 11.
+- **Capacity in weeks 10 to 11 [asserted]:** unit student-week, design judgement. Effort T4.1
+  2.0 [Student B]; T4.2 2.0 = preparation 1.0 + execution 1.0 [Student A]; T4.3 1.0 [Student A].
+  - Without levelling: Student A 3.0 against capacity 2.0; Student B 2.0 against 2.0.
+  - Levelled: the T4.2 preparation is pre-work in weeks 8 to 9 [after T3.2, before T4.2
+    execution], off the critical path. Student A 2.0 and Student B 2.0 in weeks 10 to 11: equal to
+    capacity, zero margin for both.
+- **Gantt:** T4.2 row shows a dashed "prep" bar in weeks 8 to 9; T3.1 float is labelled
+  "float 2, shared" [its free float is 0].
+
+## Must-pass screen before scoring [B011 P2; F-111; director decision, qa/gates.md 2026-12-01 17:30]
+- **Rule:** every mandatory requirement is a pass or fail screen applied BEFORE weighted
+  scoring. An alternative that fails is **screened out**: it is not ranked, and its raw scores
+  and totals are shown as information only.
+- **Restated REQ-05, solution-independent:** every recommendation receives a logged, independent
+  adversarial challenge by a component separate from its generator, before approval, at 100
+  percent coverage. The red team is C's configuration-specific acceptance criterion [O4].
+- **Screen result [asserted in sentinel_plan.py, MANDATORY_SCREEN]:**
+
+| Alternative | REQ-05 | Why [from the alternative definitions, m12-design-data.md s.b] |
+|---|---|---|
+| A+G | fails | gate and log only; no component challenges a recommendation |
+| B | fails | one model drafts the recommendation and nothing separate challenges it |
+| C0 | fails | the red team is switched off; no independent challenge |
+| C | **passes** | a separate red-team agent challenges each recommendation before approval |
+
+- **Decision ranking:** C only. Raw totals C 3.70, C0 3.60, A+G 3.40, B 2.90 are information only.
+- **Sensitivity:** every flip weight below is a flip of the RAW totals and is information about
+  the weights, never a selectable outcome: C0, A+G and B stay screened out at every weight.
+  Write "C0's raw total exceeds C's above K7 = 2/11", never "C0 overtakes C" or "C0 wins".
+- **Perturbations:** the same; they change the raw order only.
+- **Criteria, weights and scores are unchanged; nothing is rescored.**
+- **Figures:** Fig. decision scores puts C first and fades the three screened-out bars, each
+  marked "screened out: REQ-05" and its total "info". Fig. sensitivity labels each rule
+  "raw top" and its key says INFORMATION ONLY.
+
+## Values changed in B011 P1 [M14] (compared with P2)
+Source: m12-design-data.md as updated in B011 S1 [F-102, F-104, F-105].
+- **Decision matrix, sensitivity, WBS and CPM: no number changed.** The schedule data are
+  unchanged; only the statements below are added [H15].
+- **Float is shared [H15]:** T3.1 and T3.2 each have total float 2 on ONE chain. Free float:
+  T3.1 = 0, T3.2 = 2, T4.0 = 4. A 1-week slip of T3.1 leaves T3.2 with 1 week. Never write
+  "2 weeks each" as if additive.
+- **Weeks 10 to 11 [H15]:** T4.1, T4.2 and T4.3 all run ES 9 to EF 11 [asserted]. The
+  capacity answer is in m12-design-data.md s.c; the schedule is not changed.
+- **Risks [H16]:** 22 instead of 18.
+  - AI-02 residual I stays 5: residual R 15 instead of 12.
+  - PRIV-11 residual I stays 4: residual R 8 instead of 6.
+  - New: INJ-19 R 12, residual 12; CTX-20 R 9, residual 6; SCL-21 R 6, residual 6; LOOP-22
+    R 6, residual 2.
+  - Critical before mitigation: **12 of 22** instead of 11 of 18.
+  - Critical after mitigation: **4 of 22** [AI-02 at 15; HUM-10, PRT-15, INJ-19 at 12] instead
+    of 3. Highest residual R: 15 instead of 12.
+- **Figures [F-103, F-106, F-107]:** radar without internal S-IDs and with "not documented"
+  not drawn as 0; decision bars with $S_j$ and $w_i \times c_{ij}$ in math notation and an axis
+  to 4 so every segment is readable; heat map with two stacked full-width panels.
 
 ## Values changed in P2 (compared with P1)
 - **Alternatives:** four instead of three (A+G, B, C0, C). The P1 totals A 3.40, B 2.90, C 4.00
@@ -209,7 +284,10 @@ Method: forward and backward pass with finish-to-start dependencies.
   end. This includes the 1 planned reserve week, RB, before M2.
 - **Critical path:** T1.0, then T1.1, T1.2, T2.1, T2.2, RB and T3.3. After T3.3, T4.1, T4.2 and
   T4.3 run in parallel and are all critical. Then T5.1 and T5.2.
-- **Float:** 2 weeks each for T3.1 and T3.2; 4 weeks for T4.0.
+- **Float:** T3.1 and T3.2 lie on one chain with 2 weeks of total float **shared** by the
+  chain: free float T3.1 0, T3.2 2. T4.0 has 4 weeks [total and free].
+- **Weeks 10 to 11:** T4.1, T4.2 and T4.3 run in parallel; Student A is R for T4.2 and T4.3
+  [m12-design-data.md s.c capacity note; KEY-14, SCH-17].
 - **Milestones, at the end of the week shown:**
   - M0 Contract signed: week 0, which is the semester start;
   - M1 Data ready: week 3;
@@ -225,33 +303,40 @@ Method: forward and backward pass with finish-to-start dependencies.
 
 | ID | P | I | R | Critical | Res. P | Res. I | Residual R | Residual critical |
 |---|---|---|---|---|---|---|---|---|
-| AI-02 | 4 | 5 | 20 | yes | 3 | 4 | 12 | **yes** |
+| AI-02 | 4 | 5 | 20 | yes | 3 | 5 | 15 | **yes** |
 | DAT-01 | 4 | 4 | 16 | yes | 3 | 3 | 9 | no |
 | SEC-03 | 3 | 5 | 15 | yes | 2 | 5 | 10 | no |
 | OPS-04 | 3 | 4 | 12 | yes | 3 | 3 | 9 | no |
 | ADO-05 | 3 | 4 | 12 | yes | 3 | 3 | 9 | no |
 | INT-06 | 3 | 3 | 9 | no | 2 | 2 | 4 | no |
 | COST-07 | 3 | 3 | 9 | no | 3 | 2 | 6 | no |
-| GOV-08 | 2, TO-VERIFY | 4 | 8 | no | 2, TO-VERIFY | 3 | 6 | no |
+| GOV-08 | 2, preliminary | 4 | 8 | no | 2, preliminary | 3 | 6 | no |
 | FC-09 | 3 | 4 | 12 | yes | 3 | 3 | 9 | no |
 | HUM-10 | 3 | 4 | 12 | yes | 3 | 4 | 12 | **yes** |
-| PRIV-11 | 3 | 4 | 12 | yes | 2 | 3 | 6 | no |
+| PRIV-11 | 3 | 4 | 12 | yes | 2 | 4 | 8 | no |
 | DAT-12 | 3 | 4 | 12 | yes | 3 | 3 | 9 | no |
 | HYP-13 | 3 | 3 | 9 | no | 3 | 3 | 9 | no |
 | KEY-14 | 2 | 4 | 8 | no | 2 | 3 | 6 | no |
 | PRT-15 | 3 | 4 | 12 | yes | 3 | 4 | 12 | **yes** |
-| MOD-16 | 2, TO-VERIFY | 3 | 6 | no | 2, TO-VERIFY | 2 | 4 | no |
+| MOD-16 | 2, preliminary | 3 | 6 | no | 2, preliminary | 2 | 4 | no |
 | SCH-17 | 3 | 4 | 12 | yes | 3 | 3 | 9 | no |
-| APR-18 | 2, TO-VERIFY | 4 | 8 | no | 2, TO-VERIFY | 3 | 6 | no |
+| APR-18 | 2, preliminary | 4 | 8 | no | 2, preliminary | 3 | 6 | no |
+| INJ-19 | 3 | 4 | 12 | yes | 3 | 4 | 12 | **yes** |
+| CTX-20 | 3 | 3 | 9 | no | 2 | 3 | 6 | no |
+| SCL-21 | 2 | 3 | 6 | no | 2 | 3 | 6 | no |
+| LOOP-22 | 3 | 2 | 6 | no | 2 | 2 | 4 | no |
 
-- **Before mitigation:** 11 of 18 risks are critical.
-- **After mitigation:** 3 of 18 remain critical at residual R 12: AI-02, HUM-10 and PRT-15. The
-  other residuals are at most 10, for SEC-03.
+- **Before mitigation:** 12 of 22 risks are critical.
+- **After mitigation:** 4 of 22 remain critical: AI-02 at residual R 15; HUM-10, PRT-15 and
+  INJ-19 at 12. The other residuals are at most 10, for SEC-03.
 - **Asserted:** no residual P or I is above its inherent value.
 - **The residual basis column stays in m12-design-data.md s.e.** This module computes only R.
 - **The heat map:**
   - Each risk is shown by the numeric part of its ID, so 02 means AI-02.
-  - A `*` marks a P with no checked basis (GOV-08, MOD-16 and APR-18, all TO-VERIFY).
+  - A `*` marks a preliminary P with no checked basis (GOV-08, MOD-16 and APR-18).
   - The critical cells, where R is 12 or more, are tinted red and named in the key, and every cell
     prints its R value.
   - The figure has no amber middle band, because the booklet defines only the critical threshold.
+  - M14 [H17]: the two panels are stacked, each the full text width; at most 3 IDs per line and
+    9 per cell, with the R value in its own corner. An assert stops the build if a larger
+    register would crowd a cell.

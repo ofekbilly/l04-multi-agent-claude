@@ -50,7 +50,7 @@ for ax, (key, (path, xmax, pts, w0, xlab)) in zip(axes.flat, PANELS.items()):
     for n, (x, first) in enumerate(flips):
         ax.axvline(float(x), color=C["SentinelNavy"], linewidth=0.8)
         left = len(flips) > 1 and n == 0
-        ax.text(float(x) + (-0.008 if left else 0.008), 4.45, f"{first} first\nfrom {float(x):.3f}",
+        ax.text(float(x) + (-0.008 if left else 0.008), 4.45, f"raw top: {first}\nfrom {float(x):.3f}",
                 ha="right" if left else "left", va="top", fontsize=5.5, color=C["SentinelNavy"],
                 backgroundcolor="white")
     ax.set_title(TITLE[key], fontsize=7, color=C["SentinelNavy"])
@@ -61,10 +61,11 @@ for ax, (key, (path, xmax, pts, w0, xlab)) in zip(axes.flat, PANELS.items()):
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 for ax in axes[:, 0]:
-    ax.set_ylabel("weighted total S_j", fontsize=6.5)
+    ax.set_ylabel(r"weighted total $S_j$", fontsize=6.5)
 axes[0, 0].set_ylim(2.0, 4.5)
 fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncol=2,
            fontsize=6.5, handlelength=2.6,
-           title="ILLUSTRATIVE: design judgement; other weights rescaled to sum 1.0; "
-                 "hollow markers = tested weights", title_fontsize=6)
+           title="INFORMATION ONLY: raw totals. C0, A+G and B fail the must-pass REQ-05 screen,\n"
+                 "so no crossing makes them selectable. ILLUSTRATIVE: design judgement;\n"
+                 "other weights rescaled to sum 1.0; hollow markers = tested weights", title_fontsize=6)
 print("wrote", s.save(fig, "ch5_sensitivity").name)

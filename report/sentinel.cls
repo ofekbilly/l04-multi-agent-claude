@@ -111,10 +111,14 @@
 %                   F-095 ragged paragraph cells [F-040] also in a tabular or
 %                     tabularx outside a table float, e.g. the abbreviations
 %                     list in a center block, which was justified with wide gaps.
+%  0.14 2026-12-01  Milestone 14, board B011 task F1, fixer:
+%                   F-109 the lists of figures and tables add their own TOC
+%                     line [student review H18], like the summary and the
+%                     abbreviations list.
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sentinel}[2026/12/01 v0.13 Project Sentinel report class]
-\newcommand*\SentinelClassVersion{0.13}
+\ProvidesClass{sentinel}[2026/12/01 v0.14 Project Sentinel report class]
+\newcommand*\SentinelClassVersion{0.14}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -452,6 +456,16 @@
 \RequirePackage[hidelinks]{hyperref}
 % PDF bookmarks: the BiDi wrappers reduce to their text.
 \pdfstringdefDisableCommands{\def\en#1{#1}\def\num#1{#1}\def\babelsublr#1{#1}}
+% The lists of figures and tables get a TOC line like the other unnumbered front
+% parts [F-109, v0.14]; the entry is written after the list heading, so it shows
+% the list's first page.
+\AtBeginDocument{%
+  \patchcmd\listoffigures{\@starttoc{lof}}%
+    {\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}\@starttoc{lof}}%
+    {}{\ClassWarning{sentinel}{F-109: list of figures TOC entry not patched}}%
+  \patchcmd\listoftables{\@starttoc{lot}}%
+    {\phantomsection\addcontentsline{toc}{chapter}{\listtablename}\@starttoc{lot}}%
+    {}{\ClassWarning{sentinel}{F-109: list of tables TOC entry not patched}}}
 
 % --- Title page --------------------------------------------------------------
 \newcommand*\SentinelTitleHe{}\newcommand*\SentinelSubtitleHe{}

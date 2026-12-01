@@ -28,5 +28,9 @@ Checks (BOOK Prompt B2, ch.14):
    a name in running text = finding, locus SKILL [report-writer label rule]; not CLS. Before proposing a
    CLS cause for a reversed unit, compare its page image with the same text in an LTR `\hbox`: identical
    pixels mean the CLS sets it as one LTR unit.
+6. Relations [F-110]: on every table and page image, an equation or comparison of IDs and numbers
+   [`K1 = 0.15`] must read left to right as written in the source. Grep
+   `\\en\{[^}]*\}\s*(=|<|>|\$[<>]\$)\s*\\(num|en)\{` in chapters/ and front/: each hit is a relation
+   split into units = finding, locus SKILL [report-writer relation rule].
 Locus: a fault that comes from the template or a command is `CLS`; an unmarked word is `ONE-PLACE` unless
 it repeats (then `SKILL`: report-writer lacks the rule).

@@ -159,6 +159,20 @@
   \end{tabularx}
 \end{center}
 
+% Stress case F-110 [B011]: a relation of IDs and numbers in a table cell. The
+% first row is the faulty split form [reads 0.15 = K1 in RTL]; the second row is
+% the rule form, one LTR unit, which must read K1 = 0.15 and K3 = K4 = 0.05.
+\begin{center}
+  \SentinelZebra
+  \begin{tabular}{l l}
+    \SentinelTableHead
+    \colhead{צורה} & \colhead{משקלים} \\
+    פסולה (מפוצלת) & \en{K1} = \num{0.15} \\
+    תקינה (יחידה אחת) & \en{K1 = 0.15} \\
+    תקינה, שרשרת & \en{K3 = K4 = 0.05} \\
+  \end{tabular}
+\end{center}
+
 \section{גרף שנוצר ב-\en{Python}}
 איור~\ref{fig:leadtime} מראה התפלגות של זמן ההתרעה בתיק הסינתטי: רוב הפרויקטים מקבלים היום התרעה של פחות משבועיים, בעוד שיעד התכן הוא ארבעה שבועות לפחות. הגרף נוצר בקוד \en{Python} מנתונים סינתטיים.
 

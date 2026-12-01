@@ -1,7 +1,12 @@
 % Chapter 5 figure: data flow of one PROPOSED monitoring cycle [design, not a built system;
 % PRD s.1, s.4 O4-O5, s.5]. Intended label: fig:ch5-dataflow. No data values, no cadence claim.
-% Seven numbered steps: top row left to right [1-4], bottom row right to left [5-7], then the
-% next cycle. Each box names its output, so no text sits in the narrow gaps between boxes.
+% LOGICAL view: the order of the steps in one cycle. Which components exist and how they connect
+% is the STRUCTURAL view in ch5_architecture.tex; the monitor agents there run in parallel, here
+% their output is one step [M14, H14, F-103].
+% Eight numbered steps: top row left to right [1-4], bottom row right to left [5-8], then the
+% next cycle. Decide branches [M14, H14]: only "approve" reaches step 7, the approved action;
+% "reject" goes straight to the log [8] and can never reach step 7. The C0 comparison variant
+% skips step 5 [dash-dot]. Each box names its output.
 % Colour rule [prompt 39, F-032, CLS palette]: navy = structure, the red team [dashed] and the
 % human decision [solid, heavier]; teal = system intelligence [detect, recommend]; violet =
 % AI-forecast output [forecast]; slate = neutral data and the log. No amber.
@@ -18,7 +23,12 @@
     badge/.style={circle, fill=SentinelNavy, text=white, inner sep=0pt, minimum size=4mm,
                   font=\sffamily\scriptsize\bfseries},
     flow/.style={-{Stealth[length=2mm]}, SentinelNavy, line width=0.7pt},
-    back/.style={-{Stealth[length=2mm]}, Slate, line width=0.6pt, dashed}]
+    back/.style={-{Stealth[length=2mm]}, Slate, line width=0.6pt, dashed},
+    bypass/.style={-{Stealth[length=2mm]}, Slate, line width=0.7pt, dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt},
+    cycle/.style={-{Stealth[length=2mm]}, Slate, line width=0.5pt},
+    lab/.style={font=\sffamily\scriptsize, text=Slate, inner sep=1pt}]
+  \node[font=\sffamily\scriptsize\itshape, text=Slate, anchor=south] at (4.725,1.0)
+        {Logical view: the order of the steps in one monitoring cycle};
   % Top row.
   \node[data]  (ing) at (0,    0) {\textbf{Ingest}\\[1pt]\scriptsize read-only pull\\[1pt]{\itshape out: records}};
   \node[intel] (det) at (3.15, 0) {\textbf{Detect}\\[1pt]\scriptsize monitor agents\\[1pt]{\itshape out: signals}};
@@ -27,21 +37,35 @@
   % Bottom row, right to left.
   \node[stage, dashed, line width=1.0pt] (rt) at (9.45,-2.6) {\textbf{Challenge}\\[1pt]\scriptsize red-team agent\\[1pt]{\itshape out: verdict}};
   \node[human] (hum) at (6.3, -2.6) {\textbf{Decide}\\[1pt]\scriptsize\texthebrew{מנהל הפרויקט}\\[1pt]{\itshape approve or reject}};
-  \node[data]  (log) at (3.15,-2.6) {\textbf{Act and log}\\[1pt]\scriptsize approved action\\[1pt]{\itshape out: audit record}};
+  \node[stage] (act) at (3.15,-2.6) {\textbf{Act}\\[1pt]\scriptsize only if approved:\\ action by people};
+  \node[data]  (log) at (0,   -2.6) {\textbf{Log}\\[1pt]\scriptsize audit log\\[1pt]{\itshape out: audit record}};
 
   % Step numbers on the top-left corner of each box.
-  \foreach \n/\b in {1/ing,2/det,3/fc,4/rec,5/rt,6/hum,7/log}
+  \foreach \n/\b in {1/ing,2/det,3/fc,4/rec,5/rt,6/hum,7/act,8/log}
     \node[badge] at (\b.north west) {\n};
 
   \draw[flow] (ing) -- (det);
   \draw[flow] (det) -- (fc);
   \draw[flow] (fc)  -- (rec);
   \draw[flow] ([xshift=-3mm]rec.south) -- ([xshift=-3mm]rt.north);
-  % Revise loop: a rejected recommendation returns to step 4.
-  \draw[back] ([xshift=3mm]rt.north) -- node[right, font=\sffamily\scriptsize]{revise} ([xshift=3mm]rec.south);
+  % Revise loop, bounded by a fixed cap [LOOP-22]: the recommendation returns to step 4.
+  \draw[back] ([xshift=3mm]rt.north) -- node[right, lab]{revise} ([xshift=3mm]rec.south);
+  % C0 comparison variant: no red team, step 4 goes straight to step 6.
+  \draw[bypass] ([xshift=-8mm]rec.south) -- node[left, lab, pos=0.45]{C0 only} ([xshift=8mm]hum.north);
   \draw[flow] (rt)  -- (hum);
-  \draw[flow] (hum) -- (log);
-  % Next cycle: from the log back to ingest, routed left of the boxes.
-  \draw[back] (log.west) -| node[pos=0.75, left, font=\sffamily\scriptsize, align=right]{next\\ cycle} (ing.south);
+  \draw[flow] (hum) -- (act);
+  \draw[flow] (act) -- (log);
+  % Reject: logged, never reaches the action step.
+  \draw[flow] (hum.south) -- ++(0,-0.4) -| node[pos=0.25, below, lab]{reject: logged, no action} (log.south);
+  % Next cycle: from the log up to ingest.
+  \draw[cycle] (log.north) -- node[right, lab]{next cycle} (ing.south);
+
+  % Legend [M14, H14].
+  \begin{scope}[shift={(-1.05,-4.5)}, every node/.style={lab, anchor=west}]
+    \draw[flow] (0,0) -- (0.6,0);       \node at (0.65,0) {step order};
+    \draw[back] (2.4,0) -- (3.0,0);     \node at (3.05,0) {bounded revise loop};
+    \draw[bypass] (6.1,0) -- (6.7,0);   \node at (6.75,0) {C0 test variant only};
+    \draw[cycle] (9.8,0) -- (10.4,0);   \node at (10.45,0) {next cycle};
+  \end{scope}
 \end{tikzpicture}
 \end{sentineldiagram}
