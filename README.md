@@ -219,7 +219,7 @@ Requirements:
   collaborators.
 
 ```powershell
-gh repo clone ofekbilly/l04-multi-agent-claude; cd l04-multi-agent-claude
+gh repo clone ofekbilly/project-sentinel-multi-agent; cd project-sentinel-multi-agent
 .\Start-Agents.ps1 -CheckOnly     # preflight only
 .\Start-Agents.ps1                # from a NORMAL terminal, not inside Claude Code
 ```

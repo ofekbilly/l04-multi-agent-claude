@@ -216,15 +216,15 @@ unchanged, and the demo team supports it as well.
 
 This file is self-contained: you do not need any earlier conversation or session history.
 
-Repo: `https://github.com/ofekbilly/l04-multi-agent-claude` (private, branch `main`).
+Repo: `https://github.com/ofekbilly/project-sentinel-multi-agent` (private, branch `main`).
 
 ---
 
 ## 1. Quick start on a new computer
 1. Accept the GitHub invitation, then:
    ```powershell
-   gh repo clone ofekbilly/l04-multi-agent-claude
-   cd l04-multi-agent-claude
+   gh repo clone ofekbilly/project-sentinel-multi-agent
+   cd project-sentinel-multi-agent
    git config user.name "<your name>"; git config user.email "<your email>"
    gh auth setup-git          # lets plain git push/pull use your gh login
    ```

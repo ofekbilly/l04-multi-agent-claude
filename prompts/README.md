@@ -93,6 +93,8 @@ All times are UTC on 2026-11-30.
 | 46 | [46-milestone13-integration-qa.md](46-milestone13-integration-qa.md) | 13:34:32 | 13 | Prompt | Takeover back on the first computer: sync, restore the team, finalize ch8 and front matter, close TO-VERIFY markers, one full QA round, gates G7/G8/G11/G12, M13 submission candidate |
 | 47 | [47-milestone13-launch-confirmation.md](47-milestone13-launch-confirmation.md) | 13:38:58 | 13 | Prompt | Team launched; author names given as placeholders only; proceed with M13 |
 | 48 | [48-milestone14-student-review-final.md](48-milestone14-student-review-final.md) | 14:51:25 | 14 | Prompt | Student review H01–H18 of the M13 candidate, incidents, author names, final corrections, G9/G10 and publication |
+| 49 | [49-set-remote-url.md](49-set-remote-url.md) | 18:53:22 | 14 | Prompt | Point `origin` at the project-sentinel GitHub repository |
+| 50 | [50-post-rename-verification.md](50-post-rename-verification.md) | 19:00:24 | 14 | Prompt | Correct `origin` to project-sentinel-multi-agent, update active repo links, commit and push |
 
 ## Agent communication
 Exact messages between the operator (development) session, `master`, and the specialists.
