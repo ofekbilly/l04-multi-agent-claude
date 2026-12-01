@@ -1,6 +1,21 @@
 # Handoff
 
-## ▶ Current state: milestone 11 done on the partner's computer (prompt 44)
+## ▶ Current state: milestone 12 done (prompt 45)
+- **Repository.** The milestone 12 commit follows `ccb33f0`. Board **B009 is 22/22**; nothing is
+  in progress.
+- **Report.** `report/main.tex` builds **53 pages, CLEAN**, CLS **v0.12**. Page ranges in the PDF:
+  ch5 pp. 33–40, ch6 41–45, ch7 46–49, ch8 50 (early draft). The executive summary and keywords
+  are on p.2. Snapshot: `report/intermediate/Project-Sentinel-M12-intermediate.pdf`. Account:
+  `docs/chapter-wave-3-report.md`.
+- **Numbers.** All ch5–ch7 values come from `report/research/m12-design-data.md` through
+  `report/figures/src/sentinel_plan.py`, which carries assertions. The operator recomputed them
+  independently.
+- **QA.** F-078 to F-089 are verified. Gates G2, G3, G4 and G11 (partial: items 4–7) PASS.
+- **Next: M13.** QA of ch8, the executive summary and the abbreviations; a full `qa-super` round
+  on `main`; the remaining `TO-VERIFY` markers (3); Table 6.1 placement on p.42; gates G7, G8,
+  G11 and G12. Author names stay `TO-FILL` until the students decide. Then M14.
+
+## Milestone 11 state (prompt 44)
 - **Repository.** The milestone 11 commit follows `e20ee7a` (launcher `-Resume`). Board **B008 is
   24/24**; nothing is in progress.
 - **Report.** ch1–ch4 written. `report/main.tex` builds **39 pages, CLEAN**. Page ranges in the
@@ -141,6 +156,7 @@ unchanged, and the demo team supports it as well.
   - **Skills:** 15 in `.claude/skills/`, listed in `report/SKILLS.md`.
   - **Report foundation:** `report/` with `sentinel.cls` v0.4, a staged LuaLaTeX build, and Python 3.12 + `.venv`.
   - **QA:** the register in `report/qa/` holds 38 findings, 36 verified. **Gate G1 PASS.**
+- **Milestone 12 (report phase 5 of 7) is complete:** ch5–ch7, board B009. See [`docs/chapter-wave-3-report.md`](docs/chapter-wave-3-report.md).
 - **Milestone 11 (report phase 4 of 7) is complete** on the partner's computer: ch3 and ch4, board B008, gates G2, G3, G4 and G11-partial PASS. See [`docs/chapter-wave-2-report.md`](docs/chapter-wave-2-report.md).
 - **Milestone 10 (report phase 3 of 7) is complete.** See [`docs/chapter-wave-1-report.md`](docs/chapter-wave-1-report.md).
   - **Research:** 14 verified sources (register `report/research/sources.md`).
@@ -229,6 +245,7 @@ The course PDFs and slides are git-ignored (copyrighted). Get them from the cour
 | 9 | **Professional academic team and LaTeX foundation** (prompts 39–41).<ul><li>**Team:** six sessions in `team/<role>/`; launcher `-Team academic`. `Task-Board.ps1` identities, with `director` as coordinator. 15 Skills. Role-scoped, git-ignored local `Edit` rules, tested before launch.</li><li>**Report foundation:** `report/` (PRD and PLAN moved with `git mv`), `sentinel.cls`, `tools/build.ps1` (staged ASCII build, because biber fails on Hebrew paths, F-001), `render-pages.ps1`, `qa-scan.ps1`; Python 3.12.10 user install via winget, with matplotlib 3.9.2 and numpy 2.1.3.</li><li>**Board B005**, 15/15: check-ins, D1 (20 findings), R1 (red team NOT ACCEPTED), F1 (CLS v0.2), V1/V2, **G1 FAIL**. A **Claude usage limit** interrupted F1 from 17:22 to 18:21 UTC; the director recovered it and the fixer finished on attempt 2.</li><li>**Board B006**, 8/8: CLS v0.3, a new latent glyph defect, then v0.4; **G1 PASS** with 2 carried findings.</li><li>**Tests:** 115 + 107.</li></ul>Details: `docs/academic-team-report.md` |
 | 10 | **Research foundation and chapter wave 1** (prompt 42).<ul><li>**Board B007**, 12/12. **Research:** 19 sources considered, 14 verified at abstract level, 5 rejected; flagship candidate Du et al. 2024.</li><li>**Chapters:** ch1 (about 3.2 pp.) and ch2 (about 3.7 pp.). **Figures:** 1.1, 2.1, 2.2. **Tables:** 2.1 and 2.2.</li><li>**Red team:** found 2 PRD flaws, now fixed in PRD v1.2.</li><li>**Fixes and gates:** 54 findings verified; CLS v0.6; G2, G3, G4 PASS.</li><li>**Interruption:** a second usage limit interrupted W2, which the director recovered.</li></ul>Details: `docs/chapter-wave-1-report.md` |
 | 11 | **Literature, flagship paper and market: chapter wave 2** (prompt 44, partner's computer).<ul><li>**Setup:** sync, Python 3.13 venv, recreated role permissions, launcher `-Resume`.</li><li>**Board B008**, 24/24. **Research:** 10 sources added; Du et al. 2024 read in full; predictive-analytics gap closed.</li><li>**Chapters:** ch3 (10 pp.; Tables 3.1, 3.2; Figure 3.1) and ch4 (6 pp.; Tables 4.1, 4.2; Figures 4.1, 4.2, ILLUSTRATIVE).</li><li>**QA:** red team NOT ACCEPTED, then resolved; F-055 to F-077 verified (F-077 found by the operator's page check); CLS v0.11; G2, G3, G4, G11-partial PASS.</li><li>**Interruption:** a usage limit interrupted V1 and W5, which the director reopened.</li></ul>Details: `docs/chapter-wave-2-report.md` |
+| 12 | **Alternatives, work plan and risks: chapter wave 3** (prompt 45).<ul><li>**Board B009**, 22/22, with workers notified only when their tasks became claimable.</li><li>**Chapters:** ch5 (8 pp.), ch6 (5 pp.) and ch7 (4 pp.); an early ch8, executive summary and abbreviations draft.</li><li>**Numbers:** `sentinel_plan.py` with assertions, independently recomputed by the operator.</li><li>**QA:** red team NOT ACCEPTED, then resolved; F-078 to F-089 verified; CLS v0.12; G2, G3, G4, G11-partial PASS.</li></ul>Details: `docs/chapter-wave-3-report.md` |
 
 ## 4. Implementation decisions (and why)
 - **Separate CLI sessions, native messaging only.** This is a course requirement. No

@@ -71,7 +71,7 @@ TAM 3.29 B USD per year, SAM 985.7 M USD per year, SOM 9.9 M USD in year 3. Ever
   section O, public administration and defence and compulsory social security, and division S94, membership
   organisations [label returned by the API, S-25]. **Public bodies are therefore outside TAM and SAM**, although
   they own large project portfolios and are the setting of much of the megaproject evidence cited in ch1 and ch3.
-  Including them would need a count from another source: TO-VERIFY.
+  Including them would need a count from another source. K1 decision 2026-12-01: not estimated; ch4 states the exclusion as a declared limitation of the estimate.
 - Geography: EU27 only, because it is the verified count that was found. Israel and other markets are not counted.
 - Price anchor: none, as stated for M-03.
 - Reachability of about 164 customers in year 3: not argued. There are no sales, pilot or interview data. It is
@@ -163,7 +163,7 @@ values in s.3: TAM 3.29 B, SAM 985.7 M, SOM 9.9 M.
 - No interviews, survey or willingness-to-pay data: the needs in s.6 and the drivers in ch4 s.4.1.2 are design
   assumptions.
 - Three products and the spreadsheet only. Dedicated AI project-risk vendors were not covered; which ones should be
-  added is TO-VERIFY. monday.com [S-30] was rejected because its page could not be read.
+  added was not assessed. K1 decision 2026-12-01: stated in ch4 as a limitation; the comparison claims no full market coverage. monday.com [S-30] was rejected because its page could not be read.
 - Planisware rests on a marketing page; its scores are capped at 1.
 - The documents were read on 2026-12-01 and describe that date only; Planner Agent was still "rolling out".
 - The market estimate rests on one verified count and three assumptions with no anchor [s.4, s.5].

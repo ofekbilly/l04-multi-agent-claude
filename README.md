@@ -11,7 +11,13 @@ through Claude Code's **native cross-session messaging** (`ListAgents` / `SendMe
 No hub, MCP relay or third-party messaging is used. Subagents and Agent Teams are
 deliberately **not** used as a substitute for separate sessions.
 
-> **Status: report production, milestone 11 of 14 done.**
+> **Status: report production, milestone 12 of 14 done.**
+> - **Milestone 12:** **ch5** Alternatives and architecture (8 pp.), **ch6** Work plan (5 pp.) and
+>   **ch7** Risks (4 pp.); an early draft of ch8, the executive summary and the abbreviations.
+>   All numbers come from one module, `sentinel_plan.py`, with assertions, independently
+>   recomputed. Board B009 22/22; F-078 to F-089 verified; CLS v0.12; G2, G3, G4 and G11
+>   (partial) **PASS**. The report has 53 pages. Account:
+>   [`docs/chapter-wave-3-report.md`](docs/chapter-wave-3-report.md).
 > - **Milestone 11** (run on the partner's computer and account):
 >   - **ch3** Literature and flagship paper (10 pages; literature matrix, full-text analysis of
 >     Du et al. 2024) and **ch4** Market (6 pages; vendor-documented survey, ILLUSTRATIVE
@@ -80,6 +86,10 @@ deliberately **not** used as a substitute for separate sessions.
 | Report, chapter 3 (milestone 11): literature matrix (Table 3.1) | Report, chapter 4: capability radar (Figure 4.1, ILLUSTRATIVE) | Report, chapter 4: TAM/SAM/SOM (Figure 4.2, ILLUSTRATIVE) |
 |---|---|---|
 | ![Literature matrix](docs/screenshots/report-M11-literature-matrix.png) | ![Capability radar](docs/screenshots/report-M11-ch4-radar.png) | ![TAM SAM SOM](docs/screenshots/report-M11-tam-sam-som.png) |
+
+| Report, chapter 5 (milestone 12): weighted decision matrix and sensitivity | Report, chapter 6: Gantt with critical path | Report, chapter 7: risk heat matrix before and after mitigation |
+|---|---|---|
+| ![Decision matrix](docs/screenshots/report-M12-decision-matrix.png) | ![Gantt](docs/screenshots/report-M12-gantt.png) | ![Risk heat matrix](docs/screenshots/report-M12-risk-heatmap.png) |
 
 ![Board B006: QA rounds Q2 and Q3 and the G1 decision, run by the academic team](docs/screenshots/board-B006-desktop.png)
 

@@ -32,13 +32,20 @@ board was used.
 - [x] QA round and red team on ch3–4: D1, R1 (NOT ACCEPTED), T1, F1, W5, P3/P4, V1, V2; F-055 to F-076 all verified; G2, G3, G4, G11-partial PASS
 - [x] Operator page inspection: F-077 stranded section headings, TOC links and bookmarks (CLS v0.11, B008 D2/F2/V3, G2 re-decided PASS); 39 pp. CLEAN; intermediate PDF `report/intermediate/Project-Sentinel-M11-intermediate.pdf`
 - [x] Launcher `Start-Agents.ps1 -Team academic -Resume` (operator, checked with `-CheckOnly`)
-- [ ] F-077 follow-up: cause of the p.23 foot gap (TO-VERIFY); re-run the heading-keep sweep and typography-test in the M12 QA round
-- [ ] Open TO-VERIFY before submission (CS-6): LLM forecasting limit source (F-076); public-sector firm count; vendors to add to the ch4 survey; Du code link status and Table A3 value; W5 Crossref title-only candidates
+- [x] F-077 follow-up: p.23 foot gap closed as not a defect; heading-keep sweep 0 faults (B009 D1)
+- [x] Open TO-VERIFY before submission (CS-6): handled in B009 K1, each decision recorded in sources.md
 
-## M12 – wave 3
-- [ ] writer: ch5 Alternatives (8 pp.), ch6 Work plan (4 pp.), ch7 Risks (2 pp.)
-- [ ] publisher: score bar, sensitivity plot, architecture and data-flow diagrams, WBS tree, Gantt, risk heat matrix
-- [ ] QA round and red team on ch5–7
+## M12 – wave 3 (board B009)
+- [x] writer: ch5 Alternatives (8 pp., main pp. 33–40), ch6 Work plan (5 pp., 41–45), ch7 Risks (4 pp., 46–49); design data in research/m12-design-data.md
+- [x] publisher: architecture and data-flow diagrams, score bar, sensitivity plot, WBS tree, Gantt, risk heat matrix; sentinel_plan.py with assertions
+- [x] QA round and red team on ch5–7: D1, R1, T1, F1, W8, W9, P2, W10, V1, V2, F2, P3, W11, V3; F-078 to F-089 all verified; G2, G3, G4, G11-partial PASS; main 53 pp. CLEAN, CLS v0.12
+- [x] Early M13 draft: ch8 summary (1 p.) and abbreviations (X1, not yet QA-checked)
+
+## M13 – open from wave 3
+- [x] Operator independent recomputation of `sentinel_plan.py` (totals, interior sensitivity ties, CPM forward/backward pass, all 18 R and residual R): all match; intermediate PDF `report/intermediate/Project-Sentinel-M12-intermediate.pdf` (53 pp.)
+- [ ] Layout: Table 6.1 (WBS) starts about a quarter page down on PDF p.42 (float placement, cosmetic); check in the M13 qa-super round
+- [ ] Remaining TO-VERIFY markers in the chapters (see `grep TO-VERIFY report/chapters`) must close or be qualified before submission (CS-6)
+- [ ] QA of the ch8 summary, abbreviations and abstract (BOOK p.34 item 1)
 
 ## M13 – integration
 - [ ] writer: ch8, executive summary (250–350 words), keywords, abbreviations

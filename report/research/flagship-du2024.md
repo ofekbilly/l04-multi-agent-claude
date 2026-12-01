@@ -141,10 +141,10 @@ partial, see s.9. S-22 is the critical counterweight.
 ## 9. Replicability caveats, checked against the full text [B008 W5, 2026-12-01, F-070]
 - **Code link:** appendix A, p. 12: "An anonymous repo with the code of the paper can be found in
   https://anonymous.4open.science/r/llm_multiagent_debate_anonymous-BE27/README.md". It is a review-time
-  anonymous repository, not a permanent archive. Whether it still resolves was not checked: TO-VERIFY.
+  anonymous repository, not a permanent archive. Checked 2026-12-01 [B009 K1]: the repository API returns HTTP 410 with "repository_expired", so the link no longer resolves. Stated in ch3 l.247.
 - **Table 1 against the appendix tables:** the same configuration is reported with different values.
   - Multiagent majority, arithmetic: 75.0 +- 3.9 in Table 1 [p. 5] and in Table A8, but 74.0 +- 4.3 in Table A3 [p. 14].
   - Multiagent debate, GSM8K: 85.0 +- 3.5 in Table 1 and Table A7, but 84.0 +- 2.1 in Tables A6 and A8 [p. 14].
   - Single agent with reflection, arithmetic: 72.1 +- 4.5 in Table 1, but 72.1 +- 2.4 in Table A8.
   The paper does not explain the differences. The text-extracted layout of Table A3 is misaligned, so the A3 value
-  was read from its column position; a check against the PDF page image is TO-VERIFY.
+  was read from its column position. Checked 2026-12-01 against the p. 14 page image [B009 K1]: Table A3, row Multiagent [Majority], Biographies is a dash and Arithmetic is 74.0 +- 4.3. Verified.

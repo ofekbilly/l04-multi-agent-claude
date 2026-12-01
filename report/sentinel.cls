@@ -102,10 +102,15 @@
 %                     anchor a legal page break; the space check [needspace] runs
 %                     before the heading command and not directly after another
 %                     heading, so no break and no link anchor is left behind.
+%  0.12 2026-12-01  Milestone 12, board B009 task F1, fixer:
+%                   F-080 no line break at an explicit hyphen [\exhyphenpenalty
+%                     10000]: an ID such as SEC-03 or a prefix letter with its
+%                     unit [ב-\num{..}] was split over two lines and read out of
+%                     order in RTL.
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sentinel}[2026/12/01 v0.11 Project Sentinel report class]
-\newcommand*\SentinelClassVersion{0.11}
+\ProvidesClass{sentinel}[2026/12/01 v0.12 Project Sentinel report class]
+\newcommand*\SentinelClassVersion{0.12}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -171,6 +176,11 @@
 % Robust, because \en is used in section titles [moving arguments].
 \DeclareRobustCommand*\en[1]{\foreignlanguage{english}{%
   \lefthyphenmin=62 \righthyphenmin=62 #1}}             % English word or phrase
+% No break at an explicit hyphen anywhere [F-080]: in this report a '-' joins an
+% ID [SEC-03, REQ-09] or a prefix letter to its LTR unit [ב-\pct{50}], and a split
+% reads out of order in RTL. The penalty is read when the paragraph is broken,
+% so a local setting inside \en has no effect; it is set for the whole document.
+\exhyphenpenalty=10000\relax
 \newcommand*\texthebrew[1]{\foreignlanguage{hebrew}{#1}}% Hebrew inside English
 \newcommand*\num[1]{\foreignlanguage{english}{#1}}      % number/date/version, one LTR unit
 \newcommand*\pct[1]{\foreignlanguage{english}{#1\%}}    % percent

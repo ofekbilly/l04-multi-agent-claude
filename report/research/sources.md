@@ -68,7 +68,7 @@ hypothesis. S-04 and S-06 remain rejected.
 
 **Limit and contrary sources [F-056]:** S-20 and S-21 show that a human approval step does not by itself ensure
 oversight; S-22 shows that debate does not reliably beat simpler prompting strategies; S-09 itself reports that
-debate can converge on a wrong answer, see flagship-du2024.md. LLM forecasting reliability: TO-VERIFY, no verified
+debate can converge on a wrong answer, see flagship-du2024.md. LLM forecasting reliability: closed in board task B009-K1 as a declared limitation, no verified
 limit source yet [F-056, F-076]; an open CS-6 item to close before submission.
 
 **Market sources for ch4:** S-25 to S-30 are registered in `market-assumptions.md` [B008 S2, 2026-12-01]:
@@ -128,10 +128,10 @@ all three verification steps passed.
 | W5 re-check | 2026-12-01 | same | `multi-agent debate language models` | 20 [of 4,095,782] | none of the register; candidates not assessed: 10.52202/085713-3405 [debate or vote], 10.18653/v1/2024.emnlp-main.992 [divergent thinking through debate] |
 | W5 re-check | 2026-12-01 | same | `red teaming language models` | 20 [of 3,084,204] | S-11 found [rank 11] |
 | W5 re-check | 2026-12-01 | same | `automation bias decision support` | 20 [of 2,039,422] | none of the register [S-20, S-21 not in the top 20] |
-| W5 re-check | 2026-12-01 | same | `large language model forecasting reliability` | 20 [of 5,750,498] | none: no title on the reliability of LLM forecasts of project outcomes; the gap stays TO-VERIFY |
+| W5 re-check | 2026-12-01 | same | `large language model forecasting reliability` | 20 [of 5,750,498] | none: no title on the reliability of LLM forecasts of project outcomes; the gap stays open; closed as a declared limitation in B009 K1 |
 
 Semantic Scholar and OpenAlex search returned HTTP 429 in W5, so the re-check used Crossref only. The candidates
-named above were screened by title only; they are TO-VERIFY and are not cited. Total screened in W5: 160 titles; 3
+named above were screened by title only and are not cited. Board task B009-K1 decision: not assessed further, not used, since the board forbids expanding the review. Total screened in W5: 160 titles; 3
 sources of the register found. The ch3 s.3.1 summary states this.
 
 ## Supporting text by chapter line [F-062, B008 W5]
@@ -213,3 +213,16 @@ Rows marked `W5` quote abstract text re-read in W5 that was not yet recorded abo
 **Count [F-062 closing step]:** ch3 has 61 cite uses of 19 keys on 58 lines; ch4 has 11 cite uses of 10 keys.
 Every cite line has an entry above, and each claim was compared with its support in W5. One ch3 claim without
 support [l.94, Narbaev] was rewritten instead of being cited.
+
+## TO-VERIFY closure [board task B009-K1, 2026-12-01]
+
+| Item | Report location | Decision | Basis |
+|---|---|---|---|
+| LLM forecasting reliability source | ch3 assumption box, end of s.3 | Qualified: stated as a declared limitation; the design does not assume an LLM can forecast; the forecaster is a classical model to be backtested | W5 Crossref re-check found no title; no new search, per board rule |
+| Public-sector organisation count | ch4 market assumption box | Qualified: not estimated; the estimate excludes the public sector, stated as a limitation | No verified count in the register |
+| Vendors to add to the ch4 survey | ch4 review limits | Qualified: dedicated AI vendors not reviewed; the comparison claims no full market coverage | Review limits already listed |
+| Du code link | ch3 criterion 3, l.247 | Verified: link no longer resolves, HTTP 410 repository_expired, checked 2026-12-01; sentence now states it | flagship-du2024.md s.9 |
+| Du Table A3 value | not in the report; flagship-du2024.md s.9 | Verified against the p. 14 page image: 74.0 +- 4.3 | flagship-du2024.md s.9 |
+| W5 Crossref title-only candidates | not in the report | Not used; not assessed further | Board rule: reuse existing sources |
+| S-18 PMBOK | not cited | Unchanged: rejected for now, not cited | Row S-18 |
+| F-077 p.23 foot-gap cause | not writer scope | Left to the detector | Board task text |

@@ -1,0 +1,938 @@
+{
+    "schema":  1,
+    "board":  "B009",
+    "title":  "Sentinel M12 - chapter wave 3",
+    "created":  "2026-12-01 11:00:10 UTC",
+    "updated":  "2026-12-01 12:50:56 UTC",
+    "tasks":  [
+                  {
+                      "id":  "S1",
+                      "description":  "DESIGN DATA in ../../report/research/m12-design-data.md, the single source of all ch5 to ch7 numbers. [a] Decision criteria derived from the ch2 requirements, with weights summing to 1.0, recorded and dated BEFORE any score. [b] Three alternatives: A classical predictive ML, B single-LLM copilot, C multi-agent system with independent critique and human approval. Give each a 1 to 5 score per criterion with a one-line justification, and do not tune scores so that C wins. [c] WBS: 5 work packages with subtasks, deliverables, durations in weeks, dependencies and milestones over one implementation semester, plus validation and acceptance tied to the ch2 objectives. [d] RACI with Student A, Student B and the supervisor as approver, per booklet s.8.2, labelled as proposed. [e] Risk register from PRD s.16A, extended to cover data quality, hallucination, forecasting reliability, automation bias, privacy, integration, cost and adoption: P and I on 1 to 5, owner, mitigation, contingency and residual P and I. Do NOT compute totals, the critical path or R; the publisher computes them. Scores and risk values are design judgements, never measurements. Booklet chapters 7 to 9: ../../academic/sources/preparation-report-book_2.pdf. No notification needed; the board shows completion.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "report/research/m12-design-data.md written. a: 7 criteria K1-K7 from REQ-01 to REQ-09, weights sum 1.00, fixed 2026-12-01 before scoring, self-declared. b: A, B, C scored 1-5 with one-line reasons; C forecasting capped at A level since C reuses A as a tool; sensitivity inputs for K1, K3, K7. c: 5 WPs, 12 tasks, durations and dependencies, milestones M1-M4, validation table O1-O6. d: RACI proposed, supervisor A everywhere, 6 R each. e: 12 risks, PRD 8 plus FC-09, HUM-10, PRIV-11, DAT-12, with owner, mitigation, contingency, residual P and I. No totals, critical path or R computed.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:18 UTC",
+                      "claimed":  "2026-12-01 11:01:14 UTC",
+                      "finished":  "2026-12-01 11:03:11 UTC"
+                  },
+                  {
+                      "id":  "P0",
+                      "description":  "ARCHITECTURE FIGURES from the PRD architecture content: figures/tikz/ch5_architecture.tex - agents, data sources, numerical forecasting component kept separate from LLM reasoning, red-team critique, human approval gate, security boundary - and figures/tikz/ch5_dataflow.tex. Add them to a new note ../../report/figures/FIGURES-ch5-ch7.md. Build typography-test only; never build main.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Delivered figures/tikz/ch5_architecture.tex - data sources, read-only connectors, monitor agents, a violet numerical forecasting engine with no LLM feeding one way into the LLM reasoning agent, a red-team revise loop, a human approval gate, an audit log and a dashed security boundary - and figures/tikz/ch5_dataflow.tex with 7 numbered steps from ingest to act and log. Labels fig:ch5-architecture and fig:ch5-dataflow, captions and usage are in figures/FIGURES-ch5-ch7.md. typography-test built CLEAN, 18 pp; page 13 image checked: no overlaps, centred. main was not built.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:20 UTC",
+                      "claimed":  "2026-12-01 11:01:14 UTC",
+                      "finished":  "2026-12-01 11:05:49 UTC"
+                  },
+                  {
+                      "id":  "P1",
+                      "description":  "COMPUTED DATA AND GRAPHS. Encode m12-design-data.md in figures/src/sentinel_plan.py with assertions: weights sum to 1.0, weighted totals, a one-at-a-time sensitivity analysis with renormalised weights and the exact weight thresholds at which the ranking changes, a CPM forward and backward pass giving the critical path and total duration, and R = P x I with residual R. Produce ch5_decision_scores, ch5_sensitivity, ch6_gantt from the same schedule with the critical path highlighted, ch7_risk_heatmap, and a TikZ ch6_wbs. Write every computed number into FIGURES-ch5-ch7.md for the writer to cite verbatim, labelled ILLUSTRATIVE or design judgement. Build typography-test only; never build main.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "S1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "figures/src/sentinel_plan.py encodes m12-design-data.md with exact fractions and asserts. Results: weights sum 1.00; totals C 4.00, A 3.40, B 2.90. First place changes only at K7 = 4/13, about 0.308, where A leads, and at K6 = 4/7, about 0.571, where B leads; A and B swap second place at K3 13/30, K5 2/5 and K6 7/25; K1, K2 and K4 never change the order. CPM: 13 weeks, 1 reserve week; critical path T1.1 T1.2 T2.1 T2.2 T3.3 T4.1 plus T4.3 T5.1 T5.2; float 1 for T3.1, T3.2 and T4.2; milestones M1 week 3, M2 week 8, M3 week 10, M4 week 13. Risk: 9 of 12 critical before mitigation, 0 after, max residual 9 for FC-09. Figures ch5_decision_scores, ch5_sensitivity, ch6_gantt, ch7_risk_heatmap and a generated TikZ ch6_wbs. All numbers, labels and captions are in FIGURES-ch5-ch7.md, labelled design judgement and ILLUSTRATIVE. Note for the writer: the booklet advises a reserve before each milestone, but the plan leaves only one reserve week, at the end. typography-test built CLEAN, 19 pp; pages 13 to 15 checked; main not built.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:25 UTC",
+                      "claimed":  "2026-12-01 11:05:55 UTC",
+                      "finished":  "2026-12-01 11:23:30 UTC"
+                  },
+                  {
+                      "id":  "K1",
+                      "description":  "TO-VERIFY CLOSURE of the M11 carried items listed in ../../report/TODO.md under M11: LLM forecasting limit source, public-sector firm count, vendors for the ch4 survey, Du code link and Table A3 value, W5 Crossref title-only candidates, and the F-077 p.23 foot-gap cause is for the detector, not you. For each claim that appears in the report: verify it, qualify it as an explicit assumption or limitation, or remove a nonessential claim. Never just drop a TO-VERIFY tag while keeping the claim. Reuse existing sources; do not expand the literature review. Record each decision in sources.md. Do not build main.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "S1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "All M11 TO-VERIFY items closed; zero TO-VERIFY left in chapters. Verified: Du code link expired, HTTP 410 on 2026-12-01, now stated in ch3 l.247; Du Table A3 value 74.0 +- 4.3 confirmed on the p.14 image. Qualified as declared limitations: LLM forecasting source in the ch3 assumption box, public-sector count in the ch4 market box, vendor coverage in the ch4 review limits. W5 title-only candidates not used. Decisions table added to sources.md; flagship s.9 and market-assumptions updated. GOV-08 TO-VERIFY stays in design data for W67. F-077 left to the detector. No build.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:27 UTC",
+                      "claimed":  "2026-12-01 11:03:11 UTC",
+                      "finished":  "2026-12-01 11:04:33 UTC"
+                  },
+                  {
+                      "id":  "W5",
+                      "description":  "CHAPTER 5 in ../../report/chapters/ch5-alternatives.tex, about 6 to 8 pages: the three alternatives with advantages, disadvantages and constraints; the criteria and the pre-recorded weights; the decision matrix and sensitivity, with the conditions under which the preferred alternative changes; the architecture and data flow; agent roles, data sources, forecasting components, security, uncertainty, validation and human gates; one illustrative end-to-end use case; contribution and limitations. Separate numerical prediction from LLM reasoning, and never assume that LLMs forecast reliably. Use only the numbers in FIGURES-ch5-ch7.md. Include ch5_architecture, ch5_dataflow, ch5_decision_scores and ch5_sensitivity. Build main once at the end - only one main build may run at a time.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "K1",
+                                         "P0",
+                                         "P1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "ch5 written, about 7 pp.: alternatives A, B, C with advantages, disadvantages and constraints; tab:ch5-criteria K1-K7 with weights fixed before scoring; eq:ch5-score and tab:ch5-matrix with totals 3.40, 2.90, 4.00; sensitivity table plus exact flip points K7 4/13 and K6 4/7 for first place; architecture, agent roles, numerical engine kept apart from LLM reasoning, security, uncertainty, illustrative SYNTHETIC use case, validation, innovation and limitations box. All four figures included. Numbers only from FIGURES-ch5-ch7.md. Main build CLEAN, 46 pp., 0 errors, 0 undefined, 0 overfull.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:33 UTC",
+                      "claimed":  "2026-12-01 11:23:43 UTC",
+                      "finished":  "2026-12-01 11:28:22 UTC"
+                  },
+                  {
+                      "id":  "W67",
+                      "description":  "CHAPTERS 6 AND 7. ../../report/chapters/ch6-workplan.tex, about 3 to 4 pages: WBS, RACI, schedule, durations, dependencies, milestones, critical path, Gantt and acceptance activities, with ch6_wbs and ch6_gantt. This is the proposed implementation plan, not the schedule of this report. ../../report/chapters/ch7-risks.tex, about 2 pages: the scales, the register table with R and residual R, owners, and explicit mitigation and contingency for every risk with R of 12 or more, with ch7_risk_heatmap. Use only the numbers in FIGURES-ch5-ch7.md. Build main once at the end and report the page counts of ch5, ch6 and ch7.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "W5"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "ch6: WBS figure and table with 12 tasks, durations, dependencies; proposed RACI; CPM result 13 weeks, critical path, float, 1 reserve week at the end stated as a limitation; milestones M1-M4; acceptance activities for O1-O6. ch7: scales, eq:ch7-risk, register of 12 risks with owners, R and residual R; mitigation and contingency table for all 9 critical risks; heat map; GOV-08 qualified as an assumption, no TO-VERIFY. Numbers only from FIGURES-ch5-ch7.md. Main build CLEAN, 51 pp. Page counts: ch5 8 pp. 33-40, ch6 4 pp. 41-44, ch7 3 pp. 45-47. For QA: ch6 tab:ch6-wbs range T4.1--T4.3 renders reversed in RTL; ch7 p.46 SEC-03 breaks at its hyphen.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:38 UTC",
+                      "claimed":  "2026-12-01 11:28:23 UTC",
+                      "finished":  "2026-12-01 11:32:32 UTC"
+                  },
+                  {
+                      "id":  "X1",
+                      "description":  "EARLY M13 DRAFT, with no QA in this board: ../../report/chapters/ch8-summary.tex, the executive summary of 250 to 350 words with 5 to 7 keywords, and the abbreviations list in ../../report/front/. No author names and no ID numbers. Do not build main; the next main build in D1 includes it.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "W67"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Early M13 draft, not reviewed, not built. ch8: main findings across ch2 to ch7, readiness subject to data, 3 immediate actions T1.1 data contract with DAT-12 size check, T2.1 baselines, plan approval with the supervisor. front/abstract.tex: executive summary of about 265 words in one block, background, problem, solution, outputs and milestones, plus 7 keywords. front/abbreviations.tex: 16 abbreviations, alphabetical, table form. No author names or ID numbers. The ch8 three-step strip figure from the PRD is not included; publisher scope.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:42 UTC",
+                      "claimed":  "2026-12-01 11:32:32 UTC",
+                      "finished":  "2026-12-01 11:33:49 UTC"
+                  },
+                  {
+                      "id":  "D1",
+                      "description":  "DETECTION on main for ch5 to ch7: run figures/src/sentinel_plan.py and check every number in the text, tables and figures against it - arithmetic, sensitivity thresholds, critical path, R values; captions and references; BiDi and typography; cross-chapter consistency with ch2 and ch4. Also check whether the p.23 foot gap, the F-077 follow-up, is a meaningful defect, and run tests/heading_keep_sweep.py once. Record real defects only. One main build; only one main build may run at a time.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "W67"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "One main build, CLS v0.11: 51 pp, but G2 FAILS on one overfull box; the scan finds no other candidates. heading_keep_sweep: 20 positions, 0 faults.\nFindings recorded:\nF-078 blocking: the abbreviations table from the X1 draft is 17.4 pt overfull and fails G2.\nF-079 minor: ch6 line 45 renders T4.1--T4.3 reversed; it should use the range command.\nF-080 minor, CLS: the en command allows a break at an explicit hyphen, which splits SEC-03 on p46.\nF-081 minor: ch5 lines 131-133 misstate where C\u0027s advantage over A and B comes from.\nVerified as correct against sentinel_plan.py: decision matrix A 3.40, B 2.90, C 4.00; sensitivity table and thresholds 4/13, 4/7, 0.433, 0.400, 0.280, 0.419; CPM 13 weeks with 1 reserve week, critical path, floats, milestone weeks 3, 8, 10, 13; all 12 risk R values, the 9 critical risks, residual scores with their P times I, maximum residual 9. REQ and O references match ch2.\nNo stranded heading among 66. The p23 gap is not present; the remaining short pages are chapter ends, front matter, floats and the expected F-077 pairs, so it is not a meaningful defect and the observation is closed.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:44 UTC",
+                      "claimed":  "2026-12-01 11:34:06 UTC",
+                      "finished":  "2026-12-01 11:45:38 UTC"
+                  },
+                  {
+                      "id":  "R1",
+                      "description":  "RED TEAM of ch5 to ch7 and ../../report/research/m12-design-data.md with the report-redteam Skill: whether the alternatives are genuinely compared, weight and score bias, architecture against the requirements, the realism of the plan and RACI, risk coverage and residual risk, and overclaiming. Write qa/redteam/RT-B009-R1.md. Do not build main.",
+                      "eligible":  [
+                                       "redteam"
+                                   ],
+                      "depends_on":  [
+                                         "W67"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "redteam",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Written report/qa/redteam/RT-B009-R1.md. NOT ACCEPTED: 1 blocking, 6 major, 2 minor. BLOCKING: ch5 C lead is circular and separable - K3 restates REQ-05 red team, the whole lead is K3 plus K4 and without them A and C tie at 3.571; an A plus gate and log alternative is missing; C gets K4 5 despite the ch3 over-trust riskalert. Major: sensitivity tests weights not scores and no joint K3-K4 case; ch7 residuals credit unproven mitigations so none critical is unearned; register misses H3 failure, key person, partner PMO, model change, schedule risk; plan has a 1-week data contract, a 2-week pilot with no baseline, self-validation in T4.1 and T4.2, partner absent from RACI; abstain and certainty commitments lack REQ IDs; innovation has no falsification test. All arithmetic verified: S_j, sensitivity, CPM, R values.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:46 UTC",
+                      "claimed":  "2026-12-01 11:34:05 UTC",
+                      "finished":  "2026-12-01 11:36:09 UTC"
+                  },
+                  {
+                      "id":  "T1",
+                      "description":  "TRIAGE of the red-team review RT-B009-R1.md into findings, with reasons for any rejection.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "D1",
+                                         "R1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "RT-B009-R1 triaged into F-082 to F-088, all open; quotes and arithmetic checked against the source.\nF-082 major, SKILL: red-team points 1 and 7 merged. K3 and K4 restate C\u0027s own components; with both removed, A = C = 3.571, recomputed; there is no A+G variant; innovation has no falsification test. Downgraded from blocking, because the arithmetic and labels are correct and ch5 states the choice is about control structure. F-081 is related.\nF-083 major, SKILL: the sensitivity varies weights only, with no score perturbation and no joint K3+K4 case.\nF-084 major, SKILL: residual scores credit unproven mitigations.\nF-085 major, SKILL: missing risks for H3 failure, key person, partner PMO, model change and schedule; pilot approval is TO-VERIFY.\nF-086 major, ONE-PLACE: T1.1 has 1 week, the pilot has no baseline task, validators check their own work, the PMO is missing from the RACI, and the synthetic contingency makes O1-O3 circular.\nF-087 major, ONE-PLACE: CS-7, the abstain rule and the certainty check have no ID, target or method.\nF-088 minor, ONE-PLACE: the GOV-08 probability has no basis; the m12 K1 pointer is ambiguous. Partly rejected: the decisions it points to exist in sources.md.\nRejected, point 9: on the current build, Table 7.2 sits at the top of p47 and its top half is not empty. The red team read an older PDF.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:50 UTC",
+                      "claimed":  "2026-12-01 11:45:39 UTC",
+                      "finished":  "2026-12-01 11:47:25 UTC"
+                  },
+                  {
+                      "id":  "F1",
+                      "description":  "FIX ROUND through the locus of each finding: CLS, Skill, figure source, or ONE-PLACE via the report-writer Skill. Rebuild main once; only one main build may run at a time.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "T1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  2,
+                      "max_attempts":  3,
+                      "result":  "F1 done. Main build once on CLS v0.12: 51 pp, CLEAN, G2 passes, 0 overfull; typography-test 19 pp CLEAN. All pages checked on contact sheets.\nFIXED: F-078 by writer W8, recorded in the finding and the register, plus a report-writer table-width rule; p8 table now inside the text block. F-079 ch6 T5.1 uses range, qa-BiDi check 4. F-080 CLS v0.12 exhyphenpenalty 10000: v0.11 broke at a hyphen in 12 of 30 box widths, v0.12 in 0; typography-test case in s.1.3. F-081 ch5 names the A and B comparisons. F-087 ch5 abstain rule and certainty check are design intent, TO-VERIFY in the assumption box; T4.2 includes the read-only permission check; text channel stated as not validated; writer Skill rule on architecture commitments.\nPARTIAL, Skill rules and ONE-PLACE done, data rework OPEN for the writer: F-082 ch5 falsification sentence added; F-083; F-084; F-085 ch6 delay pointer corrected; F-086 ch6 reserve wording, ch7 DAT-01 contingency sentence; F-088 GOV-08 assumption box with TO-VERIFY.\nNEEDS m12-design-data.md, then chapter and figure sources, for the writer:\n- F-082 m12 s.a-s.b: K3 restated as a need; add A+G and C without debate, or give A the gate and log; rescore K3 and K4, C\u0027s K4 with the over-trust caveat; rerun matrix, fig 5.1, sensitivity; add the A+G comparison to T4.1 or T4.2.\n- F-083 m12 s.b: a score-perturbation row and a joint K3+K4 row; define or drop reasonable; K7 from the team\u0027s 14-week constraint; ch5_sensitivity.py.\n- F-084 m12 s.e: a basis per residual; AI-02 and HUM-10 at P 3 or above, or labelled target unverified; OPS-04 mitigation becomes threshold tuning on the backtest; PRIV-11 justified; ch7 line 46 claim; heat map.\n- F-085 m12 s.e: new risks for H3 failure, key person, partner PMO, LLM model change, schedule overrun; pilot approvals TO-VERIFY; then point ch6 s.6.3 to the schedule risk.\n- F-086 m12 s.c-s.d: T1.1 before the semester or 2-3 weeks; a baseline-timing task before T4.3; swap R on T4.1 and T4.2 and the ch6 line 55 sentence; partner PMO as C or I on T1.1, T4.1 and T4.3; part of the reserve before M2; CPM, Gantt and WBS sources.\n- F-087 m12 line 105: T4.2 scope now includes the permission check.\n- F-088 m12 line 68: rewrite the garbled K1-B sentence; name the board-task K1 decisions at sources.md lines 71, 134 and 217.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:54 UTC",
+                      "claimed":  "2026-12-01 12:00:06 UTC",
+                      "finished":  "2026-12-01 12:02:50 UTC"
+                  },
+                  {
+                      "id":  "V1",
+                      "description":  "Targeted VERIFY of the F1 fixes, with one main build; update the register and record any regression.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "I reused the F1 main build on CLS v0.12, which is newer than every source file: 51 pp, CLEAN, G2 passes, scan of all families 0 candidates. No regression.\nF-078 PASS: the abbreviations table uses tabularx at text width and lies inside the text block on p8.\nF-079 PASS: the range command is used, and p42 reads T4.1–T4.3.\nF-080 PASS: the document sets exhyphenpenalty to 10000, and SEC-03 is whole on p46; no ID is split in the PDF.\nF-081 PASS: the ch5 advantage sentences match table 5.3, recomputed.\nThese four are now verified.\nF-087 chapter part PASS: the abstain rule and the certainty check are TO-VERIFY in the ch5 box; T4.2 audits the read-only permissions; the text channel is stated as not validated. The m12 sync is still open, so the status stays fixed until V2.\nRegister note: the F1 rows for these findings had lost the Verified column; I restored it.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:00:58 UTC",
+                      "claimed":  "2026-12-01 12:03:34 UTC",
+                      "finished":  "2026-12-01 12:05:06 UTC"
+                  },
+                  {
+                      "id":  "G1",
+                      "description":  "GATES with qa-super on main for ch5 to ch7: G2, G3, G4, and the applicable BOOK p.34 items. Update gates.md and TODO.md.",
+                      "eligible":  [
+                                       "director"
+                                   ],
+                      "depends_on":  [
+                                         "V1",
+                                         "X1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "director",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "G1 done with qa-super on main, built at 14:48 after the last change: 53 pp CLEAN, CLS v0.12. G2 PASS, G3 PASS, G4 PASS - the bidi, img, table and typeset scans each give 0, all 15 floats are referenced, sentinel_plan.py runs clean and matches, and the palette matches. G11 partial PASS for BOOK p.34 items 4, 5, 6, 7; item 1, the abstract, goes to M13. ch5 8, ch6 5, ch7 4, ch8 1 pp. F-078 to F-089 all verified. Rows appended to gates.md; TODO.md updated.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:01:02 UTC",
+                      "claimed":  "2026-12-01 12:49:58 UTC",
+                      "finished":  "2026-12-01 12:50:56 UTC"
+                  },
+                  {
+                      "id":  "W8",
+                      "description":  "FIX F-078, blocking, outside the fixer write scope: the abbreviations table in ../../report/front/abbreviations.tex is 17.4 pt overfull. Set it to the text width, for example tabularx with a wrapping X column for the full term, following the table-width rule the fixer adds to the report-writer Skill. Record the corrective action in the F-078 finding file. Do NOT build main - the fixer F1 build and the detector V1 build cover it; check with typography-test only if needed.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-078 corrected in front/abbreviations.tex: the table is now tabularx at textwidth with columns l, X, p 5.2cm, so the full-term column wraps; tabularx is already loaded by sentinel.cls. Not built, per instructions; the fixer F1 and detector V1 builds verify it. The corrective action is NOT recorded in report/qa: no F-078 finding file exists, and QA records are outside the writer write scope. The director or fixer should record: cause - fixed-width columns summed beyond textwidth; action - tabularx at textwidth with a wrapping X column, re-run of report-writer by the writer, B009 W8. The table-width rule was not yet in the report-writer Skill when this was done.",
+                      "error":  "",
+                      "created":  "2026-12-01 11:50:27 UTC",
+                      "claimed":  "2026-12-01 11:50:34 UTC",
+                      "finished":  "2026-12-01 11:51:00 UTC"
+                  },
+                  {
+                      "id":  "W9",
+                      "description":  "DATA REWORK in ../../report/research/m12-design-data.md for F-082 to F-088, exactly as listed in the F1 result - read it with powershell -NoProfile -File ../../Task-Board.ps1 show -Board B009 -Id F1. Covers: criteria and scores for the A+G and C-without-debate comparison, sensitivity rows, residual-risk bases and new risks, WBS timing, RACI and reserve changes, T4.2 scope, and the K1-B sentence and sources.md decisions. Keep scores and risk values as design judgements, and do not tune them so that C wins. Do not compute totals, the critical path or R. Do not edit chapters yet and do not build main.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "F1"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "m12-design-data.md reworked for F-082 to F-088; no chapter edits, no build, no totals, CPM or R computed.\nF-082: K3 and K4 restated as needs, weights unchanged, rework after S1 scores stated honestly; gate and log given to every alternative since REQ-06 and REQ-09 bind all; columns now A+G, B, C- without red team, C; same over-trust and critique caveats on every column with sources, so no 5 on K3 or K4; falsification test with C vs C- and A+G in T4.1 and T4.2.\nF-083: sensitivity spec with weight rows, a joint K3+K4 row, score perturbation of C K3 and K4 by -1 singly and jointly and A+G K3 +1, flip point per row, K7 judged for the team in 14 weeks.\nF-084 and F-085: basis column for every residual; unproven mitigations lower nothing; AI-02 residual 3 by 4, HUM-10 3 by 4, OPS-04 mitigation is threshold tuning, PRIV-11 justified at 2 by 3; six new risks HYP-13, KEY-14, PRT-15, MOD-16, SCH-17, APR-18 with pilot approvals TO-VERIFY.\nF-086: T1.0 data contract 4 weeks before the semester, M0; T1.1 is sample and size check; T4.0 baseline timing before T4.3; reserve week RB before M2; R swapped on T4.1 and T4.2; partner PMO column in the RACI.\nF-087: T4.2 includes the read-only permission check and the seeded-error test.\nF-088: K1-B sentence rewritten; section f points to the board task B009-K1 decisions at sources.md lines 71, 134, 217, now named board task B009-K1 there.\nThe publisher must rerun sentinel_plan.py: 4 columns, new sensitivity rows, new WBS with T1.0, T4.0 and RB, 18 risks.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:03:10 UTC",
+                      "claimed":  "2026-12-01 12:03:33 UTC",
+                      "finished":  "2026-12-01 12:06:44 UTC"
+                  },
+                  {
+                      "id":  "P2",
+                      "description":  "RECOMPUTE after W9: update figures/src/sentinel_plan.py from the reworked m12-design-data.md, keep all assertions, rerun the totals, sensitivity with the new perturbation and joint rows, CPM critical path and duration, and R and residual R. Regenerate ch5_decision_scores, ch5_sensitivity, ch6_gantt, ch6_wbs and ch7_risk_heatmap, and rewrite every computed number in FIGURES-ch5-ch7.md with a short list of the values that changed. Build typography-test only; never build main.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "W9"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Recomputed sentinel_plan.py from the W9 m12-design-data.md; all asserts pass. Totals: C 3.70, C- 3.60, A+G 3.40, B 2.90. First place flips: K3 or K4 below 1/18, about 0.056, to C-; K3 and K4 jointly below 1/9, about 0.111; K6 above 2/11, about 0.182, to C-; K7 above 2/11 to C- and above 1/4 to A+G; K1, K2 and K5 never flip. Lowering C K3 or K4 by 1 puts C- first; lowering both ties C with A+G at 3.40; raising A+G K3 by 1 keeps C first. CPM: 14 semester weeks, no unused end week, reserve RB critical before M2, T1.0 4 weeks pre-semester; critical path T1.0 T1.1 T1.2 T2.1 T2.2 RB T3.3, then T4.1, T4.2 and T4.3 all critical, then T5.1 T5.2; M2 week 9, M3 week 11, M4 week 14. Risks: 11 of 18 critical before mitigation, 3 after - AI-02, HUM-10 and PRT-15 at residual 12. The 5 figures are regenerated; FIGURES-ch5-ch7.md is rewritten with a list of the changed values. The ch5 caption now says four alternatives. typography-test built CLEAN, 20 pp; pages 13 to 15 checked; main not built.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:03:15 UTC",
+                      "claimed":  "2026-12-01 12:06:57 UTC",
+                      "finished":  "2026-12-01 12:18:59 UTC"
+                  },
+                  {
+                      "id":  "W10",
+                      "description":  "CHAPTER UPDATE after P2: bring ch5, ch6 and ch7 into line with the reworked m12-design-data.md and the new numbers in FIGURES-ch5-ch7.md for F-082 to F-088, using the changed-values list from P2, and update the ch8 summary if a headline number changed. Use only numbers from FIGURES-ch5-ch7.md. Build main once at the end and report the page counts of ch5 to ch8.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "P2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "ch5 to ch8 updated to the P2 numbers in FIGURES-ch5-ch7.md for F-082 to F-088. ch5: four alternatives A+G, B, C-, C, all with gate and log; K3 and K4 restated as needs, rework history stated; shared caveats with sources; matrix 3.40, 2.90, 3.60, 3.70; sensitivity table with ranking per row incl. joint K3+K4, all first-place flips, score perturbation, conclusion that C is not stable and the red team is switchable, C vs C- decided in T4.2; validation and falsification point to T4.1 and T4.2. ch6: T1.0 pre-semester, T4.0 baseline timing, RB before M2, 14 weeks full, M0 to M4 weeks 0, 3, 9, 11, 14, RACI with partner column and swapped validation R. ch7: 18 risks, 11 critical before, 3 after: AI-02, HUM-10, PRT-15; residual basis for every risk; TO-VERIFY P for GOV-08, MOD-16, APR-18 in the assumption box. ch8 and abstract headline sentences updated; abstract now about 279 words. Main build CLEAN, 53 pp. Page counts: ch5 8 pp. 33-40, ch6 5 pp. 41-45, ch7 4 pp. 46-49, ch8 1 p. 50. For QA: the label C- renders as -C in RTL running text and in some cells, a trailing hyphen in an en run; this is a CLS BiDi matter, not fixed in text.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:03:17 UTC",
+                      "claimed":  "2026-12-01 12:19:12 UTC",
+                      "finished":  "2026-12-01 12:25:43 UTC"
+                  },
+                  {
+                      "id":  "V2",
+                      "description":  "VERIFY F-082 to F-088 after W10: run figures/src/sentinel_plan.py and check every ch5 to ch8 number in the text, tables and figures against it; check each finding against its F1 rework list; one main build; update the register and record any regression.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "W10"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "I reused the W10 main build, which is newer than every source file: 53 pp, CLEAN, G2 passes, scan of all families 0 candidates. sentinel_plan.py was run, and every ch5-ch8 number matches it. No regression.\nch5: C 3.70, C- 3.60, A+G 3.40, B 2.90; the sensitivity rows and the joint K3=K4 rows; the score perturbations; the thresholds 1/18, 1/9, 2/11 and 1/4.\nch6: 14 weeks; T1.0 pre-semester; RB before M2; floats; milestones 0, 3, 9, 11 and 14; RACI swapped, with a PMO column.\nch7: R and residual for all 18 risks; 11 of 18 critical, 3 still critical after mitigation; a basis column.\nch8 is consistent.\nF-082 to F-088 PASS and are verified, F-087 including the m12 sync.\nNew finding F-089, major, CLS: the label C- renders as -C in RTL running text, confirmed on main p35. The tables are correct. The cause is that the en command does not isolate the direction, so the trailing hyphen resolves to RTL. There are 29 uses in ch5-ch7. Open for F2 and V3.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:03:19 UTC",
+                      "claimed":  "2026-12-01 12:26:05 UTC",
+                      "finished":  "2026-12-01 12:28:48 UTC"
+                  },
+                  {
+                      "id":  "F2",
+                      "description":  "FIX ROUND 2 on the findings that V2 opens, including the BiDi defect the writer reported: the alternative label C- renders as -C in RTL text, probably locus CLS. Fix through each locus, with a typography-test case for the label. If V2 opens no finding, complete with the line no findings. Rebuild main once only if something changed.",
+                      "eligible":  [
+                                       "fixer"
+                                   ],
+                      "depends_on":  [
+                                         "V2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "fixer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F2 done; F-089 stays OPEN for the writer. V2 opened only F-089.\nCLS cause not confirmed: en already sets C- as one LTR unit. On CLS v0.12, the K7 sentence of s.5.3 with en C- is pixel-identical to the same text with C- in an isolated LTR hbox; only the page number differs. Same after a Hebrew word and after B ו-. Wrapping en in babelsublr or adding an LRM changed nothing. The minus is correctly on the right of the C; an RTL reader meets it first and reads -C, and after the prefix ו- it runs into the maqaf. No CLS isolate can change that, so the CLS stays v0.12 and v0.7 to v0.12 are untouched.\nLocus SKILL: report-writer rule Labels and IDs F-089 - a label starts and ends with a letter or digit. qa-BiDi check 5: grep for en units that start or end in - + \u0027 /, and a pixel comparison with an LTR hbox before proposing a CLS cause. typography-test case in s.1.3: C-, C+, X/ next to the same sentence with C0; typography-test 20 pp CLEAN, all pages checked.\nMain not rebuilt: no main source changed.\nOPEN for the writer: rename C- to a label ending in a letter or digit, for example C0, in all 29 running-text uses in ch5 to ch7, in the tables, in figures/src ch5_sensitivity.py and sentinel_plan.py, and in m12 if it names it. Then V3 can verify on one main build.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:25:56 UTC",
+                      "claimed":  "2026-12-01 12:29:03 UTC",
+                      "finished":  "2026-12-01 12:40:47 UTC"
+                  },
+                  {
+                      "id":  "V3",
+                      "description":  "VERIFY the F2 fixes with one main build, or reuse the F2 build if it is the latest; check the C- label in every place ch5 to ch8 use it; update the register. If F2 changed nothing, complete with the line nothing to verify.",
+                      "eligible":  [
+                                       "detector"
+                                   ],
+                      "depends_on":  [
+                                         "F2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "detector",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-089 PASS, verified. The fix was the rename C- to C0, since F2 found no CLS fault. I reused the W11 build, which is newer than every source file: 53 pp, CLEAN, G2 passes.\nThe qa-BiDi check 5 grep finds 0 hits. No C- remains in the tex, figure sources, TikZ or m12; the only hit is a stale pyc. No C- or -C appears in the PDF text, figures included. C0 is used 32 times in ch5, 4 in ch6 and 2 in ch7. p35 renders C0 correctly in running text.\nNumbers still match sentinel_plan.py: totals 3.70, 3.60, 3.40, 2.90; all 8 sensitivity rows and the thresholds; ch6 milestones; ch7 with 11 of 18 critical and the residuals.\nNo regression.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:25:58 UTC",
+                      "claimed":  "2026-12-01 12:48:23 UTC",
+                      "finished":  "2026-12-01 12:49:47 UTC"
+                  },
+                  {
+                      "id":  "P3",
+                      "description":  "RENAME for F-089: the alternative label C- becomes C0 - a label must start and end with a letter or digit, per the new report-writer rule. Change it in figures/src/sentinel_plan.py, figures/src/ch5_sensitivity.py and any other figure source or FIGURES-ch5-ch7.md entry that names it; regenerate the affected figures with no change to any number. Build typography-test only; never build main.",
+                      "eligible":  [
+                                       "publisher"
+                                   ],
+                      "depends_on":  [
+                                         "F2"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "publisher",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "Renamed C- to C0 for F-089: 13 places in sentinel_plan.py, including the asserts, 1 in ch5_sensitivity.py and 28 in FIGURES-ch5-ch7.md, plus a dated P3 rename note there. Labels with a letter before the hyphen, such as SEC-03, are untouched. No number changed: the same asserts pass, with totals C 3.70, C0 3.60, A+G 3.40 and B 2.90. ch5_decision_scores and ch5_sensitivity are regenerated. typography-test built CLEAN, 20 pp; on pages 13 to 15, C- appears 0 times and C0 is in the bar labels, the legend and the K7 flip label, checked on the page image. main not built.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:41:11 UTC",
+                      "claimed":  "2026-12-01 12:41:25 UTC",
+                      "finished":  "2026-12-01 12:44:16 UTC"
+                  },
+                  {
+                      "id":  "W11",
+                      "description":  "RENAME for F-089 after P3: the alternative label C- becomes C0 in all 29 running-text uses in ch5 to ch7, in the tables, in the ch8 summary if present, and in ../../report/research/m12-design-data.md. Change no number. Build main once at the end.",
+                      "eligible":  [
+                                       "writer"
+                                   ],
+                      "depends_on":  [
+                                         "P3"
+                                     ],
+                      "status":  "completed",
+                      "owner":  "writer",
+                      "lease":  null,
+                      "attempts":  1,
+                      "max_attempts":  3,
+                      "result":  "F-089 rename done: every standalone label C- is now C0, 60 occurrences: 32 lines in ch5, 4 in ch6, 2 in ch7, the rest in m12-design-data.md; none in ch8 or the abstract. A whole-token match was used, so IDs such as SEC-03 are untouched. No number changed. Main build CLEAN, 53 pp, 0 errors, 0 undefined, 0 overfull.",
+                      "error":  "",
+                      "created":  "2026-12-01 12:41:14 UTC",
+                      "claimed":  "2026-12-01 12:44:29 UTC",
+                      "finished":  "2026-12-01 12:48:08 UTC"
+                  }
+              ],
+    "history":  [
+                    {
+                        "at":  "2026-12-01 11:00:11 UTC",
+                        "agent":  "director",
+                        "action":  "create",
+                        "task":  "",
+                        "detail":  "Sentinel M12 - chapter wave 3"
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:18 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "S1",
+                        "detail":  "DESIGN DATA in ../../report/research/m12-design-data.md, the single source of all ch5 to ch7 numbers. [a] Decision criteria derived from the ch2 requirements, with weights summing to 1.0, recorded and dated BEFORE any score. [b] Three alternatives: A classical predictive ML, B single-LLM copilot, C multi-agent system with independent critique and human approval. Give each a 1 to 5 score per criterion with a one-line justification, and do not tune scores so that C wins. [c] WBS: 5 work packages with subtasks, deliverables, durations in weeks, dependencies and milestones over one implementation semester, plus validation and acceptance tied to the ch2 objectives. [d] RACI with Student A, Student B and the supervisor as approver, per booklet s.8.2, labelled as proposed. [e] Risk register from PRD s.16A, extended to cover data quality, hallucination, forecasting reliability, automation bias, privacy, integration, cost and adoption: P and I on 1 to 5, owner, mitigation, contingency and residual P and I. Do NOT compute totals, the critical path or R; the publisher computes them. Scores and risk values are design judgements, never measurements. Booklet chapters 7 to 9: ../../academic/sources/preparation-report-book_2.pdf. No notification needed; the board shows completion."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:20 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P0",
+                        "detail":  "ARCHITECTURE FIGURES from the PRD architecture content: figures/tikz/ch5_architecture.tex - agents, data sources, numerical forecasting component kept separate from LLM reasoning, red-team critique, human approval gate, security boundary - and figures/tikz/ch5_dataflow.tex. Add them to a new note ../../report/figures/FIGURES-ch5-ch7.md. Build typography-test only; never build main."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:25 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P1",
+                        "detail":  "COMPUTED DATA AND GRAPHS. Encode m12-design-data.md in figures/src/sentinel_plan.py with assertions: weights sum to 1.0, weighted totals, a one-at-a-time sensitivity analysis with renormalised weights and the exact weight thresholds at which the ranking changes, a CPM forward and backward pass giving the critical path and total duration, and R = P x I with residual R. Produce ch5_decision_scores, ch5_sensitivity, ch6_gantt from the same schedule with the critical path highlighted, ch7_risk_heatmap, and a TikZ ch6_wbs. Write every computed number into FIGURES-ch5-ch7.md for the writer to cite verbatim, labelled ILLUSTRATIVE or design judgement. Build typography-test only; never build main."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:27 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "K1",
+                        "detail":  "TO-VERIFY CLOSURE of the M11 carried items listed in ../../report/TODO.md under M11: LLM forecasting limit source, public-sector firm count, vendors for the ch4 survey, Du code link and Table A3 value, W5 Crossref title-only candidates, and the F-077 p.23 foot-gap cause is for the detector, not you. For each claim that appears in the report: verify it, qualify it as an explicit assumption or limitation, or remove a nonessential claim. Never just drop a TO-VERIFY tag while keeping the claim. Reuse existing sources; do not expand the literature review. Record each decision in sources.md. Do not build main."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:33 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W5",
+                        "detail":  "CHAPTER 5 in ../../report/chapters/ch5-alternatives.tex, about 6 to 8 pages: the three alternatives with advantages, disadvantages and constraints; the criteria and the pre-recorded weights; the decision matrix and sensitivity, with the conditions under which the preferred alternative changes; the architecture and data flow; agent roles, data sources, forecasting components, security, uncertainty, validation and human gates; one illustrative end-to-end use case; contribution and limitations. Separate numerical prediction from LLM reasoning, and never assume that LLMs forecast reliably. Use only the numbers in FIGURES-ch5-ch7.md. Include ch5_architecture, ch5_dataflow, ch5_decision_scores and ch5_sensitivity. Build main once at the end - only one main build may run at a time."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:38 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W67",
+                        "detail":  "CHAPTERS 6 AND 7. ../../report/chapters/ch6-workplan.tex, about 3 to 4 pages: WBS, RACI, schedule, durations, dependencies, milestones, critical path, Gantt and acceptance activities, with ch6_wbs and ch6_gantt. This is the proposed implementation plan, not the schedule of this report. ../../report/chapters/ch7-risks.tex, about 2 pages: the scales, the register table with R and residual R, owners, and explicit mitigation and contingency for every risk with R of 12 or more, with ch7_risk_heatmap. Use only the numbers in FIGURES-ch5-ch7.md. Build main once at the end and report the page counts of ch5, ch6 and ch7."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:42 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "X1",
+                        "detail":  "EARLY M13 DRAFT, with no QA in this board: ../../report/chapters/ch8-summary.tex, the executive summary of 250 to 350 words with 5 to 7 keywords, and the abbreviations list in ../../report/front/. No author names and no ID numbers. Do not build main; the next main build in D1 includes it."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:44 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "D1",
+                        "detail":  "DETECTION on main for ch5 to ch7: run figures/src/sentinel_plan.py and check every number in the text, tables and figures against it - arithmetic, sensitivity thresholds, critical path, R values; captions and references; BiDi and typography; cross-chapter consistency with ch2 and ch4. Also check whether the p.23 foot gap, the F-077 follow-up, is a meaningful defect, and run tests/heading_keep_sweep.py once. Record real defects only. One main build; only one main build may run at a time."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:46 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "R1",
+                        "detail":  "RED TEAM of ch5 to ch7 and ../../report/research/m12-design-data.md with the report-redteam Skill: whether the alternatives are genuinely compared, weight and score bias, architecture against the requirements, the realism of the plan and RACI, risk coverage and residual risk, and overclaiming. Write qa/redteam/RT-B009-R1.md. Do not build main."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:50 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "T1",
+                        "detail":  "TRIAGE of the red-team review RT-B009-R1.md into findings, with reasons for any rejection."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:54 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F1",
+                        "detail":  "FIX ROUND through the locus of each finding: CLS, Skill, figure source, or ONE-PLACE via the report-writer Skill. Rebuild main once; only one main build may run at a time."
+                    },
+                    {
+                        "at":  "2026-12-01 11:00:58 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V1",
+                        "detail":  "Targeted VERIFY of the F1 fixes, with one main build; update the register and record any regression."
+                    },
+                    {
+                        "at":  "2026-12-01 11:01:02 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "G1",
+                        "detail":  "GATES with qa-super on main for ch5 to ch7: G2, G3, G4, and the applicable BOOK p.34 items. Update gates.md and TODO.md."
+                    },
+                    {
+                        "at":  "2026-12-01 11:01:14 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "S1",
+                        "detail":  "attempt 1, lease 04a639ff"
+                    },
+                    {
+                        "at":  "2026-12-01 11:01:14 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P0",
+                        "detail":  "attempt 1, lease 00fd540c"
+                    },
+                    {
+                        "at":  "2026-12-01 11:03:11 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "S1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:03:11 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "K1",
+                        "detail":  "attempt 1, lease bb041394"
+                    },
+                    {
+                        "at":  "2026-12-01 11:04:33 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "K1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:05:49 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P0",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:05:55 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P1",
+                        "detail":  "attempt 1, lease ae4cf508"
+                    },
+                    {
+                        "at":  "2026-12-01 11:23:30 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:23:43 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W5",
+                        "detail":  "attempt 1, lease 7c571c7d"
+                    },
+                    {
+                        "at":  "2026-12-01 11:28:22 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W5",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:28:23 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W67",
+                        "detail":  "attempt 1, lease d33e4cbd"
+                    },
+                    {
+                        "at":  "2026-12-01 11:32:32 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W67",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:32:32 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "X1",
+                        "detail":  "attempt 1, lease 339c66ab"
+                    },
+                    {
+                        "at":  "2026-12-01 11:33:49 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "X1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:34:05 UTC",
+                        "agent":  "redteam",
+                        "action":  "claim",
+                        "task":  "R1",
+                        "detail":  "attempt 1, lease 9f10264d"
+                    },
+                    {
+                        "at":  "2026-12-01 11:34:06 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "D1",
+                        "detail":  "attempt 1, lease d4d95bdd"
+                    },
+                    {
+                        "at":  "2026-12-01 11:36:09 UTC",
+                        "agent":  "redteam",
+                        "action":  "complete",
+                        "task":  "R1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:45:38 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "D1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:45:39 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "T1",
+                        "detail":  "attempt 1, lease d696f1d9"
+                    },
+                    {
+                        "at":  "2026-12-01 11:47:25 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "T1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:47:43 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 1, lease 78cb9674"
+                    },
+                    {
+                        "at":  "2026-12-01 11:50:27 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W8",
+                        "detail":  "FIX F-078, blocking, outside the fixer write scope: the abbreviations table in ../../report/front/abbreviations.tex is 17.4 pt overfull. Set it to the text width, for example tabularx with a wrapping X column for the full term, following the table-width rule the fixer adds to the report-writer Skill. Record the corrective action in the F-078 finding file. Do NOT build main - the fixer F1 build and the detector V1 build cover it; check with typography-test only if needed."
+                    },
+                    {
+                        "at":  "2026-12-01 11:50:34 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W8",
+                        "detail":  "attempt 1, lease 85f07f32"
+                    },
+                    {
+                        "at":  "2026-12-01 11:51:00 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W8",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 11:59:56 UTC",
+                        "agent":  "director",
+                        "action":  "recover",
+                        "task":  "F1",
+                        "detail":  "abandoned by fixer; previous owner fixer; fixer went idle while owning F1 without a result"
+                    },
+                    {
+                        "at":  "2026-12-01 12:00:06 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F1",
+                        "detail":  "attempt 2, lease 15eddf6b"
+                    },
+                    {
+                        "at":  "2026-12-01 12:02:50 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:10 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W9",
+                        "detail":  "DATA REWORK in ../../report/research/m12-design-data.md for F-082 to F-088, exactly as listed in the F1 result - read it with powershell -NoProfile -File ../../Task-Board.ps1 show -Board B009 -Id F1. Covers: criteria and scores for the A+G and C-without-debate comparison, sensitivity rows, residual-risk bases and new risks, WBS timing, RACI and reserve changes, T4.2 scope, and the K1-B sentence and sources.md decisions. Keep scores and risk values as design judgements, and do not tune them so that C wins. Do not compute totals, the critical path or R. Do not edit chapters yet and do not build main."
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:15 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P2",
+                        "detail":  "RECOMPUTE after W9: update figures/src/sentinel_plan.py from the reworked m12-design-data.md, keep all assertions, rerun the totals, sensitivity with the new perturbation and joint rows, CPM critical path and duration, and R and residual R. Regenerate ch5_decision_scores, ch5_sensitivity, ch6_gantt, ch6_wbs and ch7_risk_heatmap, and rewrite every computed number in FIGURES-ch5-ch7.md with a short list of the values that changed. Build typography-test only; never build main."
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:17 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W10",
+                        "detail":  "CHAPTER UPDATE after P2: bring ch5, ch6 and ch7 into line with the reworked m12-design-data.md and the new numbers in FIGURES-ch5-ch7.md for F-082 to F-088, using the changed-values list from P2, and update the ch8 summary if a headline number changed. Use only numbers from FIGURES-ch5-ch7.md. Build main once at the end and report the page counts of ch5 to ch8."
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:19 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V2",
+                        "detail":  "VERIFY F-082 to F-088 after W10: run figures/src/sentinel_plan.py and check every ch5 to ch8 number in the text, tables and figures against it; check each finding against its F1 rework list; one main build; update the register and record any regression."
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:33 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W9",
+                        "detail":  "attempt 1, lease 54cdb3e7"
+                    },
+                    {
+                        "at":  "2026-12-01 12:03:34 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V1",
+                        "detail":  "attempt 1, lease 5a88dfdb"
+                    },
+                    {
+                        "at":  "2026-12-01 12:05:06 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V1",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:06:44 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W9",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:06:57 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P2",
+                        "detail":  "attempt 1, lease a71cc72a"
+                    },
+                    {
+                        "at":  "2026-12-01 12:18:59 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:19:12 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W10",
+                        "detail":  "attempt 1, lease db7fd9c5"
+                    },
+                    {
+                        "at":  "2026-12-01 12:25:43 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W10",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:25:56 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "F2",
+                        "detail":  "FIX ROUND 2 on the findings that V2 opens, including the BiDi defect the writer reported: the alternative label C- renders as -C in RTL text, probably locus CLS. Fix through each locus, with a typography-test case for the label. If V2 opens no finding, complete with the line no findings. Rebuild main once only if something changed."
+                    },
+                    {
+                        "at":  "2026-12-01 12:25:58 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "V3",
+                        "detail":  "VERIFY the F2 fixes with one main build, or reuse the F2 build if it is the latest; check the C- label in every place ch5 to ch8 use it; update the register. If F2 changed nothing, complete with the line nothing to verify."
+                    },
+                    {
+                        "at":  "2026-12-01 12:26:05 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V2",
+                        "detail":  "attempt 1, lease 28753998"
+                    },
+                    {
+                        "at":  "2026-12-01 12:28:48 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:29:03 UTC",
+                        "agent":  "fixer",
+                        "action":  "claim",
+                        "task":  "F2",
+                        "detail":  "attempt 1, lease da1497c5"
+                    },
+                    {
+                        "at":  "2026-12-01 12:40:47 UTC",
+                        "agent":  "fixer",
+                        "action":  "complete",
+                        "task":  "F2",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:41:11 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "P3",
+                        "detail":  "RENAME for F-089: the alternative label C- becomes C0 - a label must start and end with a letter or digit, per the new report-writer rule. Change it in figures/src/sentinel_plan.py, figures/src/ch5_sensitivity.py and any other figure source or FIGURES-ch5-ch7.md entry that names it; regenerate the affected figures with no change to any number. Build typography-test only; never build main."
+                    },
+                    {
+                        "at":  "2026-12-01 12:41:14 UTC",
+                        "agent":  "director",
+                        "action":  "add",
+                        "task":  "W11",
+                        "detail":  "RENAME for F-089 after P3: the alternative label C- becomes C0 in all 29 running-text uses in ch5 to ch7, in the tables, in the ch8 summary if present, and in ../../report/research/m12-design-data.md. Change no number. Build main once at the end."
+                    },
+                    {
+                        "at":  "2026-12-01 12:41:25 UTC",
+                        "agent":  "publisher",
+                        "action":  "claim",
+                        "task":  "P3",
+                        "detail":  "attempt 1, lease 2c8e0d23"
+                    },
+                    {
+                        "at":  "2026-12-01 12:44:16 UTC",
+                        "agent":  "publisher",
+                        "action":  "complete",
+                        "task":  "P3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:44:29 UTC",
+                        "agent":  "writer",
+                        "action":  "claim",
+                        "task":  "W11",
+                        "detail":  "attempt 1, lease e7d8444e"
+                    },
+                    {
+                        "at":  "2026-12-01 12:48:08 UTC",
+                        "agent":  "writer",
+                        "action":  "complete",
+                        "task":  "W11",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:48:23 UTC",
+                        "agent":  "detector",
+                        "action":  "claim",
+                        "task":  "V3",
+                        "detail":  "attempt 1, lease f86ed3d9"
+                    },
+                    {
+                        "at":  "2026-12-01 12:49:47 UTC",
+                        "agent":  "detector",
+                        "action":  "complete",
+                        "task":  "V3",
+                        "detail":  ""
+                    },
+                    {
+                        "at":  "2026-12-01 12:49:58 UTC",
+                        "agent":  "director",
+                        "action":  "claim",
+                        "task":  "G1",
+                        "detail":  "attempt 1, lease c939d8fb"
+                    },
+                    {
+                        "at":  "2026-12-01 12:50:56 UTC",
+                        "agent":  "director",
+                        "action":  "complete",
+                        "task":  "G1",
+                        "detail":  ""
+                    }
+                ]
+}

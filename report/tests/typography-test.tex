@@ -36,6 +36,23 @@
 \section{מספרים, אחוזים, טווחים ומטבע}
 בתיק סינתטי של \num{120} פרויקטים, \pct{35} מסתיימים בחריגה של יותר מ-\pct{10} מהתקציב. זמן ההתרעה הנוכחי הוא \range{0.5}{1.5} שבועות, והיעד הוא לפחות \num{4} שבועות. עלות פיילוט משוערת: \nis{450,000} או \usd{120,000}; שיעור שגיאה \num{MAPE ≤ 10\%}; תאריך יעד \num{01/03/2027}; גודל קובץ \unit{2.5}{MB}. כל הערכים בפסקה זו סינתטיים.
 
+% F-079, F-080 stress case: IDs, a prefix letter with its unit, and a range of IDs in narrow
+% boxes. With CLS v0.11, every box from 2.1 to 3.2 cm broke a line at a '-' [SEC- / ב- at
+% the line end, the rest on the next line]; with v0.12 [\exhyphenpenalty 10000] none does.
+% A range of IDs is one LTR unit: \range{T4.1}{T4.3}, never \en{T4.1}--\en{T4.3} [F-079].
+\noindent\parbox[t]{2.2cm}{הסיכון \en{SEC-03} נבחן לצד \en{REQ-09}, ו-\pct{50} מהם ב-\range{T4.1}{T4.3}.}\hfill
+\parbox[t]{2.6cm}{הסיכון \en{SEC-03} נבחן לצד \en{REQ-09}, ו-\pct{50} מהם ב-\range{T4.1}{T4.3}.}\hfill
+\parbox[t]{3.0cm}{הסיכון \en{SEC-03} נבחן לצד \en{REQ-09}, ו-\pct{50} מהם ב-\range{T4.1}{T4.3}.}\par
+\vspace{1.5\baselineskip}
+
+% F-089 case: a label that ends in a neutral character. The CLS sets \en{C-} as one LTR
+% unit: its page image is pixel-identical to the same text in an LTR \hbox [checked on
+% CLS v0.12, B009 F2]. In RTL reading the minus is still met first and, after the prefix
+% letter, runs into the maqaf; hence the report-writer label rule. The second sentence uses a
+% label that ends in a digit [C0], which reads the same in both directions.
+החלופה \en{C-} דורשת תזמור (\num{4}). \en{B} ו-\en{C-} מקבלות \num{3}; \en{C+} ו-\en{X/} לבדיקה.
+החלופה \en{C0} דורשת תזמור (\num{4}). \en{B} ו-\en{C0} מקבלות \num{3}.
+
 \begin{assumption}[ -- נתונים סינתטיים]
 המספרים בפרק זה נוצרו לצורך הבדיקה בלבד ומסומנים כסינתטיים, בהתאם לכלל תיוג הנתונים במסמך הדרישות.
 \end{assumption}
@@ -241,6 +258,61 @@
   \includegraphics{ch4_tam_sam_som.pdf}
   \caption{הערכת שוק מלמטה למעלה: \en{TAM}, \en{SAM} ו-\en{SOM} (להמחשה, לא בקנה מידה)}
   \label{fig:ch4-tam-sam-som}
+\end{figure}
+
+% Compile check for the chapter 5 TikZ figures [board B009, task P0]; see figures/FIGURES-ch5-ch7.md.
+\section{איורי הפרק החמישי: ארכיטקטורה וזרימת נתונים}
+איור~\ref{fig:ch5-architecture} מציג את הארכיטקטורה המוצעת, ואיור~\ref{fig:ch5-dataflow} מציג מחזור ניטור אחד. שניהם תכנון מוצע ולא מערכת קיימת.
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch5_architecture.tex}
+  \caption{הארכיטקטורה המוצעת: מנוע חיזוי מספרי נפרד מהסקת המסקנות של מודל השפה, ביקורת הצוות האדום ושער אישור אנושי בתוך גבול אבטחה}
+  \label{fig:ch5-architecture}
+\end{figure}
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch5_dataflow.tex}
+  \caption{זרימת הנתונים במחזור ניטור אחד: משיכת נתונים, זיהוי, חיזוי, המלצה, ביקורת, החלטה ותיעוד}
+  \label{fig:ch5-dataflow}
+\end{figure}
+
+% Compile check for the ch5 to ch7 computed figures [board B009, task P1]; numbers in
+% figures/FIGURES-ch5-ch7.md, all computed in figures/src/sentinel_plan.py.
+\section{איורים מחושבים לפרקים החמישי עד השביעי}
+איורים~\ref{fig:ch5-decision-scores} ו-\ref{fig:ch5-sensitivity} מציגים את מטריצת ההחלטה ואת בדיקת הרגישות, איורים~\ref{fig:ch6-wbs} ו-\ref{fig:ch6-gantt} מציגים את תוכנית העבודה, ואיור~\ref{fig:ch7-risk-heatmap} מציג את מפת הסיכונים. כל הערכים שיקול דעת תכנוני להמחשה.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch5_decision_scores.pdf}
+  \caption{הציון המשוקלל של ארבע החלופות לפי שבעת הקריטריונים (שיקול דעת תכנוני, להמחשה)}
+  \label{fig:ch5-decision-scores}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch5_sensitivity.pdf}
+  \caption{רגישות הציון המשוקלל למשקלי \en{K1}, \en{K3} ו-\en{K7}, משקל אחד בכל פעם ו-\en{K3} עם \en{K4} יחד (להמחשה)}
+  \label{fig:ch5-sensitivity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \input{figures/tikz/ch6_wbs.tex}
+  \caption{מבנה פירוק העבודה לסמסטר של \num{14} שבועות (שיקול דעת תכנוני, להמחשה)}
+  \label{fig:ch6-wbs}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch6_gantt.pdf}
+  \caption{תרשים גאנט עם הנתיב הקריטי, אבני הדרך ושבוע הרזרבה (להמחשה)}
+  \label{fig:ch6-gantt}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ch7_risk_heatmap.pdf}
+  \caption{מפת הסיכונים לפני הטיפול ואחריו לפי $R = P \times I$ (שיקול דעת תכנוני, להמחשה)}
+  \label{fig:ch7-risk-heatmap}
 \end{figure}
 
 \section{תיבות וקוד}

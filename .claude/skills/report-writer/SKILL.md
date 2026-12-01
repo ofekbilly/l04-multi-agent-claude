@@ -29,10 +29,19 @@ Never put Hebrew inside an English-marked unit. Never type reversed text to "mak
 **Prefix letters [F-042]:** a Hebrew prefix letter [ב ה ו כ ל מ ש] before an LTR unit is always followed
 by a maqaf: `ב-\pct{50}`, `ו-\en{REQ-09}`, `כ-\pct{8}`, `ש-\en{Sentinel}`. Never glue the letter to
 `\en`, `\num`, `\pct` or `\range`.
+**Labels and IDs [F-089]:** a label, alternative name or ID used in Hebrew text starts and ends with a
+letter or digit [`C0`, `A+G`, `SEC-03`], never with a neutral character [`-`, `+`, `'`, `/`]. An LTR unit
+`C-` is set correctly, but an RTL reader meets the minus first [`-C`], and after a prefix letter it runs
+into the maqaf. Choose the label once and use it the same way in the text, the tables and the figures.
 
 ## Floats and references
 - Figure: `\begin{figure}[htbp] ... \caption{<Hebrew: what is shown>}\label{fig:...}\end{figure}` (caption **below**).
 - Table: caption **above**, `\SentinelTableHead` header row with `\colhead{}`, `\SentinelZebra`.
+- **Table width [F-078]:** a table never exceeds the text width [12.4 cm, PRD G5]. Natural-width `l`
+  columns are only for short cells [IDs, numbers]; any column whose longest cell is a phrase wraps: use
+  `tabularx` at `\textwidth` with `X` columns, or `p{..}` columns whose widths plus the other columns
+  fit. Build main after adding or widening a table, and treat any `Overfull \hbox` in it as your own
+  compile error.
 - Every figure and table is referenced (`\ref`) **and explained** in a sentence before it (BOOK 11.1).
 - Boxes: `assumption` for every assumption or unverified figure, `sentinelinsight`, `riskalert`,
   `aiforecast`, `definition`.
@@ -92,9 +101,66 @@ Before writing a cited sentence, compare it with the supporting sentence recorde
   in which year], and the price anchor with its source or the reason there is none. Give the implied
   customer count of SOM and whether it is reachable.
 - **Sensitivity one at a time.** Vary each assumption alone between a low and a high value with a stated
-  reason for the bounds, the most speculative one [the capture share] included; never move two together.
-  The conclusion must follow from the range: if the range spans more than a factor of ten, say that the
-  estimate does not fix the order of magnitude.
+  reason for the bounds, the most speculative one [the capture share] included. For independent
+  market-sizing assumptions, never move two together. The conclusion must follow from the range: if the
+  range spans more than a factor of ten, say that the estimate does not fix the order of magnitude.
+
+### Decision matrices: alternatives, criteria and sensitivity [F-082, F-083]
+- **Criteria are needs that do not depend on the design of any alternative.** A criterion derived from a
+  requirement that restates a component of one alternative [a red-team review, a specific gate] is
+  restated as the need behind it [`every recommendation's rationale can be checked before approval`].
+  If an alternative wins only on such criteria, say so.
+- **Separable features get their own variant.** If a feature that decides the result is not specific to
+  one alternative [an approval gate, read-only access, a decision log], either give it to every
+  alternative that could carry it and rescore, or add a variant that has it [for example `A+G`]. Also
+  add the variant without the component under test [for example `C without debate`] when the literature
+  chapter calls for that comparison.
+- **The same caveat for every column.** An argument used to mark one alternative down [over-trust,
+  automation bias] is applied to every alternative it fits, with the same source.
+- **Sensitivity covers scores as well as weights.** All scores set by the authors are perturbed too
+  [for example ±1 on the winner's scores in the deciding criteria]. Criteria that share one source
+  [governance criteria] get a joint row in which they move together. Give the flip point for each row.
+- **No undefined stability claim.** Never write `stable under reasonable changes` without stating the
+  range tested. Judge a flip point from the actual decision-maker and its constraint [the student team
+  and its 14-week semester], not from a hypothetical client.
+- **Innovation is falsifiable.** An innovation or contribution claim states what result in validation
+  would refute it, and the work plan contains the comparison that tests it.
+
+### Architecture commitments [F-087; PRD CS-7]
+Every commitment in the design chapter that the system will do or never do something [abstain when the
+data are insufficient, reject an over-confident recommendation, read-only access] has a REQ ID, a target
+or threshold, and a verification method or task in the work plan. Otherwise it is written as design
+intent and listed as `TO-VERIFY` in the chapter's `assumption` box. A capability claimed as added value
+[text signals] is either tested by a validation task or stated as not validated.
+
+### Risk register and residual scores [F-084, F-085, F-088]
+- **Every P and I has a basis.** A probability or impact that rests on nothing checked is labelled
+  `TO-VERIFY` in an `assumption` box.
+- **Every residual score has a one-line basis:** which factor the mitigation lowers [usually P], and why.
+  Lowering I needs its own reason. A mitigation whose effect the report itself calls unproven [the red
+  team, a training measure, the approval gate] does not lower the score; if it is shown at all, the
+  residual is labelled `target, unverified`, in the table and in the heat-map caption.
+- **A target is not an action.** A mitigation is something the team does [threshold tuning on the
+  backtest], never a goal [`the O2 target`].
+- **Missing-risk checklist.** Before completing the register, check each category and add a risk with P,
+  I, owner, mitigation and contingency, or state why it does not apply: failure of the report's own
+  hypothesis [the differentiator adds nothing]; key person [each chain owned by one student]; delay or
+  withdrawal of an external partner; change or retirement of the LLM model or provider; schedule overrun
+  on the critical path; approvals the pilot may need [organisational, ethics].
+- **Contingencies that break validation.** If a contingency [a synthetic sandbox] makes an objective
+  impossible to validate, say so next to the contingency.
+
+### Work plan: durations, independence and external parties [F-086]
+- **External dependencies are not optimistic.** A task that needs an outside organisation [a signed data
+  contract] gets a duration that allows for its legal, privacy and IT sign-off, or starts before the
+  semester; state the assumption.
+- **Before-and-after targets need a before.** A target stated as a change [2 hours instead of 6] needs a
+  baseline-measurement task before the pilot and enough observations.
+- **No self-validation.** The student who builds a component is never R on its validation task
+  [backtest, audit]; the other student is.
+- **External parties are in the RACI** for every task they are needed for [the partner PMO as C or I].
+- **State a deviation once, with its reason.** Never state a planning standard and then admit, in the
+  next sentence, that the plan does not meet it.
 
 ## Research and the source-verification register (milestone 10)
 Keep `../../report/research/sources.md` as the single register of every source considered.

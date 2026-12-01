@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | **v2.3** (milestone 11: ch3 literature and flagship, ch4 market, board B008). v2.2 was milestone 10 (research and ch1–ch2). v2.1 updated the statuses after gate G1 (M9); v2.0 was milestone 8. v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
+| Version | **v2.4** (milestone 12: ch5–ch7, early ch8, board B009). v2.3 was milestone 11: ch3 literature and flagship, ch4 market, board B008). v2.2 was milestone 10 (research and ch1–ch2). v2.1 updated the statuses after gate G1 (M9); v2.0 was milestone 8. v1.1 was the operator draft. v2 applies the expert committee (board B004: E1 additions, C1 decisions) and the operator findings OV-1 to OV-6 ([04](04-committee-consolidation.md)) |
 | Gates | G1–G12 are defined in [PRD.md §15](../../report/PRD.md). Milestones follow [report/PLAN.md](../../report/PLAN.md) |
 | Classes | M mandatory · R recommended · D our design decision · U unconfirmed |
 | Status values | ✅ met · 🟡 partly met / infrastructure ready · ⬜ not started · ❓ blocked on an open item |
@@ -33,9 +33,9 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | A2.4 | M | `README.md` at the repository root (and at the project root, E1 E-2) | `README.md`, `report/README.md` | G10 | 8, 14 | 🟡 the root README exists |
 | A2.5 | M | Organized folders | `report/` tree (PRD §10) | G10 | 9 | ✅ M9 |
 | A2.6 | M | `.bib` file | `report/references.bib` | G2 | 11 | ✅ |
-| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | 🟡 Figure 2.2 (SYNTHETIC), Figures 4.1 radar and 4.2 TAM/SAM/SOM (ILLUSTRATIVE) from Python; more graphs in M12 |
+| A3.1 | M | Graphs from Python | `figures/src/*.py` → `figures/out/*.pdf` | G4 | 12 | 🟡 Figure 2.2 (SYNTHETIC), Figures 4.1 radar and 4.2 TAM/SAM/SOM (ILLUSTRATIVE), and ch5 decision scores and sensitivity, ch6 Gantt and ch7 risk heat matrix from Python (`sentinel_plan.py`, assertions) |
 | A3.2 | M | No copyrighted web images | Generated figures only | G4 | 12–13 | ⬜ |
-| A3.3 | R | Code-generated illustrations (TikZ) | `figures/tikz/` | G4 inventory | 12 | ⬜ |
+| A3.3 | R | Code-generated illustrations (TikZ) | `figures/tikz/` | G4 inventory | 12 | ✅ Figures 1.1, 2.1, 3.1, 5.3 architecture, 5.4 data flow, 6.1 WBS |
 | A3.4 | M | Every figure and table referenced **and explained** | Chapters | G4 plus a semantic red-team check (CS-2) | 13 | ⬜ |
 | A3.5 | R | Four figure rules | Figures; palette in the CLS and in `sentinel_style.py` | G4 | 12–13 | ⬜ |
 | A3.6 | M | Python code committed | `figures/src/` | G10 | 12, 14 | ⬜ |
@@ -80,10 +80,10 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | B3 | M | Problem, objectives, requirements specification (3 pp.) | ch2 | CS-7; G11 item 2 | 11 | ✅ ch2, about 3.7 pp., Tables 2.1 and 2.2 (B007) |
 | B4 | M | Literature, flagship paper, one-sentence gap (5 pp.) | ch3 | CS-4; G11 item 3 | 11 | ✅ ch3 (10 pp.): themes, literature matrix (Table 3.1), Du et al. 2024 full-text flagship analysis (Table 3.2), Figure 3.1 criteria, one-sentence gap; G11 item 3 PASS (B008) |
 | B5 | M | Market TAM/SAM/SOM, comparison, two graphs (4 pp.) | ch4 | CS-5 labels; G4 | 11 | ✅ ch4 (6 pp.): segments, vendor-documented survey, comparison Table 4.1, ILLUSTRATIVE bottom-up TAM/SAM/SOM with formulas and sensitivity (Table 4.2), Figures 4.1–4.2; G4 PASS (B008). Scatter dropped by the red-team triage |
-| B6 | M | Alternatives, weighted matrix (Σw = 1.0), sensitivity check, architecture (5 pp.) | ch5 | G11 item 4 | 12 | ⬜ |
-| B7 | M | WBS, RACI, Gantt with critical path and milestones (2.5 pp.) | ch6 | G11; X3-F4 | 12 | ⬜ |
-| B8 | M | Risks P × I, matrix, mitigation and contingency (1.5 pp.) | ch7 | G11 item 5 | 12 | ⬜ |
-| B9 | M | Summary and three actions (1 p.) | ch8 | PRD §8 | 11 | ⬜ |
+| B6 | M | Alternatives, weighted matrix (Σw = 1.0), sensitivity check, architecture (5 pp.) | ch5 | G11 item 4 | 12 | ✅ ch5 (8 pp.): four alternatives incl. C0 control, weights fixed before scoring (Σw = 1.00), totals C 3.70, C0 3.60, A+G 3.40, B 2.90, one-at-a-time sensitivity with switch thresholds, architecture and data flow, use case; G11 item 4 PASS (B009) |
+| B7 | M | WBS, RACI, Gantt with critical path and milestones (2.5 pp.) | ch6 | G11; X3-F4 | 12 | ✅ ch6 (5 pp.): WBS 5 WPs, RACI (Student A/B proposed, supervisor approves), CPM: 14 semester weeks + 4 pre-semester, critical path, Gantt; G4 PASS (B009) |
+| B8 | M | Risks P × I, matrix, mitigation and contingency (1.5 pp.) | ch7 | G11 item 5 | 12 | ✅ ch7 (4 pp.): 18 risks, R = P × I, 11 critical before and 3 after mitigation, mitigation and contingency for every R ≥ 12, heat matrix; G11 item 5 PASS (B009) |
+| B9 | M | Summary and three actions (1 p.) | ch8 | PRD §8 | 13 | 🟡 early draft (1 p.) and executive summary with keywords (B009 X1); QA in M13 |
 | B10 | M | Third person; terms in both languages | All | G7 | 11–13 | ⬜ |
 | B11 | M | Two-way references, verified sources | `.bib` plus text | G2; G11 item 7 | 11–13 | 🟡 two-way consistency for ch1–ch2 (13 cited) |
 | B12 | M | Measurable commitments | ch2, ch5, ch6 | CS-7 | 11–13 | ⬜ |
@@ -92,7 +92,7 @@ team and incident investigations; 14 = README, evidence, reproducibility and pus
 | B15 | M | No ID numbers in a public copy, BOOK p.6 (E1) | Title page | Red-team PDF check; D-10 | 11, 14 | ⬜ |
 | B16 | M | Every number has a source, BOOK p.8, p.18 (E1) | Chapters | CS-3, CS-5, G7 | 11–13 | 🟡 ch1–ch2: cited, or labelled SYNTHETIC (PRD v1.2, F-046, F-047) |
 | B17 | M | Every source opened and verified, BOOK p.14, §17.3 (E1) | `references.bib` | CS-4 log | 11 | 🟡 14 verified, abstract level, `report/research/sources.md`; flagship full text pending |
-| B18 | M | RACI matrix, BOOK §8.2 (E1) | ch6 | G11 | 12 | ⬜ |
+| B18 | M | RACI matrix, BOOK §8.2 (E1) | ch6 | G11 | 12 | ✅ Table 6.2 RACI (B009) |
 | B19 | R → M via G11 | Pre-submission checklist, BOOK p.34 (E1, C1 X3-F7) | Whole report | **G11** | 13 | ⬜ |
 
 \* A1.9: EX02 lists it under excellence; MOODLE makes correct Hebrew–English typesetting a grading emphasis.

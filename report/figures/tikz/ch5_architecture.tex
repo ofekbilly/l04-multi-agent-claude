@@ -1,0 +1,69 @@
+% Chapter 5 figure: the PROPOSED Sentinel architecture [design, not a built system; PRD s.1, s.4,
+% s.5, s.6 alternative C]. Intended label: fig:ch5-architecture. No data values.
+% Shows: data sources, read-only connectors, monitor agents, the numerical forecasting engine
+% kept SEPARATE from LLM reasoning [numbers flow one way, engine to reasoning], the red-team
+% challenge, the human approval gate, the audit log [O4, O5] and the security boundary.
+% Colour rule [prompt 39, F-032, CLS palette]: navy = structure, the red team [dashed] and the
+% human gate [solid, heavier]; teal = system intelligence [monitor and reasoning agents];
+% violet = AI-forecast output [the forecasting engine]; slate = neutral data sources and the
+% boundary. No amber: nothing here is a warning. Every role also has a word cue.
+% Width: about 12.2 cm, inside the 12.5 cm cap.
+\begin{sentineldiagram}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    src/.style={draw=Slate, fill=Paper, line width=0.6pt, minimum width=15mm,
+                minimum height=5.5mm, align=center, rounded corners=1pt, text=Slate},
+    stage/.style={draw=SentinelNavy, fill=white, line width=0.8pt, text width=20mm,
+                 minimum height=14mm, align=center, rounded corners=1pt},
+    intel/.style={stage, draw=ClearTeal, fill=ClearTeal!8},
+    fcast/.style={stage, draw=ForecastViolet, fill=ForecastViolet!8},
+    human/.style={stage, draw=SentinelNavy, fill=SentinelNavy!6, line width=1.2pt},
+    flow/.style={-{Stealth[length=2mm]}, SentinelNavy, line width=0.7pt},
+    num/.style={-{Stealth[length=2mm]}, ForecastViolet, line width=0.9pt},
+    feed/.style={-{Stealth[length=1.6mm]}, Slate, line width=0.5pt},
+    back/.style={-{Stealth[length=2mm]}, Slate, line width=0.6pt, dashed},
+    log/.style={-{Stealth[length=1.6mm]}, Slate, line width=0.5pt, densely dotted}]
+  % --- Security boundary: everything inside runs in the organisation's environment.
+  \draw[Slate, line width=0.8pt, dash pattern=on 4pt off 2pt, rounded corners=3pt]
+        (2.05,-3.75) rectangle (9.75,2.75);
+  \node[anchor=north west, font=\sffamily\scriptsize\bfseries, text=Slate] at (2.1,2.72)
+        {SECURITY BOUNDARY: organisation environment};
+
+  % --- Data sources, outside the boundary [existing systems].
+  \node[src] (s1) at (0.8, 2.0)  {Budget};
+  \node[src] (s2) at (0.8, 1.0)  {Schedule};
+  \node[src] (s3) at (0.8, 0.0)  {Procurement};
+  \node[src] (s4) at (0.8,-1.0)  {Resources};
+  \node[src] (s5) at (0.8,-2.0)  {Milestones};
+  \node[font=\sffamily\scriptsize\itshape, text=Slate] at (0.8,2.75) {data sources};
+
+  % --- Inside the boundary.
+  \node[stage, text width=16mm, minimum height=46mm] (con) at (3.05,0)
+        {Read-only\\ \mbox{connectors}\\[3pt] \scriptsize project\\ data store};
+  \node[intel] (mon) at (5.45, 1.25) {Monitor agents\\[1pt]\scriptsize one per domain,\\ early signals};
+  \node[fcast] (fc)  at (5.45,-1.25) {\textbf{Forecasting}\\ \textbf{engine}\\[1pt]\scriptsize EVM, ML,\\ Monte Carlo\\ \textbf{no LLM}};
+  \node[intel] (rsn) at (8.35, 1.25) {Reasoning agent\\ \scriptsize LLM\\[1pt]\scriptsize scenarios and\\ explanation};
+  \node[stage, dashed, line width=1.0pt] (rt) at (8.35,-1.25)
+        {Red-team agent\\[1pt]\scriptsize challenges each\\ recommendation};
+  \node[draw=Slate, fill=Paper, line width=0.6pt, rounded corners=1pt, minimum width=55mm,
+        minimum height=5.5mm, font=\sffamily\scriptsize, text=SentinelNavy] (log) at (6.9,-3.15)
+        {\textbf{Audit log}: recommendation, verdict, decision};
+
+  % --- Human approval gate, outside the system boundary: people decide.
+  \node[human] (hum) at (11.2, 0) {\textbf{Human}\\ \textbf{approval gate}\\[1pt]\scriptsize\texthebrew{מנהל הפרויקט}\\ approve or reject};
+
+  % --- Flows.
+  \foreach \s in {s1,s2,s3,s4,s5} \draw[feed] (\s.east) -- (\s.east -| con.west);
+  \draw[flow] (con.east |- mon.west) -- (mon.west);
+  \draw[flow] (con.east |- fc.west)  -- (fc.west);
+  \draw[flow] (mon) -- (fc);
+  \draw[flow] (mon) -- (rsn);
+  % Numbers flow one way: the engine's values go to the reasoning agent, never back.
+  \draw[num] (fc.north east) -- (rsn.south west);
+  \draw[flow] ([xshift=-3mm]rsn.south) -- ([xshift=-3mm]rt.north);
+  \draw[back] ([xshift=3mm]rt.north) -- node[right, font=\sffamily\scriptsize, text=Slate]{revise} ([xshift=3mm]rsn.south);
+  \draw[flow] (rt.east) -- ++(0.45,0) |- (hum.west);
+  \draw[log] (rt.south) -- (rt.south |- log.north);
+  \draw[log] (hum.south) |- (log.east);
+\end{tikzpicture}
+\end{sentineldiagram}
